@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://covvneytgu11d" path="res://Scenes/clouds.tscn" id="6_hptm8"]
 [ext_resource type="Script" uid="uid://coxfemcxiclqa" path="res://Scripts/clouds.gd" id="7_d1ilt"]
 [ext_resource type="Texture2D" uid="uid://hbi2mu35sq7v" path="res://Art/tree trunk.png" id="10_6iyac"]
+[ext_resource type="PackedScene" uid="uid://dof34an74x401" path="res://Scenes/enemy.tscn" id="13_fdnlq"]
 
 [node name="main" type="Node2D" unique_id=1343443844]
 
@@ -87,6 +88,10 @@ texture = ExtResource("10_6iyac")
 [node name="Player" parent="." unique_id=1347578906 instance=ExtResource("1_bo1nx")]
 z_index = 10
 texture_filter = 1
+
+[node name="Enemy" parent="." unique_id=773174708 instance=ExtResource("13_fdnlq")]
+z_index = 10
+position = Vector2(893, 520)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1445138590]
 offset = Vector2(640, 360)
