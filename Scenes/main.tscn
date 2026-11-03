@@ -16,9 +16,6 @@
 [ext_resource type="Script" uid="uid://b1tcxklc75xwc" path="res://Scripts/marker_2d.gd" id="14_jkdf5"]
 [ext_resource type="Script" uid="uid://ccksgnn44niul" path="res://Scripts/treetrunk.gd" id="14_wsu2k"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtif3"]
-size = Vector2(24.333344, 24)
-
 [node name="main" type="Node2D" unique_id=1343443844]
 
 [node name="Forest level" type="Node2D" parent="." unique_id=2063683969]
@@ -65,11 +62,6 @@ scale = Vector2(7.2, 7.2)
 texture = ExtResource("2_ynf5e")
 centered = false
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Forest level/Background" unique_id=243895042]
-stream = ExtResource("2_kry3j")
-volume_db = 14.58
-autoplay = true
-
 [node name="Parallax2D" type="Parallax2D" parent="Forest level" unique_id=532003097]
 
 [node name="Timer" type="Timer" parent="Forest level" unique_id=940948181]
@@ -84,21 +76,27 @@ script = ExtResource("7_d1ilt")
 
 [node name="Floor" parent="." unique_id=487131987 instance=ExtResource("2_8gbba")]
 
+[node name="Enemy" parent="." unique_id=773174708 instance=ExtResource("13_fdnlq")]
+z_index = 10
+position = Vector2(676, 318)
+
 [node name="Player" parent="." unique_id=1347578906 instance=ExtResource("1_bo1nx")]
 z_index = 10
 texture_filter = 1
-
-[node name="Enemy" parent="." unique_id=773174708 instance=ExtResource("13_fdnlq")]
-z_index = 10
-position = Vector2(893, 492)
+position = Vector2(760, 315)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1445138590]
 offset = Vector2(640, 360)
 script = ExtResource("3_jjvhh")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Camera" unique_id=528798821]
+stream = ExtResource("2_kry3j")
+volume_db = 10.0
+autoplay = true
+
 [node name="ObstacleSpawnTEST" type="Marker2D" parent="Camera" unique_id=601873765]
 z_index = 10
-position = Vector2(1343, 653)
+position = Vector2(1387, 657)
 script = ExtResource("14_jkdf5")
 
 [node name="Timer" type="Timer" parent="Camera/ObstacleSpawnTEST" unique_id=1865328095]
@@ -113,11 +111,11 @@ script = ExtResource("14_wsu2k")
 [node name="TreetrunkSprite" type="Sprite2D" parent="Camera/ObstacleSpawnTEST/Treetrunk" unique_id=931618572]
 z_index = 2
 texture_filter = 1
+scale = Vector2(1.57, 1.57)
 texture = ExtResource("10_6iyac")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/ObstacleSpawnTEST/Treetrunk" unique_id=290837932]
-position = Vector2(0.5, 3.3333435)
-shape = SubResource("RectangleShape2D_gtif3")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Camera/ObstacleSpawnTEST/Treetrunk" unique_id=774972850]
+polygon = PackedVector2Array(5, -14, 20, -14.3333435, 20, 1.3333282, 15.333313, 5, -13.666687, 5)
 
 [connection signal="timeout" from="Forest level/Timer" to="Forest level" method="_on_timer_timeout"]
 [connection signal="timeout" from="Camera/ObstacleSpawnTEST/Timer" to="Camera/ObstacleSpawnTEST" method="_on_timer_timeout"]
