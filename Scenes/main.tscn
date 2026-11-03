@@ -9,12 +9,17 @@
 [ext_resource type="Texture2D" uid="uid://c83y8aisgvjgd" path="res://Art/the sun.png" id="3_21xkr"]
 [ext_resource type="Script" uid="uid://bnr5gyyec5u4o" path="res://Scripts/camera.gd" id="3_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/bg_cloud.png" id="5_hptm8"]
+[ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="6_h1bgf"]
 [ext_resource type="PackedScene" uid="uid://covvneytgu11d" path="res://Scenes/clouds.tscn" id="6_hptm8"]
 [ext_resource type="Script" uid="uid://coxfemcxiclqa" path="res://Scripts/clouds.gd" id="7_d1ilt"]
+[ext_resource type="Texture2D" uid="uid://bu36lsm5apis4" path="res://Art/polku.png" id="7_k12tt"]
 [ext_resource type="Texture2D" uid="uid://hbi2mu35sq7v" path="res://Art/tree trunk.png" id="10_6iyac"]
 [ext_resource type="PackedScene" uid="uid://dof34an74x401" path="res://Scenes/enemy.tscn" id="13_fdnlq"]
 [ext_resource type="Script" uid="uid://b1tcxklc75xwc" path="res://Scripts/marker_2d.gd" id="14_jkdf5"]
 [ext_resource type="Script" uid="uid://ccksgnn44niul" path="res://Scripts/treetrunk.gd" id="14_wsu2k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h1bgf"]
+shader = ExtResource("6_h1bgf")
 
 [node name="main" type="Node2D" unique_id=1343443844]
 
@@ -23,6 +28,7 @@ script = ExtResource("1_d1ilt")
 clouds_scene = ExtResource("6_hptm8")
 
 [node name="Sky" type="Parallax2D" parent="Forest level" unique_id=781243978]
+texture_filter = 1
 repeat_size = Vector2(720, 0)
 repeat_times = 3
 
@@ -51,9 +57,24 @@ position = Vector2(360, 360)
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("5_hptm8")
 
+[node name="Background2" type="Parallax2D" parent="Forest level" unique_id=482554883]
+scroll_scale = Vector2(0.6, 0.6)
+scroll_offset = Vector2(-181, -29)
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Forest level/Background2" unique_id=95334461]
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_h1bgf")
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("2_ynf5e")
+centered = false
+
 [node name="Background" type="Parallax2D" parent="Forest level" unique_id=1815065138]
 z_index = 1
 texture_filter = 1
+scroll_scale = Vector2(0.75, 0.75)
 repeat_size = Vector2(720, 0)
 repeat_times = 3
 
@@ -67,6 +88,24 @@ centered = false
 [node name="Timer" type="Timer" parent="Forest level" unique_id=940948181]
 wait_time = 2.0
 autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Forest level" unique_id=1562171563]
+z_index = 2
+texture_filter = 1
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("7_k12tt")
+centered = false
+
+[node name="Path" type="Parallax2D" parent="Forest level" unique_id=1806809366]
+z_index = 1
+texture_filter = 1
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Forest level/Path" unique_id=1258658099]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("7_k12tt")
+centered = false
 
 [node name="clouds" parent="." unique_id=937341791 instance=ExtResource("6_hptm8")]
 z_index = 2
@@ -88,6 +127,7 @@ position = Vector2(760, 315)
 [node name="Camera" type="Camera2D" parent="." unique_id=1445138590]
 offset = Vector2(640, 360)
 script = ExtResource("3_jjvhh")
+SCROLL_SPEED = 180.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Camera" unique_id=528798821]
 stream = ExtResource("2_kry3j")
