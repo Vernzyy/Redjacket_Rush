@@ -91,7 +91,7 @@ texture_filter = 1
 
 [node name="Enemy" parent="." unique_id=773174708 instance=ExtResource("13_fdnlq")]
 z_index = 10
-position = Vector2(893, 520)
+position = Vector2(893, 492)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1445138590]
 offset = Vector2(640, 360)

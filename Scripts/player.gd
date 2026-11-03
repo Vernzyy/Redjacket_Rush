@@ -6,6 +6,7 @@ const JUMP_VELOCITY = -400.0
 
 var jumping := false
 
+var crouch_height = 10
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -29,10 +30,19 @@ func _physics_process(delta: float) -> void:
 		$AnimatedSprite2D.play("jump")
 	if jumping != true:
 		if Input.is_action_pressed("crouch"):
-			$AnimatedSprite2D.play("crouch")
+			$CollisionStanding.set_deferred("disabled", true)
+			$CollisionCrouching.set_deferred("disabled", false)
+			if velocity.x != 0:
+				$AnimatedSprite2D.play("crouch")
+			else:
+				$AnimatedSprite2D.play("idle crouch")
 		elif velocity.x != 0:
+			$CollisionStanding.set_deferred("disabled", false)
+			$CollisionCrouching.set_deferred("disabled", true)
 			$AnimatedSprite2D.play("walk")
 		else:
+			$CollisionStanding.set_deferred("disabled", false)
+			$CollisionCrouching.set_deferred("disabled", true)
 			$AnimatedSprite2D.play("idle")
 		
 	move_and_slide()
