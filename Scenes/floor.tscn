@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cvavmd63w7nrk"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_u4n4h"]
+distance = -665.0
+
+[node name="Floor" type="StaticBody2D" unique_id=487131987]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=253281124]
+shape = SubResource("WorldBoundaryShape2D_u4n4h")

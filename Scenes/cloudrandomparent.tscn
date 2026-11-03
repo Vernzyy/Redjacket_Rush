@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cvkxvd0k0f5xj"]
+
+[ext_resource type="Script" uid="uid://vwrpjhwf6j3j" path="res://Scripts/cloud_random_parent.gd" id="1_j3dib"]
+[ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/bg_cloud.png" id="2_3a7kf"]
+[ext_resource type="Script" uid="uid://cpyiwn0ou0bsy" path="res://Scripts/cloud_random.gd" id="3_je2bq"]
+
+[sub_resource type="PackedScene" id="PackedScene_d1ilt"]
+
+[node name="Cloudrandomparent" type="Parallax2D" unique_id=1643123135]
+script = ExtResource("1_j3dib")
+cloudrandom_scene = SubResource("PackedScene_d1ilt")
+
+[node name="Cloudrandom" type="Sprite2D" parent="." unique_id=1721186546]
+position = Vector2(360, 450)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("2_3a7kf")
+script = ExtResource("3_je2bq")
+
+[node name="Timer" type="Timer" parent="." unique_id=1390445445]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
