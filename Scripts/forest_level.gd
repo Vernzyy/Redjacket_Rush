@@ -11,11 +11,6 @@ func _ready():
 		spawn_cloud(true)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
 func _on_timer_timeout():
 	spawn_cloud(false)
 	$Timer.wait_time = randf_range(6.0, 10.0)

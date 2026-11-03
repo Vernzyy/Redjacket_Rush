@@ -13,6 +13,11 @@
 [ext_resource type="Script" uid="uid://coxfemcxiclqa" path="res://Scripts/clouds.gd" id="7_d1ilt"]
 [ext_resource type="Texture2D" uid="uid://hbi2mu35sq7v" path="res://Art/tree trunk.png" id="10_6iyac"]
 [ext_resource type="PackedScene" uid="uid://dof34an74x401" path="res://Scenes/enemy.tscn" id="13_fdnlq"]
+[ext_resource type="Script" uid="uid://b1tcxklc75xwc" path="res://Scripts/marker_2d.gd" id="14_jkdf5"]
+[ext_resource type="Script" uid="uid://ccksgnn44niul" path="res://Scripts/treetrunk.gd" id="14_wsu2k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtif3"]
+size = Vector2(24.333344, 24)
 
 [node name="main" type="Node2D" unique_id=1343443844]
 
@@ -52,7 +57,6 @@ texture = ExtResource("5_hptm8")
 [node name="Background" type="Parallax2D" parent="Forest level" unique_id=1815065138]
 z_index = 1
 texture_filter = 1
-scroll_scale = Vector2(0.5, 0.5)
 repeat_size = Vector2(720, 0)
 repeat_times = 3
 
@@ -80,12 +84,6 @@ script = ExtResource("7_d1ilt")
 
 [node name="Floor" parent="." unique_id=487131987 instance=ExtResource("2_8gbba")]
 
-[node name="Treetrunk" type="Sprite2D" parent="." unique_id=931618572]
-z_index = 2
-position = Vector2(0, 620)
-scale = Vector2(3, 3)
-texture = ExtResource("10_6iyac")
-
 [node name="Player" parent="." unique_id=1347578906 instance=ExtResource("1_bo1nx")]
 z_index = 10
 texture_filter = 1
@@ -98,4 +96,28 @@ position = Vector2(893, 492)
 offset = Vector2(640, 360)
 script = ExtResource("3_jjvhh")
 
+[node name="ObstacleSpawnTEST" type="Marker2D" parent="Camera" unique_id=601873765]
+z_index = 10
+position = Vector2(1343, 653)
+script = ExtResource("14_jkdf5")
+
+[node name="Timer" type="Timer" parent="Camera/ObstacleSpawnTEST" unique_id=1865328095]
+wait_time = 5.0
+autostart = true
+
+[node name="Treetrunk" type="StaticBody2D" parent="Camera/ObstacleSpawnTEST" unique_id=721136942]
+position = Vector2(-17, 4)
+scale = Vector2(3, 3)
+script = ExtResource("14_wsu2k")
+
+[node name="TreetrunkSprite" type="Sprite2D" parent="Camera/ObstacleSpawnTEST/Treetrunk" unique_id=931618572]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("10_6iyac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/ObstacleSpawnTEST/Treetrunk" unique_id=290837932]
+position = Vector2(0.5, 3.3333435)
+shape = SubResource("RectangleShape2D_gtif3")
+
 [connection signal="timeout" from="Forest level/Timer" to="Forest level" method="_on_timer_timeout"]
+[connection signal="timeout" from="Camera/ObstacleSpawnTEST/Timer" to="Camera/ObstacleSpawnTEST" method="_on_timer_timeout"]
