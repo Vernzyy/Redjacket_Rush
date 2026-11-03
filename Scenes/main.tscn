@@ -33,6 +33,7 @@ texture = ExtResource("1_344ge")
 scroll_scale = Vector2(-0.01, -0.01)
 
 [node name="Sprite2D" type="Sprite2D" parent="Forest level/Sun" unique_id=590406808]
+texture_filter = 1
 position = Vector2(10, 90)
 scale = Vector2(4.8125, 4.8125)
 texture = ExtResource("3_21xkr")
