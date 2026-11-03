@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://df13d4msfooap"]
+
+[ext_resource type="Texture2D" uid="uid://bh5nu4q0rwiqi" path="res://Art/Desert_background.png" id="1_mkahd"]
+[ext_resource type="Texture2D" uid="uid://bucaf08ust31q" path="res://Art/desert_sun.png" id="2_e3hjw"]
+[ext_resource type="Texture2D" uid="uid://eniw152742xt" path="res://Art/DesertPath.png" id="3_vprrx"]
+[ext_resource type="AudioStream" uid="uid://f5u8ijkg174p" path="res://Audio/Autiomaa (mp3cut.net).mp3" id="4_e3hjw"]
+
+[node name="Desert level" type="Node2D" unique_id=25526181]
+
+[node name="Background" type="Parallax2D" parent="." unique_id=2119894295]
+z_index = 1
+texture_filter = 1
+scroll_scale = Vector2(0.75, 0.75)
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=2006753487]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("1_mkahd")
+centered = false
+
+[node name="Timer" type="Timer" parent="." unique_id=664326210]
+wait_time = 2.0
+autostart = true
+
+[node name="Sun" type="Parallax2D" parent="." unique_id=1530030188]
+z_index = 1
+scroll_scale = Vector2(-0.01, -0.01)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sun" unique_id=1156101169]
+texture_filter = 1
+position = Vector2(10, 90)
+scale = Vector2(4.8125, 4.8125)
+texture = ExtResource("2_e3hjw")
+
+[node name="Path" type="Parallax2D" parent="." unique_id=1968308634]
+z_index = 1
+texture_filter = 1
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Path" unique_id=858089539]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("3_vprrx")
+centered = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636571441]
+stream = ExtResource("4_e3hjw")
+volume_db = 10.0
+autoplay = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

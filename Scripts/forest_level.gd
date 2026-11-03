@@ -1,11 +1,12 @@
 extends Node2D
 
+
 @export var clouds_scene: PackedScene
 
 const CLOUD_DX := 31.0
 const CLOUD_DY := -42.0
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready():
 	for i in 2:
 		spawn_cloud(true)

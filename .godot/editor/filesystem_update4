@@ -1,0 +1,13 @@
+res://Scenes/main.tscn
+res://Art/blur.gdshader
+res://Scenes/forest_level.tscn
+res://Scripts/camera.gd
+res://Scripts/clouds.gd
+res://Scripts/cloudsspeed.gd
+res://Scripts/enemy.gd
+res://Scripts/player.gd
+res://Scripts/forest_level.gd
+res://Scripts/marker_2d.gd
+res://Scripts/treetrunk.gd
+res://Scenes/desert_level.tscn
+res://Scripts/main.gd
