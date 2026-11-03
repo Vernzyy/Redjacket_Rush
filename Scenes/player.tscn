@@ -79,18 +79,6 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-<<<<<<< HEAD
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8erm5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f1ek2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tx1dd")
-}],
-"loop": 1,
-=======
 "duration": 0.5,
 "texture": SubResource("AtlasTexture_8erm5")
 }, {
@@ -101,7 +89,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_tx1dd")
 }],
 "loop": 0,
->>>>>>> 27851eb (animations and code for them)
 "name": &"jump",
 "speed": 5.0
 }, {
@@ -134,11 +121,7 @@ script = ExtResource("1_fkybt")
 texture_filter = 1
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_u4n4h")
-<<<<<<< HEAD
-animation = &"walk"
-=======
 animation = &"jump"
->>>>>>> 27851eb (animations and code for them)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=7957526]
 position = Vector2(-9, 0)

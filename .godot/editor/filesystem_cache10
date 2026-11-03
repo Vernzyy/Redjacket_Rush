@@ -1,14 +1,15 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1793710675
+::res://::1793711865
 export_presets.cfg::TextFile::-1::1793704655::0::1::::<><><>0<>0<><>::
 README.md::TextFile::-1::1793704655::0::1::::<><><>0<>0<><>::
 testi.txt::TextFile::-1::1793705346::0::1::::<><><>0<>0<><>::
-::res://Art/::1793705353
+::res://Art/::1793711222
 bg_cloud.png::CompressedTexture2D::2252711286909141434::1793704655::1793704799::1::::<><><>0<>0<>6c68f5b36f757f7202cb4a5c09547309<>res://.godot/imported/bg_cloud.png-c62014d77ae57bb092cbc8893ba2d50f.ctex::
 bg_forest(1).png::CompressedTexture2D::1357996930443546625::1793704655::1793704799::1::::<><><>0<>0<>55008e0bbd91ca2d15acaddb7fc5015f<>res://.godot/imported/bg_forest(1).png-d7e4253967a497262f6abfd8b736ad69.ctex::
 bg_forest.png::CompressedTexture2D::2990479277494555170::1793704655::1793704799::1::::<><><>0<>0<>a4637b9b7566a7553627712331d9c239<>res://.godot/imported/bg_forest.png-38527e468901750c15870fb161692603.ctex::
 bg_sky.png::CompressedTexture2D::7480540009011625454::1793704655::1793704799::1::::<><><>0<>0<>fd9bb3ba853c098437f05e4168cd486b<>res://.godot/imported/bg_sky.png-f271132d0c8337f03914ee095034e58c.ctex::
 Desert_background.png::CompressedTexture2D::2940500507618685608::1793704655::1793704799::1::::<><><>0<>0<>866a59f590a6950db9cf7c5ffa986739<>res://.godot/imported/Desert_background.png-3f8d04cc76a5aa7330357d9fcce8e25c.ctex::
+EnemySpriteSheet.png::CompressedTexture2D::1579700816806205687::1793711005::1793711222::1::::<><><>0<>0<>c99e883abb005579e86400758acdbecf<>res://.godot/imported/EnemySpriteSheet.png-cea02733578342c1a6c0411d90395e1e.ctex::
 icon.svg::CompressedTexture2D::1054319789130625752::1793704655::1793704799::1::::<><><>0<>0<>3150c04fbcbb4b1eb2b6db84006a85fd<>res://.godot/imported/icon.svg-750f30f6912a3e29e1f50a8e1a7e4a3e.ctex::
 Player.png::CompressedTexture2D::4907126367430634006::1793704655::1793704799::1::::<><><>0<>0<>07c64d375a40cd009a698f366e868391<>res://.godot/imported/Player.png-98bf4ccf9ff338942c0695395b6c3790.ctex::
 PlayerSpriteSheet.png::CompressedTexture2D::7176077260043127840::1793704655::1793704799::1::::<><><>0<>0<>23b7f2597baafffcc3c94c90679fca1f<>res://.godot/imported/PlayerSpriteSheet.png-9b2199701a23ab7541dcfd378d48338c.ctex::
@@ -31,18 +32,19 @@ Autiomaa (mp3cut.net).mp3::AudioStreamMP3::414149256419619097::1793704655::17937
 Kaupunki (mp3cut.net).mp3::AudioStreamMP3::214352746610186834::1793704655::1793704799::1::::<><><>0<>0<>4e139ec5b788df6898ce428a6db71808<>res://.godot/imported/Kaupunki (mp3cut.net).mp3-4af6ba1628d45df9dc33b7327eba8d59.mp3str::
 metsäsound (1) (mp3cut.net).mp3::AudioStreamMP3::2779613694462891038::1793704655::1793704799::1::::<><><>0<>0<>fcdc71bc38140bb0e1f8bd5377b7e3f9<>res://.godot/imported/metsäsound (1) (mp3cut.net).mp3-d15db4adabaa4a4ddae081b32bf7f8f7.mp3str::
 pyramiidi (mp3cut.net).mp3::AudioStreamMP3::7894548331668348394::1793704655::1793704799::1::::<><><>0<>0<>91a82503be28b68dc5f455ad0a6c19af<>res://.godot/imported/pyramiidi (mp3cut.net).mp3-45942222e185db7a559806fe77a3bb0f.mp3str::
-::res://Scenes/::1793709798
+::res://Scenes/::1793711847
 cloudrandomparent.tscn::PackedScene::6268885050509266887::1793704655::0::1::::<><><>0<>0<><>::uid://vwrpjhwf6j3j::::res://Scripts/cloud_random_parent.gd<>uid://7dh3cucne42a::::res://Art/bg_cloud.png<>uid://cpyiwn0ou0bsy::::res://Scripts/cloud_random.gd
 clouds.tscn::PackedScene::5800135631363584831::1793704655::0::1::::<><><>0<>0<><>::uid://7dh3cucne42a::::res://Art/bg_cloud.png<>uid://ddya0sqvrr1vp::::res://Scripts/cloudsspeed.gd
+enemy.tscn::PackedScene::8153979636178841512::1793711005::0::1::::<><><>0<>0<><>::uid://wrhpas3km2w6::::res://Art/EnemySpriteSheet.png
 floor.tscn::PackedScene::6248103776921688608::1793704655::0::1::::<><><>0<>0<><>::
-main.tscn::PackedScene::5635154163532176580::1793704655::0::1::::<><><>0<>0<><>::uid://detvnvt87k6b7::::res://Art/bg_sky.png<>uid://dni6178hpjabt::::res://Scenes/player.tscn<>uid://dy6xy4peupoy8::::res://Scripts/forest_level.gd<>uid://cvavmd63w7nrk::::res://Scenes/floor.tscn<>uid://bfup3je70wt15::::res://Audio/metsäsound (1) (mp3cut.net).mp3<>uid://tl3am04iewbh::::res://Art/bg_forest(1).png<>uid://c83y8aisgvjgd::::res://Art/the sun.png<>uid://bnr5gyyec5u4o::::res://Scripts/camera.gd<>uid://7dh3cucne42a::::res://Art/bg_cloud.png<>uid://covvneytgu11d::::res://Scenes/clouds.tscn<>uid://coxfemcxiclqa::::res://Scripts/clouds.gd<>uid://hbi2mu35sq7v::::res://Art/tree trunk.png
-player.tscn::PackedScene::8090162429887687181::1793709798::0::1::::<><><>0<>0<><>::uid://bwdqh4oltv4jl::::res://Scripts/player.gd<>uid://dwpvda868d48w::::res://Art/PlayerSpriteSheet.webp
-::res://Scripts/::1793709725
+main.tscn::PackedScene::5635154163532176580::1793711304::0::1::::<><><>0<>0<><>::uid://detvnvt87k6b7::::res://Art/bg_sky.png<>uid://dni6178hpjabt::::res://Scenes/player.tscn<>uid://dy6xy4peupoy8::::res://Scripts/forest_level.gd<>uid://cvavmd63w7nrk::::res://Scenes/floor.tscn<>uid://bfup3je70wt15::::res://Audio/metsäsound (1) (mp3cut.net).mp3<>uid://tl3am04iewbh::::res://Art/bg_forest(1).png<>uid://c83y8aisgvjgd::::res://Art/the sun.png<>uid://bnr5gyyec5u4o::::res://Scripts/camera.gd<>uid://7dh3cucne42a::::res://Art/bg_cloud.png<>uid://covvneytgu11d::::res://Scenes/clouds.tscn<>uid://coxfemcxiclqa::::res://Scripts/clouds.gd<>uid://hbi2mu35sq7v::::res://Art/tree trunk.png<>uid://dof34an74x401::::res://Scenes/enemy.tscn
+player.tscn::PackedScene::8090162429887687181::1793711847::0::1::::<><><>0<>0<><>::uid://bwdqh4oltv4jl::::res://Scripts/player.gd<>uid://dwpvda868d48w::::res://Art/PlayerSpriteSheet.webp
+::res://Scripts/::1793711117
 camera.gd::GDScript::3335803595174288584::1793704655::0::1::::<>Camera2D<><>0<>0<><>::
 clouds.gd::GDScript::5803277229227090108::1793704655::0::1::::<>Sprite2D<><>0<>0<><>::
 cloudsspeed.gd::GDScript::7419419264053191161::1793704655::0::1::::<>Sprite2D<><>0<>0<><>::
 cloud_random.gd::GDScript::5875744833549631240::1793704655::0::1::::<>Sprite2D<><>0<>0<><>::
 cloud_random_parent.gd::GDScript::1520441487304871469::1793704655::0::1::::<>Parallax2D<><>0<>0<><>::
 forest_level.gd::GDScript::8909230905213575041::1793704655::0::1::::<>Node2D<><>0<>0<><>::
-player.gd::GDScript::3937753894764045801::1793709725::0::1::::<>CharacterBody2D<><>0<>0<><>::
+player.gd::GDScript::3937753894764045801::1793711117::0::1::::<>CharacterBody2D<><>0<>0<><>::
 testi2.txt::TextFile::-1::1793705407::0::1::::<><><>0<>0<><>::
