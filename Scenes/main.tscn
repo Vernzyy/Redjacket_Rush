@@ -4,7 +4,11 @@
 [ext_resource type="Script" uid="uid://cemdqx36vs1su" path="res://Scripts/main.gd" id="1_hptm8"]
 [ext_resource type="PackedScene" uid="uid://cvavmd63w7nrk" path="res://Scenes/floor.tscn" id="2_8gbba"]
 [ext_resource type="Script" uid="uid://bnr5gyyec5u4o" path="res://Scripts/camera.gd" id="3_jjvhh"]
+[ext_resource type="Script" uid="uid://cwo3rml1g4j5y" path="res://Scripts/rocks.gd" id="9_hptm8"]
 [ext_resource type="Texture2D" uid="uid://hbi2mu35sq7v" path="res://Art/tree trunk.png" id="10_6iyac"]
+[ext_resource type="Texture2D" uid="uid://du77uxwfjc6ls" path="res://Art/rock formation2.png" id="10_hptm8"]
+[ext_resource type="Script" uid="uid://bnvax3ww487pd" path="res://Scripts/cactus.gd" id="11_6iyac"]
+[ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/cactus(3).png" id="12_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://dof34an74x401" path="res://Scenes/enemy.tscn" id="13_fdnlq"]
 [ext_resource type="Script" uid="uid://b1tcxklc75xwc" path="res://Scripts/marker_2d.gd" id="14_jkdf5"]
 [ext_resource type="Script" uid="uid://ccksgnn44niul" path="res://Scripts/treetrunk.gd" id="14_wsu2k"]
@@ -50,6 +54,35 @@ texture = ExtResource("10_6iyac")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Camera/ObstacleSpawnTEST/Treetrunk" unique_id=774972850]
 polygon = PackedVector2Array(5, -14, 20, -14.3333435, 20, 1.3333282, 15.333313, 5, -13.666687, 5)
+
+[node name="Rocks" type="StaticBody2D" parent="Camera/ObstacleSpawnTEST" unique_id=1809162715]
+script = ExtResource("9_hptm8")
+
+[node name="RockSprite" type="Sprite2D" parent="Camera/ObstacleSpawnTEST/Rocks" unique_id=1870309329]
+z_index = 4
+texture_filter = 1
+position = Vector2(178.99998, -95)
+scale = Vector2(4, 4)
+texture = ExtResource("10_hptm8")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Camera/ObstacleSpawnTEST/Rocks" unique_id=1103887498]
+position = Vector2(180.32089, -15.263164)
+scale = Vector2(0.80658793, 0.78947395)
+polygon = PackedVector2Array(106, 1, 6, -5, -79, -25, -84, -19, -88, -4, -94, 0, -99, 10, -104, 16, -120, 25, -136, 42, -136, 51, 149, 51, 154, 46, 160, 41, 160, 35, 145, 20, 135, 15, 110, 11)
+
+[node name="Cactus" type="StaticBody2D" parent="Camera/ObstacleSpawnTEST" unique_id=1961915044]
+script = ExtResource("11_6iyac")
+
+[node name="CactusSprite" type="Sprite2D" parent="Camera/ObstacleSpawnTEST/Cactus" unique_id=1450275889]
+z_index = 4
+texture_filter = 1
+position = Vector2(0, -55)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("12_fdnlq")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Camera/ObstacleSpawnTEST/Cactus" unique_id=1556720371]
+position = Vector2(-45, -40)
+polygon = PackedVector2Array(14, -7, 28, -13, 28, -25, 38, -30, 45, -47, 45, -85, 41, -88, 23, -88, 23, -49, 19, -34, 12, -68, -11, -68, -15, -60, -16, 2, -19, -6, -27, -18, -27, -37, -21, -37, -21, -40, -27, -40, -29, -50, -47, -50, -46, -10, -41, 6, -32, 10, -31, 23, -20, 30, -12, 30, -14, 66, 12, 65)
 
 [node name="Label" type="Label" parent="Camera" unique_id=1294309906]
 z_index = 10

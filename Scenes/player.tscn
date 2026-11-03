@@ -94,7 +94,7 @@ animations = [{
 "duration": 0.5,
 "texture": SubResource("AtlasTexture_8erm5")
 }, {
-"duration": 3.5,
+"duration": 3.7,
 "texture": SubResource("AtlasTexture_f1ek2")
 }, {
 "duration": 0.5,

@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://df13d4msfooap"]
 
 [ext_resource type="Texture2D" uid="uid://bh5nu4q0rwiqi" path="res://Art/Desert_background.png" id="1_mkahd"]
+[ext_resource type="Script" uid="uid://mpkbutnmuuhs" path="res://Scripts/desert_level.gd" id="1_vprrx"]
 [ext_resource type="Texture2D" uid="uid://bucaf08ust31q" path="res://Art/desert_sun.png" id="2_e3hjw"]
 [ext_resource type="Texture2D" uid="uid://eniw152742xt" path="res://Art/DesertPath.png" id="3_vprrx"]
 [ext_resource type="AudioStream" uid="uid://f5u8ijkg174p" path="res://Audio/Autiomaa (mp3cut.net).mp3" id="4_e3hjw"]
 
-[node name="Desert level" type="Node2D" unique_id=25526181]
+[node name="DesertLevel" type="Node2D" unique_id=25526181]
+script = ExtResource("1_vprrx")
 
 [node name="Background" type="Parallax2D" parent="." unique_id=2119894295]
 z_index = 1

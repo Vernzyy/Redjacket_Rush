@@ -13,7 +13,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h1bgf"]
 shader = ExtResource("6_lx4yj")
 
-[node name="Forest level" type="Node2D" unique_id=1820214457]
+[node name="ForestLevel" type="Node2D" unique_id=1820214457]
 script = ExtResource("1_m7b07")
 clouds_scene = ExtResource("2_dsyyn")
 
