@@ -130,7 +130,7 @@ height = 122.0
 radius = 19.0
 height = 90.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1347578906]
+[node name="Player" type="CharacterBody2D" unique_id=1347578906 groups=["player"]]
 script = ExtResource("1_fkybt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1767237859]

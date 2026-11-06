@@ -3,8 +3,16 @@
 [ext_resource type="Texture2D" uid="uid://bh5nu4q0rwiqi" path="res://Art/Desert_background.png" id="1_mkahd"]
 [ext_resource type="Script" uid="uid://mpkbutnmuuhs" path="res://Scripts/desert_level.gd" id="1_vprrx"]
 [ext_resource type="Texture2D" uid="uid://bucaf08ust31q" path="res://Art/desert_sun.png" id="2_e3hjw"]
+[ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="3_jkejb"]
 [ext_resource type="Texture2D" uid="uid://eniw152742xt" path="res://Art/DesertPath.png" id="3_vprrx"]
 [ext_resource type="AudioStream" uid="uid://f5u8ijkg174p" path="res://Audio/Autiomaa (mp3cut.net).mp3" id="4_e3hjw"]
+[ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/cactus(3).png" id="4_rvu3b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r40yp"]
+shader = ExtResource("3_jkejb")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jkejb"]
+shader = ExtResource("3_jkejb")
 
 [node name="DesertLevel" type="Node2D" unique_id=25526181]
 script = ExtResource("1_vprrx")
@@ -20,6 +28,31 @@ repeat_times = 3
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("1_mkahd")
 centered = false
+
+[node name="Background2" type="Parallax2D" parent="." unique_id=588203199]
+z_index = 1
+texture_filter = 1
+scroll_scale = Vector2(2, 2)
+repeat_size = Vector2(960, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background2" unique_id=536710093]
+z_index = 11
+texture_filter = 2
+material = SubResource("ShaderMaterial_r40yp")
+position = Vector2(43, 552.99994)
+scale = Vector2(3.703125, 3.703125)
+texture = ExtResource("4_rvu3b")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background2" unique_id=361678330]
+z_index = 11
+texture_filter = 2
+material = SubResource("ShaderMaterial_jkejb")
+position = Vector2(504, 712)
+scale = Vector2(5.625, 5.625)
+texture = ExtResource("4_rvu3b")
+flip_h = true
 
 [node name="Timer" type="Timer" parent="." unique_id=664326210]
 wait_time = 2.0

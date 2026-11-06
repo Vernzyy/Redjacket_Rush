@@ -3,6 +3,13 @@ extends Camera2D
 
 @export var SCROLL_SPEED := 100.0
 
+var startcamera = false
 
 func _process(delta: float) -> void:
-	position.x += SCROLL_SPEED * delta
+	if startcamera == true:
+		position.x += SCROLL_SPEED * delta
+
+
+func _on_start_camera_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		startcamera = true

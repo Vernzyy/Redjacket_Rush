@@ -8,10 +8,45 @@
 [ext_resource type="Texture2D" uid="uid://hbi2mu35sq7v" path="res://Art/tree trunk.png" id="10_6iyac"]
 [ext_resource type="Texture2D" uid="uid://du77uxwfjc6ls" path="res://Art/rock formation2.png" id="10_hptm8"]
 [ext_resource type="Script" uid="uid://bnvax3ww487pd" path="res://Scripts/cactus.gd" id="11_6iyac"]
-[ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/cactus(3).png" id="12_fdnlq"]
+[ext_resource type="Texture2D" uid="uid://b4inwnqb28qfw" path="res://Art/cactus(2).png" id="12_wsu2k"]
 [ext_resource type="PackedScene" uid="uid://dof34an74x401" path="res://Scenes/enemy.tscn" id="13_fdnlq"]
+[ext_resource type="Texture2D" uid="uid://qckr1bty1als" path="res://Art/shot_cactus(1).png" id="13_k12tt"]
+[ext_resource type="Texture2D" uid="uid://b8thf08mo5v8m" path="res://Art/shot_cactus(2).png" id="14_h1bgf"]
 [ext_resource type="Script" uid="uid://b1tcxklc75xwc" path="res://Scripts/marker_2d.gd" id="14_jkdf5"]
 [ext_resource type="Script" uid="uid://ccksgnn44niul" path="res://Scripts/treetrunk.gd" id="14_wsu2k"]
+[ext_resource type="Texture2D" uid="uid://bslv3uxvbu0xc" path="res://Art/shot_cactus(3).png" id="15_b3802"]
+[ext_resource type="Script" uid="uid://dx6j4ruuncqik" path="res://Scripts/start_camera.gd" id="16_k12tt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gtif3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_wsu2k")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_k12tt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_h1bgf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_b3802")
+}],
+"loop": 0,
+"name": &"shot",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtif3"]
+size = Vector2(147, 174)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fk1p3"]
+size = Vector2(81, 735)
 
 [node name="main" type="Node2D" unique_id=1343443844]
 script = ExtResource("1_hptm8")
@@ -20,7 +55,7 @@ script = ExtResource("1_hptm8")
 
 [node name="Enemy" parent="." unique_id=773174708 instance=ExtResource("13_fdnlq")]
 z_index = 10
-position = Vector2(676, 318)
+position = Vector2(410, 436)
 
 [node name="Player" parent="." unique_id=1347578906 instance=ExtResource("1_bo1nx")]
 z_index = 10
@@ -34,7 +69,7 @@ SCROLL_SPEED = 180.0
 
 [node name="ObstacleSpawnTEST" type="Marker2D" parent="Camera" unique_id=601873765]
 z_index = 10
-position = Vector2(1387, 657)
+position = Vector2(1483, 656)
 script = ExtResource("14_jkdf5")
 
 [node name="Timer" type="Timer" parent="Camera/ObstacleSpawnTEST" unique_id=1865328095]
@@ -73,16 +108,22 @@ polygon = PackedVector2Array(106, 1, 6, -5, -79, -25, -84, -19, -88, -4, -94, 0,
 [node name="Cactus" type="StaticBody2D" parent="Camera/ObstacleSpawnTEST" unique_id=1961915044]
 script = ExtResource("11_6iyac")
 
-[node name="CactusSprite" type="Sprite2D" parent="Camera/ObstacleSpawnTEST/Cactus" unique_id=1450275889]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Camera/ObstacleSpawnTEST/Cactus" unique_id=1302232739]
 z_index = 4
-texture_filter = 1
-position = Vector2(0, -55)
-scale = Vector2(3.5, 3.5)
-texture = ExtResource("12_fdnlq")
+position = Vector2(8.000015, -68)
+scale = Vector2(3.828125, 3.828125)
+sprite_frames = SubResource("SpriteFrames_gtif3")
+animation = &"shot"
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Camera/ObstacleSpawnTEST/Cactus" unique_id=1556720371]
+[node name="CactusCollision" type="CollisionPolygon2D" parent="Camera/ObstacleSpawnTEST/Cactus" unique_id=1556720371]
 position = Vector2(-45, -40)
 polygon = PackedVector2Array(14, -7, 28, -13, 28, -25, 38, -30, 45, -47, 45, -85, 41, -88, 23, -88, 23, -49, 19, -34, 12, -68, -11, -68, -15, -60, -16, 2, -19, -6, -27, -18, -27, -37, -21, -37, -21, -40, -27, -40, -29, -50, -47, -50, -46, -10, -41, 6, -32, 10, -31, 23, -20, 30, -12, 30, -14, 66, 12, 65)
+
+[node name="Hurtbox" type="Area2D" parent="Camera/ObstacleSpawnTEST/Cactus" unique_id=1913894825]
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Camera/ObstacleSpawnTEST/Cactus/Hurtbox" unique_id=176346409]
+position = Vector2(-45.5, -62)
+shape = SubResource("RectangleShape2D_gtif3")
 
 [node name="Label" type="Label" parent="Camera" unique_id=1294309906]
 z_index = 10
@@ -94,4 +135,13 @@ text = "DEBUG: 1 = forest, 2 = desert"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="StartCamera" type="Area2D" parent="." unique_id=180975420]
+script = ExtResource("16_k12tt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartCamera" unique_id=1048284729]
+position = Vector2(1251.5, 358.5)
+shape = SubResource("RectangleShape2D_fk1p3")
+
 [connection signal="timeout" from="Camera/ObstacleSpawnTEST/Timer" to="Camera/ObstacleSpawnTEST" method="_on_timer_timeout"]
+[connection signal="body_entered" from="StartCamera" to="Camera" method="_on_start_camera_body_entered"]
+[connection signal="body_entered" from="StartCamera" to="StartCamera" method="_on_body_entered"]
