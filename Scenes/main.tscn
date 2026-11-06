@@ -135,6 +135,9 @@ text = "DEBUG: 1 = forest, 2 = desert"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Timer2" type="Timer" parent="Camera" unique_id=331007297]
+wait_time = 120.0
+
 [node name="StartCamera" type="Area2D" parent="." unique_id=180975420]
 script = ExtResource("16_k12tt")
 
@@ -143,5 +146,6 @@ position = Vector2(1251.5, 358.5)
 shape = SubResource("RectangleShape2D_fk1p3")
 
 [connection signal="timeout" from="Camera/ObstacleSpawnTEST/Timer" to="Camera/ObstacleSpawnTEST" method="_on_timer_timeout"]
+[connection signal="timeout" from="Camera/Timer2" to="Camera" method="_on_timer_2_timeout"]
 [connection signal="body_entered" from="StartCamera" to="Camera" method="_on_start_camera_body_entered"]
 [connection signal="body_entered" from="StartCamera" to="StartCamera" method="_on_body_entered"]

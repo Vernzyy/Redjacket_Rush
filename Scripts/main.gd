@@ -12,7 +12,7 @@ func _ready() -> void:
 	add_child(forest_instance)
 	forest_loaded = true
 
-func _process(delta):
+func _process(_delta):
 	if not desert_loaded and Input.is_action_just_pressed("desert_debug"):
 		desert_loaded = true
 		forest_loaded = false

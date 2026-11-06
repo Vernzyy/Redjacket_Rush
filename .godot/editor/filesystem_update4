@@ -1,8 +1,10 @@
-res://Scenes/main.tscn
 res://Art/blur.gdshader
-res://Scripts/marker_2d.gd
-res://Scripts/rocks.gd
-res://Scenes/player.tscn
 res://Scripts/cactus.gd
 res://Scenes/desert_level.tscn
+res://Scripts/camera.gd
+res://Scripts/enemy.gd
+res://Scenes/player.tscn
+res://Scripts/desert_level.gd
+res://Scripts/main.gd
 res://Scenes/forest_level.tscn
+res://Scenes/main.tscn
