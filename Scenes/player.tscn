@@ -23,6 +23,10 @@ region = Rect2(96, 64, 32, 32)
 atlas = ExtResource("2_cvnsp")
 region = Rect2(0, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
+atlas = ExtResource("2_cvnsp")
+region = Rect2(0, 64, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_8erm5"]
 atlas = ExtResource("2_cvnsp")
 region = Rect2(0, 96, 32, 32)
@@ -79,10 +83,18 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvnsp")
+}],
+"loop": 1,
+"name": &"idle crouch",
+"speed": 5.0
+}, {
+"frames": [{
 "duration": 0.5,
 "texture": SubResource("AtlasTexture_8erm5")
 }, {
-"duration": 3.5,
+"duration": 3.7,
 "texture": SubResource("AtlasTexture_f1ek2")
 }, {
 "duration": 0.5,
@@ -114,7 +126,11 @@ animations = [{
 radius = 19.0
 height = 122.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1347578906]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
+radius = 19.0
+height = 90.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1347578906 groups=["player"]]
 script = ExtResource("1_fkybt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1767237859]
@@ -123,8 +139,13 @@ scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_u4n4h")
 animation = &"jump"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=7957526]
-position = Vector2(-9, 0)
+[node name="CollisionStanding" type="CollisionShape2D" parent="." unique_id=7957526]
+position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_u4n4h")
+
+[node name="CollisionCrouching" type="CollisionShape2D" parent="." unique_id=563888389]
+position = Vector2(0, 17)
+shape = SubResource("CapsuleShape2D_cvnsp")
+disabled = true
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

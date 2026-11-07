@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dof34an74x401"]
 
+[ext_resource type="Script" uid="uid://bs1am4pvy4404" path="res://Scripts/enemy.gd" id="1_1f0kj"]
 [ext_resource type="Texture2D" uid="uid://wrhpas3km2w6" path="res://Art/EnemySpriteSheet.png" id="1_hghv2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1f0kj"]
@@ -55,6 +56,7 @@ radius = 19.0
 height = 132.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=773174708]
+script = ExtResource("1_1f0kj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1918776961]
 texture_filter = 1

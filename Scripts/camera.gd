@@ -1,13 +1,19 @@
 extends Camera2D
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@export var SCROLL_SPEED := 100.0
 
-const SCROLL_SPEED := 100.0
+var startcamera = false
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	position.x += SCROLL_SPEED * delta
-	
+	if startcamera == true:
+		position.x += SCROLL_SPEED * delta
+
+
+func _on_start_camera_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		startcamera = true
+		$Timer2.start()
+
+func _on_timer_2_timeout() -> void:
+	startcamera = false
