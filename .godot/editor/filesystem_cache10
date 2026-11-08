@@ -1,9 +1,9 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1794140191
+::res://::1794140471
 export_presets.cfg::TextFile::-1::1794138309::0::1::::<><><>0<>0<><>::
 README.md::TextFile::-1::1794138309::0::1::::<><><>0<>0<><>::
 testi.txt::TextFile::-1::1794138309::0::1::::<><><>0<>0<><>::
-::res://Art/::1794139576
+::res://Art/::1794140555
 auto.png::CompressedTexture2D::3035864528607349552::1794139257::1794139257::1::::<><><>0<>0<>a99814d4f2e2ad561212f4e7629065d8<>res://.godot/imported/auto.png-6cbf11469c6b10613bdc68b19b2c2820.ctex::
 bg_cloud.png::CompressedTexture2D::2252711286909141434::1794138308::1794138447::1::::<><><>0<>0<>6c68f5b36f757f7202cb4a5c09547309<>res://.godot/imported/bg_cloud.png-c62014d77ae57bb092cbc8893ba2d50f.ctex::
 bg_forest(1).png::CompressedTexture2D::1357996930443546625::1794138308::1794138447::1::::<><><>0<>0<>55008e0bbd91ca2d15acaddb7fc5015f<>res://.godot/imported/bg_forest(1).png-d7e4253967a497262f6abfd8b736ad69.ctex::
@@ -40,6 +40,8 @@ sprite_4_canvas128.png::CompressedTexture2D::6860600168551408383::1794138308::17
 sprite_5_canvas128.png::CompressedTexture2D::2446227105025150496::1794138308::1794138447::1::::<><><>0<>0<>693213bf153dacc6c68b3c484a706cf4<>res://.godot/imported/sprite_5_canvas128.png-c282ed86650a69d6cea3f9e2b617baa8.ctex::
 the sun.png::CompressedTexture2D::7148391936765328187::1794138308::1794138447::1::::<><><>0<>0<>6b36534571f31392c96f5fcdb8925016<>res://.godot/imported/the sun.png-2484ac7fbd170af3d81c9b4e63fd3251.ctex::
 tree trunk.png::CompressedTexture2D::493920898087149445::1794138308::1794138447::1::::<><><>0<>0<>d1573874475f364f1986c608a6b8dd7d<>res://.godot/imported/tree trunk.png-9b1f500dbd879c89b3923207b274c98d.ctex::
+tsydän.png::CompressedTexture2D::8824389759471448910::1794140555::1794140556::1::::<><><>0<>0<>4393ec95ee1339a1c5e0f8275a173687<>res://.godot/imported/tsydän.png-ad08e3faa3929b5a936410850f0c9044.ctex::
+Tyhjäsydän.png::CompressedTexture2D::5939951845890887006::1794140549::1794140551::1::::<><><>0<>0<>3bb22062909b30ef706d92506d5615f8<>res://.godot/imported/Tyhjäsydän.png-2e0220c32b567fbcd98bfc9a34bf6828.ctex::
 walk_frame_1.png::CompressedTexture2D::6514252719833481017::1794138308::1794138447::1::::<><><>0<>0<>f3423992c1ece19ff78b603199884544<>res://.godot/imported/walk_frame_1.png-1d90f719ee849a0a034ad1bbadd80d36.ctex::
 walk_frame_2.png::CompressedTexture2D::1672553696069419510::1794138308::1794138447::1::::<><><>0<>0<>98abc437d72080be1b419881bd536348<>res://.godot/imported/walk_frame_2.png-2d402d7f4b4880d6ddde15f63d315c5d.ctex::
 walk_frame_3.png::CompressedTexture2D::5619481748365663971::1794138308::1794138447::1::::<><><>0<>0<>fad8da38f2190b220b2a0fb732f9ebc1<>res://.godot/imported/walk_frame_3.png-61dfc30ed4dce05d54ed25cb953353e6.ctex::
