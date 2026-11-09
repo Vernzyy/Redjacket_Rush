@@ -7,8 +7,23 @@ const JUMP_VELOCITY = -400.0
 var jumping := false
 
 var crouch_height = 10
-var health = 3
 
+signal health_changed(new_health: int)
+signal died
+
+@export var max_health: int = 3
+@export var invincibility_time: float = 0.5
+
+var health: int
+var invincible := false
+
+@onready var standing_hurtbox: Area2D = $HurtboxStanding
+@onready var crouching_hurtbox: Area2D = $HurtboxCrouching
+
+func _ready() -> void:
+	health = max_health
+	standing_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
+	crouching_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -27,6 +42,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
+	if velocity.x < 0:
+		$AnimatedSprite2D.flip_h = true
+	else:
+		$AnimatedSprite2D.flip_h = false
+	
 	if not is_on_floor():
 		$AnimatedSprite2D.play("jump")
 	if jumping != true:
@@ -56,6 +76,36 @@ func _physics_process(delta: float) -> void:
 	var center := cam.get_screen_center_position()
 	var half_width := get_viewport_rect().size.x / 2.0
 	position.x = clampf(position.x, center.x - half_width + MARGIN, center.x + half_width - MARGIN)
+
+func take_damage(amount: int) -> void:
+	if invincible:
+		return
+	
+	health = max(health - amount, 0)
+	health_changed.emit(health)
+	
+	if health == 0:
+		die()
+	else:
+		start_invincibility()
+
+func start_invincibility() -> void:
+	invincible = true
+	var flashing:= create_tween().set_loops(int(invincibility_time * 5))
+	flashing.tween_property($AnimatedSprite2D, "modulate:a", 0.6, 0.1)
+	flashing.tween_property($AnimatedSprite2D, "modulate:a", 1.0, 0.1)
+	
+	await get_tree().create_timer(invincibility_time).timeout
+	invincible = false
+	$AnimatedSprite2D.modulate.a = 1.0
+	
+func die() -> void:
+	died.emit()
+	queue_free()
+
+func _on_hurtbox_area_entered(area: Area2D) -> void:
+	var amount: int = area.get("damage") if area.get("damage") != null else 1
+	take_damage(amount)
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
