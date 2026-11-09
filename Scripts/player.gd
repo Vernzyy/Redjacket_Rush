@@ -83,6 +83,7 @@ func take_damage(amount: int) -> void:
 	
 	health = max(health - amount, 0)
 	health_changed.emit(health)
+	print(health)
 	
 	if health == 0:
 		die()
@@ -101,6 +102,7 @@ func start_invincibility() -> void:
 	
 func die() -> void:
 	died.emit()
+	print("Dead")
 	queue_free()
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:

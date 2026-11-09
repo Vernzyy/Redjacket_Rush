@@ -149,16 +149,18 @@ animation = &"jump"
 
 [node name="CollisionStanding" type="CollisionShape2D" parent="." unique_id=7957526]
 position = Vector2(0, 1)
+scale = Vector2(0.95, 0.95)
 shape = SubResource("CapsuleShape2D_u4n4h")
 
 [node name="CollisionCrouching" type="CollisionShape2D" parent="." unique_id=563888389]
 position = Vector2(0, 17)
+scale = Vector2(0.95, 0.95)
 shape = SubResource("CapsuleShape2D_cvnsp")
 disabled = true
 
 [node name="HurtboxStanding" type="Area2D" parent="." unique_id=170184606]
 collision_layer = 8
-collision_mask = 16
+collision_mask = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxStanding" unique_id=1902874299]
 position = Vector2(0, 1)
