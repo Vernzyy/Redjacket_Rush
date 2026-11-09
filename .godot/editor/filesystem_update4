@@ -2,3 +2,4 @@ res://Scenes/main.tscn
 res://Art/blur.gdshader
 res://Scripts/quicksand.gd
 res://Scripts/marker_2d.gd
+res://Scripts/player.gd

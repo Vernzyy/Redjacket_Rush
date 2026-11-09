@@ -1,5 +1,7 @@
 extends StaticBody2D
 
+func _ready() -> void:
+	$AnimatedSprite2D.play("default")
 
 func _process(_delta: float) -> void:
 	var cam := get_viewport().get_camera_2d()

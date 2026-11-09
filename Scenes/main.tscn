@@ -52,13 +52,13 @@ size = Vector2(147, 174)
 [sub_resource type="SpriteFrames" id="SpriteFrames_u4n4h"]
 animations = [{
 "frames": [{
-"duration": 1.0,
+"duration": 2.5,
 "texture": ExtResource("16_fevyy")
 }, {
-"duration": 1.0,
+"duration": 2.5,
 "texture": ExtResource("17_hibaj")
 }, {
-"duration": 1.0,
+"duration": 2.5,
 "texture": ExtResource("18_pdsj5")
 }],
 "loop": 1,
