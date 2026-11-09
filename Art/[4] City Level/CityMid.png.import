@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bu36lsm5apis4"
-path="res://.godot/imported/polku.png-44546d3ff114c669366f8325b60c1b4d.ctex"
+uid="uid://3fvhvk7uoj1d"
+path="res://.godot/imported/CityMid.png-44f0ed6548220b1690d397d2b0348214.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/polku.png"
-dest_files=["res://.godot/imported/polku.png-44546d3ff114c669366f8325b60c1b4d.ctex"]
+source_file="res://Art/[4] City Level/CityMid.png"
+dest_files=["res://.godot/imported/CityMid.png-44f0ed6548220b1690d397d2b0348214.ctex"]
 
 [params]
 

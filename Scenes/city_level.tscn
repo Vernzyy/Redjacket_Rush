@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://4t2g07ypl865"]
 
 [ext_resource type="Texture2D" uid="uid://btvt4n68ojrl0" path="res://Art/[4] City Level/CityMoon.png" id="2_ucha5"]
-[ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/[1] Forest Level/bg_cloud.png" id="4_5gt1v"]
+[ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/[1] Forest Level/ForestCloud.png" id="4_5gt1v"]
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="5_xsias"]
-[ext_resource type="Texture2D" uid="uid://wssif7o8lsu3" path="res://Art/[4] City Level/CityBackround0.png" id="6_ucha5"]
-[ext_resource type="Texture2D" uid="uid://3fvhvk7uoj1d" path="res://Art/[4] City Level/CityBackround1.png" id="7_5gt1v"]
+[ext_resource type="Texture2D" uid="uid://wssif7o8lsu3" path="res://Art/[4] City Level/CityBack.png" id="6_ucha5"]
+[ext_resource type="Texture2D" uid="uid://3fvhvk7uoj1d" path="res://Art/[4] City Level/CityMid.png" id="7_5gt1v"]
 [ext_resource type="PackedScene" uid="uid://covvneytgu11d" path="res://Scenes/clouds.tscn" id="8_b3k43"]
 [ext_resource type="Texture2D" uid="uid://deq3wevmngrqm" path="res://Art/[4] City Level/CityPlayerPath1.png" id="8_qic1k"]
-[ext_resource type="Texture2D" uid="uid://bljrlm8kqfe2" path="res://Art/[4] City Level/CityBackround2.png" id="8_xsias"]
+[ext_resource type="Texture2D" uid="uid://bljrlm8kqfe2" path="res://Art/[4] City Level/CityFront.png" id="8_xsias"]
 [ext_resource type="AudioStream" uid="uid://db3mglkw0vgk" path="res://Audio/Music/Kaupunki (mp3cut.net).mp3" id="10_qic1k"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_go45r"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wssif7o8lsu3"
-path="res://.godot/imported/CityBackround0.png-9af2f55124d576ec13081ae6093b7be6.ctex"
+uid="uid://tl3am04iewbh"
+path="res://.godot/imported/ForestMid.png-e27c480df9caf6ec0d49c2ef4eabab10.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/[4] City Level/CityBackround0.png"
-dest_files=["res://.godot/imported/CityBackround0.png-9af2f55124d576ec13081ae6093b7be6.ctex"]
+source_file="res://Art/[1] Forest Level/ForestMid.png"
+dest_files=["res://.godot/imported/ForestMid.png-e27c480df9caf6ec0d49c2ef4eabab10.ctex"]
 
 [params]
 

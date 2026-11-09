@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://covvneytgu11d"]
 
-[ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/[1] Forest Level/bg_cloud.png" id="1_ntjbq"]
+[ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/[1] Forest Level/ForestCloud.png" id="1_ntjbq"]
 [ext_resource type="Script" uid="uid://ddya0sqvrr1vp" path="res://Scripts/cloudsspeed.gd" id="2_hmje7"]
 
 [node name="clouds" type="Sprite2D" unique_id=937341791]
+z_index = 1
 texture_filter = 1
 texture = ExtResource("1_ntjbq")
 script = ExtResource("2_hmje7")

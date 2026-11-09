@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bljrlm8kqfe2"
-path="res://.godot/imported/CityBackround2.png-2c285dcbd5b9667304512a1ca8853d03.ctex"
+uid="uid://bucaf08ust31q"
+path="res://.godot/imported/DesertSun.png-781167d90a3e98461855f5ac2cda3f75.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/[4] City Level/CityBackround2.png"
-dest_files=["res://.godot/imported/CityBackround2.png-2c285dcbd5b9667304512a1ca8853d03.ctex"]
+source_file="res://Art/[2] Desert Level/DesertSun.png"
+dest_files=["res://.godot/imported/DesertSun.png-781167d90a3e98461855f5ac2cda3f75.ctex"]
 
 [params]
 

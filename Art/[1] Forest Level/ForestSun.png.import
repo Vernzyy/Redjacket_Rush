@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bh5nu4q0rwiqi"
-path="res://.godot/imported/Desert_background.png-1e6dbf0c6a621bf19fba7e204f235077.ctex"
+uid="uid://c83y8aisgvjgd"
+path="res://.godot/imported/ForestSun.png-3fca3beda999e6f86b0165954ce1f5ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/[2] Desert Level/Desert_background.png"
-dest_files=["res://.godot/imported/Desert_background.png-1e6dbf0c6a621bf19fba7e204f235077.ctex"]
+source_file="res://Art/[1] Forest Level/ForestSun.png"
+dest_files=["res://.godot/imported/ForestSun.png-3fca3beda999e6f86b0165954ce1f5ec.ctex"]
 
 [params]
 

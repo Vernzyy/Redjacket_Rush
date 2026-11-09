@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://df13d4msfooap"]
 
 [ext_resource type="Script" uid="uid://mpkbutnmuuhs" path="res://Scripts/desert_level.gd" id="1_vprrx"]
-[ext_resource type="Texture2D" uid="uid://bucaf08ust31q" path="res://Art/[2] Desert Level/desert_sun.png" id="2_e3hjw"]
+[ext_resource type="Texture2D" uid="uid://bucaf08ust31q" path="res://Art/[2] Desert Level/DesertSun.png" id="2_e3hjw"]
 [ext_resource type="Texture2D" uid="uid://chk1iqdfkjte3" path="res://Art/[2] Desert Level/DesertBack.png" id="2_r40yp"]
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="3_jkejb"]
 [ext_resource type="Texture2D" uid="uid://eniw152742xt" path="res://Art/[2] Desert Level/DesertPath.png" id="3_vprrx"]

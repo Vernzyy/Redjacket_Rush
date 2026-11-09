@@ -1,2 +1,6 @@
 res://Scenes/main.tscn
 res://Art/blur.gdshader
+res://Scenes/forest_level.tscn
+res://Scenes/desert_level.tscn
+res://Scenes/city_level.tscn
+res://Scenes/clouds.tscn

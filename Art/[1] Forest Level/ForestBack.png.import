@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c83y8aisgvjgd"
-path="res://.godot/imported/the sun.png-d75fdce45628a032043ff0418bb58115.ctex"
+uid="uid://detvnvt87k6b7"
+path="res://.godot/imported/ForestBack.png-6a4ca2a96795175b42f0c78af3028c5a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/[1] Forest Level/the sun.png"
-dest_files=["res://.godot/imported/the sun.png-d75fdce45628a032043ff0418bb58115.ctex"]
+source_file="res://Art/[1] Forest Level/ForestBack.png"
+dest_files=["res://.godot/imported/ForestBack.png-6a4ca2a96795175b42f0c78af3028c5a.ctex"]
 
 [params]
 
