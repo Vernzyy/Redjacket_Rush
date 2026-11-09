@@ -177,7 +177,7 @@ offset_left = 512.0
 offset_top = 656.0
 offset_right = 786.0
 offset_bottom = 707.0
-text = "DEBUG: 1 = forest, 2 = desert"
+text = "DEBUG: 1 = forest, 2 = desert, 3 = city"
 horizontal_alignment = 1
 vertical_alignment = 1
 
