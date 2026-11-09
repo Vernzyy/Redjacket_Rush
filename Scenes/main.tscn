@@ -15,7 +15,11 @@
 [ext_resource type="Script" uid="uid://b1tcxklc75xwc" path="res://Scripts/marker_2d.gd" id="14_jkdf5"]
 [ext_resource type="Script" uid="uid://ccksgnn44niul" path="res://Scripts/treetrunk.gd" id="14_wsu2k"]
 [ext_resource type="Texture2D" uid="uid://bslv3uxvbu0xc" path="res://Art/shot_cactus(3).png" id="15_b3802"]
+[ext_resource type="Texture2D" uid="uid://b4pcr7k1ateik" path="res://Art/quicksand(1).png" id="16_fevyy"]
+[ext_resource type="Script" uid="uid://coam156hyhw5v" path="res://Scripts/quicksand.gd" id="16_hibaj"]
 [ext_resource type="Script" uid="uid://dx6j4ruuncqik" path="res://Scripts/start_camera.gd" id="16_k12tt"]
+[ext_resource type="Texture2D" uid="uid://bknn6cxyhntfm" path="res://Art/quicksand(2).png" id="17_hibaj"]
+[ext_resource type="Texture2D" uid="uid://cr74x1rwi7gjl" path="res://Art/quicksand(3).png" id="18_pdsj5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gtif3"]
 animations = [{
@@ -44,6 +48,26 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtif3"]
 size = Vector2(147, 174)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u4n4h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_fevyy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_hibaj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_pdsj5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hibaj"]
+size = Vector2(7.799999, 6.199997)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fk1p3"]
 size = Vector2(81, 735)
@@ -124,6 +148,20 @@ polygon = PackedVector2Array(14, -7, 28, -13, 28, -25, 38, -30, 45, -47, 45, -85
 [node name="HurtboxShape" type="CollisionShape2D" parent="Camera/ObstacleSpawnTEST/Cactus/Hurtbox" unique_id=176346409]
 position = Vector2(-45.5, -62)
 shape = SubResource("RectangleShape2D_gtif3")
+
+[node name="Quicksand" type="StaticBody2D" parent="Camera/ObstacleSpawnTEST" unique_id=1394543903]
+script = ExtResource("16_hibaj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Camera/ObstacleSpawnTEST/Quicksand" unique_id=486559777]
+z_index = 4
+position = Vector2(200, -205)
+scale = Vector2(10, 5)
+sprite_frames = SubResource("SpriteFrames_u4n4h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/ObstacleSpawnTEST/Quicksand" unique_id=1920496102]
+position = Vector2(161, 26.5)
+scale = Vector2(20, 5)
+shape = SubResource("RectangleShape2D_hibaj")
 
 [node name="Label" type="Label" parent="Camera" unique_id=1294309906]
 z_index = 10

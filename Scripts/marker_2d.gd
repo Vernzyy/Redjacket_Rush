@@ -13,7 +13,7 @@ func _on_timer_timeout() -> void:
 	if main.forest_loaded:
 		obstacles = [$Treetrunk, $Rocks]
 	elif main.desert_loaded:
-		obstacles = [$Cactus, $Rocks]
+		obstacles = [$Cactus, $Quicksand]
 	else:
 		return
 	
