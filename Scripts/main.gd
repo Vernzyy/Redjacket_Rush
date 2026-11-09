@@ -1,39 +1,36 @@
 extends Node2D
 
+
 const ForestLevel = preload("res://Scenes/forest_level.tscn")
 const DesertLevel = preload("res://Scenes/desert_level.tscn")
 const CityLevel = preload("res://Scenes/city_level.tscn")
 
-var forest_instance = ForestLevel.instantiate()
-var forest_loaded: bool = false
-var desert_instance = DesertLevel.instantiate()
-var desert_loaded: bool = false 
-var city_instance = CityLevel.instantiate()
-var city_loaded: bool = false 
+const LEVELS := {
+	"desert_debug": DesertLevel,
+	"forest_debug": ForestLevel,
+	"city_debug": CityLevel,
+}
+
+var current_scene: Node = null
+var current_level: PackedScene = null
 
 func _ready() -> void:
-	add_child(forest_instance)
-	forest_loaded = true
+	switch_to(ForestLevel)
 
 func _process(_delta):
-	if not desert_loaded and Input.is_action_just_pressed("desert_debug"):
-		desert_loaded = true
-		forest_loaded = false
-		city_loaded = false
-		remove_child(forest_instance)
-		remove_child(city_instance)
-		add_child(desert_instance)
-	elif not forest_loaded and Input.is_action_just_pressed("forest_debug"):
-		forest_loaded = true
-		desert_loaded = false
-		city_loaded = false
-		remove_child(desert_instance)
-		remove_child(city_instance)
-		add_child(forest_instance)
-	elif not city_loaded and Input.is_action_just_pressed("city_debug"):
-		forest_loaded = false
-		desert_loaded = false
-		city_loaded = true
-		remove_child(desert_instance)
-		remove_child(forest_instance)
-		add_child(city_instance)
+	for action in LEVELS:
+		if Input.is_action_just_pressed(action):
+			switch_to(LEVELS[action])
+			break
+
+func switch_to(level: PackedScene) -> void:
+	if level == current_level:
+		return
+	if current_scene:
+		current_scene.queue_free()
+	current_scene = level.instantiate()
+	current_level = level
+	add_child(current_scene)
+
+func _on_player_died() -> void:
+	return

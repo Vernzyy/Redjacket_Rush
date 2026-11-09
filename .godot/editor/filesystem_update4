@@ -1,9 +1,2 @@
-res://Scripts/marker_2d.gd
-res://Scripts/player.gd
-res://Scripts/main.gd
-res://Scripts/cactus.gd
-res://Scripts/quicksand.gd
-res://Scripts/rocks.gd
-res://Scripts/treetrunk.gd
 res://Scenes/main.tscn
-res://Scenes/city_level.tscn
+res://Art/blur.gdshader

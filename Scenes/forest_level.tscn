@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dy6xy4peupoy8" path="res://Scripts/forest_level.gd" id="1_m7b07"]
 [ext_resource type="PackedScene" uid="uid://covvneytgu11d" path="res://Scenes/clouds.tscn" id="2_dsyyn"]
-[ext_resource type="Texture2D" uid="uid://detvnvt87k6b7" path="res://Art/bg_sky.png" id="3_n8oid"]
-[ext_resource type="Texture2D" uid="uid://c83y8aisgvjgd" path="res://Art/the sun.png" id="4_df873"]
-[ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/bg_cloud.png" id="5_2anry"]
+[ext_resource type="Texture2D" uid="uid://detvnvt87k6b7" path="res://Art/[1] Forest Level/bg_sky.png" id="3_n8oid"]
+[ext_resource type="Texture2D" uid="uid://c83y8aisgvjgd" path="res://Art/[1] Forest Level/the sun.png" id="4_df873"]
+[ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/[1] Forest Level/bg_cloud.png" id="5_2anry"]
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="6_lx4yj"]
-[ext_resource type="Texture2D" uid="uid://tl3am04iewbh" path="res://Art/bg_forest(1).png" id="7_ioy6f"]
+[ext_resource type="Texture2D" uid="uid://tl3am04iewbh" path="res://Art/[1] Forest Level/bg_forest(1).png" id="7_ioy6f"]
 [ext_resource type="Texture2D" uid="uid://bu36lsm5apis4" path="res://Art/polku.png" id="8_b6sij"]
-[ext_resource type="AudioStream" uid="uid://bfup3je70wt15" path="res://Audio/metsäsound (1) (mp3cut.net).mp3" id="9_dsyyn"]
+[ext_resource type="AudioStream" uid="uid://bfup3je70wt15" path="res://Audio/Music/metsäsound (1) (mp3cut.net).mp3" id="9_dsyyn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h1bgf"]
 shader = ExtResource("6_lx4yj")
