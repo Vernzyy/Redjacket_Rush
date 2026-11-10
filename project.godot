@@ -14,7 +14,6 @@ config/name="Project SRO"
 run/main_scene="uid://cmjyfvvkqd0ce"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=60
-config/icon="res://Art/icon.svg"
 
 [display]
 
@@ -38,6 +37,7 @@ folder_colors={
 [global_group]
 
 player=""
+bullet=""
 
 [input]
 
