@@ -1,10 +1,13 @@
+<<<<<<< Updated upstream
 Marker2D
+=======
+Timer
+>>>>>>> Stashed changes
 Area2D
 CollisionShape2D
 Sprite2D
 AnimatedSprite2D
 StaticBody2D
-Timer
 CollisionPolygon2D
 Label
 AudioStreamPlayer
