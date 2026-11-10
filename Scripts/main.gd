@@ -4,10 +4,12 @@ extends Node2D
 const ForestLevel = preload("res://Scenes/forest_level.tscn")
 const DesertLevel = preload("res://Scenes/desert_level.tscn")
 const CityLevel = preload("res://Scenes/city_level.tscn")
+const PyramidLevel = preload("res://Scenes/pyramid_level.tscn")
 
 const LEVELS := {
 	"desert_debug": DesertLevel,
 	"forest_debug": ForestLevel,
+	"pyramid_debug": PyramidLevel,
 	"city_debug": CityLevel,
 }
 
