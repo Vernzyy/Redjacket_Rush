@@ -1,10 +1,11 @@
-Marker2D
+VisibleOnScreenNotifier2D
 Area2D
+Marker2D
+Timer
 CollisionShape2D
 Sprite2D
 AnimatedSprite2D
 StaticBody2D
-Timer
 CollisionPolygon2D
 Label
 AudioStreamPlayer

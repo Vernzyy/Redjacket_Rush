@@ -56,11 +56,10 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+	
 		
-	if velocity.x < 0:
-		$AnimatedSprite2D.flip_h = true
-	else:
-		$AnimatedSprite2D.flip_h = false
+	if can_shoot and velocity.x != 0:
+		$AnimatedSprite2D.flip_h = velocity.x < 0
 	
 	if not is_on_floor():
 		$AnimatedSprite2D.play("jump")
@@ -136,6 +135,7 @@ func shoot() -> void:
 		return
 	
 	can_shoot = false
+	$AnimatedSprite2D.flip_h = false
 	
 	var bullet_instance = bullet_scene.instantiate()
 	bullet_instance.global_position = muzzle.global_position

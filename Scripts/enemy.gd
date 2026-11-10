@@ -9,7 +9,7 @@ var can_jump := true
 signal health_changed(new_health: int)
 signal enemy_died
 
-@export var max_health: int = 2
+@export var max_health: int = 3
 var health: int
 
 @onready var hurtbox: Area2D = $Hurtbox
@@ -58,13 +58,13 @@ func enemy_die() -> void:
 @export var contact_damage: int = 2
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
-	var other := area.get_parent()
 
-	# Touched the player: hurt the player (the player has a "died" signal)
-	if other.has_signal("died"):
-		other.take_damage(contact_damage)
+# Bullet (or anything that carries damage): hurt this enemy
+	if "damage" in area:
+		take_damage(area.damage)
 		return
 
-	# Otherwise it's a bullet or something else: hurt this enemy
-	var amount: int = area.get("damage") if area.get("damage") != null else 1
-	take_damage(amount)
+	# Otherwise check for the player's hurtbox
+	var other := area.get_parent()
+	if other.has_signal("died"):
+		other.take_damage(contact_damage)
