@@ -1,3 +1,8 @@
 res://Scenes/player.tscn
 res://Art/blur.gdshader
 res://Scripts/player.gd
+res://Scenes/luoti.gd
+res://Scenes/luoti.tscn
+res://Scripts/enemy.gd
+res://Scripts/obstaclespawn.gd
+res://Scenes/main.tscn
