@@ -81,11 +81,6 @@ script = ExtResource("1_hptm8")
 
 [node name="Floor" parent="." unique_id=487131987 instance=ExtResource("2_8gbba")]
 
-[node name="Enemy" parent="." unique_id=773174708 instance=ExtResource("13_fdnlq")]
-z_index = 10
-position = Vector2(410, 436)
-collision_mask = 9
-
 [node name="Player" parent="." unique_id=1347578906 instance=ExtResource("1_bo1nx")]
 z_index = 10
 texture_filter = 1
@@ -106,6 +101,16 @@ script = ExtResource("14_jkdf5")
 [node name="Timer" type="Timer" parent="Camera/ObstacleSpawn" unique_id=1865328095]
 wait_time = 5.0
 autostart = true
+
+[node name="Timer2" type="Timer" parent="Camera/ObstacleSpawn" unique_id=1371986282]
+wait_time = 4.0
+autostart = true
+
+[node name="Enemy" parent="Camera/ObstacleSpawn" unique_id=773174708 instance=ExtResource("13_fdnlq")]
+process_mode = 4
+z_index = 10
+position = Vector2(612, -114)
+collision_mask = 9
 
 [node name="Treetrunk" type="StaticBody2D" parent="Camera/ObstacleSpawn" unique_id=721136942]
 z_index = 5
@@ -229,6 +234,7 @@ shape = SubResource("RectangleShape2D_fk1p3")
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]
 [connection signal="timeout" from="Camera/ObstacleSpawn/Timer" to="Camera/ObstacleSpawn" method="_on_timer_timeout"]
+[connection signal="timeout" from="Camera/ObstacleSpawn/Timer2" to="Camera/ObstacleSpawn" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="Camera/Timer2" to="Camera" method="_on_timer_2_timeout"]
 [connection signal="body_entered" from="StartCamera" to="Camera" method="_on_start_camera_body_entered"]
 [connection signal="body_entered" from="StartCamera" to="StartCamera" method="_on_body_entered"]

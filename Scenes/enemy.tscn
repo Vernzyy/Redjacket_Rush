@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bs1am4pvy4404" path="res://Scripts/enemy.gd" id="1_1f0kj"]
 [ext_resource type="Texture2D" uid="uid://wrhpas3km2w6" path="res://Art/EnemySpriteSheet.png" id="1_hghv2"]
+[ext_resource type="Script" uid="uid://cuojqwup3jh3h" path="res://Scripts/enemy_hit_damage.gd" id="3_afpow"]
+[ext_resource type="Script" uid="uid://djk1laudutl30" path="res://Scripts/enemy_hitbox.gd" id="4_287tu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1f0kj"]
 atlas = ExtResource("1_hghv2")
@@ -55,7 +57,12 @@ animations = [{
 radius = 19.0
 height = 132.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_287tu"]
+radius = 53.0
+height = 132.0
+
 [node name="Enemy" type="CharacterBody2D" unique_id=773174708]
+collision_layer = 21
 script = ExtResource("1_1f0kj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1918776961]
@@ -66,3 +73,19 @@ animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008522226]
 shape = SubResource("CapsuleShape2D_gtif3")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=2013134714]
+collision_layer = 0
+collision_mask = 40
+script = ExtResource("3_afpow")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1656483014]
+shape = SubResource("CapsuleShape2D_gtif3")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=990587912]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("4_287tu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=170564891]
+shape = SubResource("CapsuleShape2D_287tu")
