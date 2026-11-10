@@ -1,5 +1,16 @@
 extends CharacterBody2D
 
+@export var bullet_scene: PackedScene = preload("res://Scenes/luoti.tscn")
+@onready var muzzle: Marker2D = $Muzzle
+
+var can_shoot: bool = true
+@export var shoot_cooldown: float = 0.25
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("shoot"):
+		shoot()
+
+# --------------------------------------
 
 const SPEED = 400
 const JUMP_VELOCITY = -400.0
@@ -28,6 +39,10 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	if Input.is_action_just_pressed("shoot"):
+		shoot()
+		
+
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -112,3 +127,20 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	jumping = false
+	
+
+
+func shoot() -> void:
+	if not can_shoot or bullet_scene == null:
+		return
+	
+	can_shoot = false
+	
+	var bullet_instance = bullet_scene.instantiate()
+	bullet_instance.global_position = muzzle.global_position
+	bullet_instance.global_rotation = global_rotation
+	get_tree().root.add_child(bullet_instance)
+	
+	# Odotetaan määritetty aika ennen seuraavaa laukausta
+	await get_tree().create_timer(shoot_cooldown).timeout
+	can_shoot = true
