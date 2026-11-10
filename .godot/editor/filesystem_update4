@@ -1,9 +1,5 @@
-res://Scenes/city_level.tscn
-res://Scenes/clouds.tscn
-res://Scenes/desert_level.tscn
-res://Scenes/forest_level.tscn
-res://Scripts/main.gd
-res://Scripts/player.gd
-res://Scripts/rocks.gd
-res://Scripts/treetrunk.gd
+res://Art/blur.gdshader
+res://Scenes/luoti.tscn
+res://Scenes/luoti.gd
 res://Scenes/player.tscn
+res://Scripts/player.gd
