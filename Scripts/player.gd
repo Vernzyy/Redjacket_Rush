@@ -6,6 +6,9 @@ extends CharacterBody2D
 var can_shoot: bool = true
 @export var shoot_cooldown: float = 0.25
 
+@export var muzzle_crouch_offset: float = 10.0
+var muzzle_standing_y: float
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("shoot"):
 		shoot()
@@ -35,6 +38,8 @@ func _ready() -> void:
 	health = max_health
 	standing_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 	crouching_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
+	muzzle_standing_y = muzzle.position.y
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -79,6 +84,8 @@ func _physics_process(delta: float) -> void:
 			$CollisionStanding.set_deferred("disabled", false)
 			$CollisionCrouching.set_deferred("disabled", true)
 			$AnimatedSprite2D.play("idle")
+	var crouching := Input.is_action_pressed("crouch") and not jumping
+	muzzle.position.y = muzzle_standing_y + (muzzle_crouch_offset if crouching else 0.0)
 		
 	move_and_slide()
 
@@ -127,7 +134,6 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	jumping = false
-	
 
 
 func shoot() -> void:
