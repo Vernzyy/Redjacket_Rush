@@ -1,9 +1,7 @@
-<<<<<<< Updated upstream
-Marker2D
-=======
-Timer
->>>>>>> Stashed changes
+VisibleOnScreenNotifier2D
 Area2D
+Marker2D
+Timer
 CollisionShape2D
 Sprite2D
 AnimatedSprite2D

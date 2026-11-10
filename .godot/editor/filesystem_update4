@@ -1,0 +1,8 @@
+res://Scenes/main.tscn
+res://Scripts/player.gd
+res://Scenes/luoti.tscn
+res://Scripts/bullet_hurtbox.gd
+res://Scripts/luoti.gd
+res://Scenes/enemy.tscn
+res://Scripts/enemy.gd
+res://Scenes/player.tscn
