@@ -1,9 +1,9 @@
+res://Scenes/city_level.tscn
 res://Scenes/clouds.tscn
 res://Scenes/desert_level.tscn
 res://Scenes/forest_level.tscn
-res://Scripts/cactus.gd
 res://Scripts/main.gd
 res://Scripts/player.gd
-res://Scripts/quicksand.gd
 res://Scripts/rocks.gd
-res://Scenes/city_level.tscn
+res://Scripts/treetrunk.gd
+res://Scenes/player.tscn
