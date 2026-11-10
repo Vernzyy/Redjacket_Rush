@@ -8,7 +8,7 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	# Jos kohteella on "take_damage"- tai "destroy"-funktio, kutsutaan sitä
 	if body.has_method("take_damage"):
-		body.take_damage()
+		body.take_damage(1)
 	elif body.has_method("destroy"):
 		body.destroy()
 	else:

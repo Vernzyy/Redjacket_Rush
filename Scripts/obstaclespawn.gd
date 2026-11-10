@@ -7,21 +7,20 @@ extends Marker2D
 
 func _ready() -> void:
 	pass
+	
+const CACTUS_SCENE = preload("res://Scenes/cactus.tscn")
 
 func _on_timer_timeout() -> void:
 	timer.start(randi_range(3, 6))
-	var obstacles: Array
+	
+	# Tarkistetaan taso ja luodaan este sen mukaan
 	if main.current_level == main.ForestLevel:
-		obstacles = [$Treetrunk, $Rocks]
-	elif main.current_level == main.DesertLevel:
-		obstacles = [$Cactus, $Quicksand]
-	else:
+		# Voit lisätä puun rungolle tai kivelle oman .tscn-tiedoston myöhemmin samalla tavalla
 		return
-
-	var new_obstacle = obstacles.pick_random().duplicate()
-	new_obstacle.visible = true
-	main.add_child(new_obstacle)
-	new_obstacle.global_position = global_position
+	elif main.current_level == main.DesertLevel:
+		var new_cactus = CACTUS_SCENE.instantiate()
+		get_tree().current_scene.add_child(new_cactus)
+		new_cactus.global_position = global_position
 
 func _on_timer_2_timeout() -> void:
 	timer2.start(randi_range(3, 5))
