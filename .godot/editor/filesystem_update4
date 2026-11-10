@@ -1,5 +1,3 @@
-res://Art/blur.gdshader
-res://Scenes/luoti.tscn
-res://Scenes/luoti.gd
 res://Scenes/player.tscn
+res://Art/blur.gdshader
 res://Scripts/player.gd

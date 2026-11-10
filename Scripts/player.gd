@@ -6,6 +6,15 @@ extends CharacterBody2D
 var can_shoot: bool = true
 @export var shoot_cooldown: float = 0.25
 
+# Lisää nämä tähän väliin:
+var muzzle_default_y: float
+
+func _ready() -> void:
+	muzzle_default_y = $Muzzle.position.y
+	health = max_health
+	standing_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
+	crouching_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("shoot"):
 		shoot()
@@ -31,11 +40,14 @@ var invincible := false
 @onready var standing_hurtbox: Area2D = $HurtboxStanding
 @onready var crouching_hurtbox: Area2D = $HurtboxCrouching
 
-func _ready() -> void:
-	health = max_health
-	standing_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
-	crouching_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
+
+	
+	
 func _physics_process(delta: float) -> void:
+	if Input.is_action_pressed("crouch"):
+		$Muzzle.position.y = 5  # Laita tähän lukuun sopiva arvo, jotta piippu siirtyy alas
+	else:
+		$Muzzle.position.y = -10  # Normaali korkeus (tai alkuperäinen arvo)
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -54,13 +66,13 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction:
 		velocity.x = direction * SPEED
+		# Päivitetään katselusuunta VAIN silloin, kun oikeasti liikutaan
+		if direction < 0:
+			$AnimatedSprite2D.flip_h = true
+		else:
+			$AnimatedSprite2D.flip_h = false
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-		
-	if velocity.x < 0:
-		$AnimatedSprite2D.flip_h = true
-	else:
-		$AnimatedSprite2D.flip_h = false
 	
 	if not is_on_floor():
 		$AnimatedSprite2D.play("jump")
@@ -137,11 +149,18 @@ func shoot() -> void:
 	
 	can_shoot = false
 	
+	# Soitetaan ampumisääni täällä
+	$ShootSound.play()
+	
 	var bullet_instance = bullet_scene.instantiate()
 	bullet_instance.global_position = muzzle.global_position
-	bullet_instance.global_rotation = global_rotation
+	
+	if $AnimatedSprite2D.flip_h:
+		bullet_instance.scale.x = -1
+	else:
+		bullet_instance.scale.x = 1
+		
 	get_tree().root.add_child(bullet_instance)
 	
-	# Odotetaan määritetty aika ennen seuraavaa laukausta
 	await get_tree().create_timer(shoot_cooldown).timeout
 	can_shoot = true
