@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://l726id6h2sjb"]
 
-[ext_resource type="Script" uid="uid://ukbv3g0jq0te" path="res://Scenes/luoti.gd" id="1_ljbxb"]
+[ext_resource type="Script" uid="uid://ukbv3g0jq0te" path="res://Scripts/luoti.gd" id="1_ljbxb"]
 [ext_resource type="Texture2D" uid="uid://dlu6imvj0ixwf" path="res://Art/patruuna.png" id="1_qay23"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_op1xx"]
