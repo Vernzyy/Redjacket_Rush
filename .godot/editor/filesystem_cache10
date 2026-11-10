@@ -1,95 +1,95 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1794317859
-export_presets.cfg::TextFile::-1::1794317647::0::1::::<><><>0<>0<><>::
-pöö.txt::TextFile::-1::1794299179::0::1::::<><><>0<>0<><>::
-README.md::TextFile::-1::1794300022::0::1::::<><><>0<>0<><>::
-testi.txt::TextFile::-1::1793705346::0::1::::<><><>0<>0<><>::
-::res://Art/::1794311193
-auto.png::CompressedTexture2D::3035864528607349552::1794218961::1794218961::1::::<><><>0<>0<>a99814d4f2e2ad561212f4e7629065d8<>res://.godot/imported/auto.png-6cbf11469c6b10613bdc68b19b2c2820.ctex::
-blur.gdshader::Shader::1592949308414691990::1794299268::0::1::::<><><>0<>0<><>::
-cactus(2).png::CompressedTexture2D::4439241487203644888::1794049331::1794049331::1::::<><><>0<>0<>dc6395aab3cf9eedc45c352f2be93b53<>res://.godot/imported/cactus(2).png-26a2c283f9c60854d6ed070bca30997d.ctex::
-cactus(3).png::CompressedTexture2D::8068175912574159056::1794049331::1794049331::1::::<><><>0<>0<>a02e3acc1fce5dca5b62f41ff02f2df8<>res://.godot/imported/cactus(3).png-6273a33c7f0362aa7dcba48669a68543.ctex::
-EnemySpriteSheet.png::CompressedTexture2D::1579700816806205687::1793711005::1793711222::1::::<><><>0<>0<>c99e883abb005579e86400758acdbecf<>res://.godot/imported/EnemySpriteSheet.png-cea02733578342c1a6c0411d90395e1e.ctex::
-kauppa.png::CompressedTexture2D::4914566065903878999::1794218961::1794218961::1::::<><><>0<>0<>a09b913879aca14512dc6e335238e543<>res://.godot/imported/kauppa.png-981ef9b6a7a6cfdcf1a20c90f4d6bfd9.ctex::
-patruuna.png::CompressedTexture2D::7974524062469617917::1794218961::1794218961::1::::<><><>0<>0<>d58bf0e2e7b91c2a8dab9abd9767c234<>res://.godot/imported/patruuna.png-ac17e6daf3446e165185f46a25ef9ff8.ctex::
-playerframes.tres::SpriteFrames::2730794564761737056::1794049331::0::1::::<><><>0<>0<><>::uid://dwpvda868d48w::::res://Art/PlayerSpriteSheet.webp
-PlayerSpriteSheet.webp::CompressedTexture2D::8735662744088018228::1793704853::1793705353::1::::<><><>0<>0<>d03fa382590f919e5cbdc84a1de6e658<>res://.godot/imported/PlayerSpriteSheet.webp-4b9780829b9b32d230fbd7ddd334f676.ctex::
-quicksand(1).png::CompressedTexture2D::4453016305366174466::1794219540::1794219603::1::::<><><>0<>0<>df61b612112336dafe5cf92a0d9112ca<>res://.godot/imported/quicksand(1).png-b57d2d063262f70c0bef8c8ea24e09cc.ctex::
-quicksand(2).png::CompressedTexture2D::3115990853070757274::1794219544::1794219603::1::::<><><>0<>0<>2708bfaa673d08955bc36bac6c5f836e<>res://.godot/imported/quicksand(2).png-5c29a5ac6c86d59ec3dc725d97ead8e9.ctex::
-quicksand(3).png::CompressedTexture2D::6033915056293019349::1794219548::1794219603::1::::<><><>0<>0<>562abd388ea9f6223f602c1aabc10b5a<>res://.godot/imported/quicksand(3).png-58bc359e9a8a71c2fd434f6686eeecb6.ctex::
-rock formation2.png::CompressedTexture2D::8631078913878557892::1794049331::1794049331::1::::<><><>0<>0<>6b8a1a826dd32cb79fd9843d1ed0f7a3<>res://.godot/imported/rock formation2.png-64d8e0ed1180df000e4a8ed0414413f9.ctex::
-rock formation.png::CompressedTexture2D::1767152514221647104::1793704655::1793704799::1::::<><><>0<>0<>40bd4a74b44ed543072b3bef3009c547<>res://.godot/imported/rock formation.png-d3cfa39efc772da849dbb25bbf767506.ctex::
-shot_cactus(1).png::CompressedTexture2D::1127789150188961144::1794049331::1794049331::1::::<><><>0<>0<>f6b9f6bbb4de3e01f6b6ff98e1425ee8<>res://.godot/imported/shot_cactus(1).png-d4ccf05e48fcb9f305a4abcf9f209dbe.ctex::
-shot_cactus(2).png::CompressedTexture2D::4742311013621632850::1794049331::1794049331::1::::<><><>0<>0<>6b9d9b1c2f01c4bf3219ffa2c404fe73<>res://.godot/imported/shot_cactus(2).png-92730d8bc00b3bd60133b81d3d8416f9.ctex::
-shot_cactus(3).png::CompressedTexture2D::3673854170503574788::1794049331::1794049331::1::::<><><>0<>0<>61c971bdecc3d66dec5115adf52ffa64<>res://.godot/imported/shot_cactus(3).png-a8c8d1482b0ebe313c4b071500a1dfab.ctex::
-sieni.png::CompressedTexture2D::3238753130953379294::1794218961::1794218961::1::::<><><>0<>0<>f8d864ba5ff1def0a5680dd825f45cd1<>res://.godot/imported/sieni.png-e58176d7276b2f74d92313746b8daf5f.ctex::
-sro.png::CompressedTexture2D::5367488954217772647::1794311193::1794311193::1::::<><><>0<>0<>41bdc1c1398d1bc3e83dbf6d021ab00d<>res://.godot/imported/sro.png-fb10a6806e677a3018fc480d935f47b3.ctex::
-srologo.png::CompressedTexture2D::6791885110708892811::1794310978::1794311052::1::::<><><>0<>0<>baa6ddfb8151e4cf4c3d323d2f45df97<>res://.godot/imported/srologo.png-a20162c676d935391e142cbc9c66af0b.ctex::
-tree trunk.png::CompressedTexture2D::493920898087149445::1793704655::1793704799::1::::<><><>0<>0<>d1573874475f364f1986c608a6b8dd7d<>res://.godot/imported/tree trunk.png-9b1f500dbd879c89b3923207b274c98d.ctex::
-tsydän.png::CompressedTexture2D::8824389759471448910::1794218961::1794218961::1::::<><><>0<>0<>4393ec95ee1339a1c5e0f8275a173687<>res://.godot/imported/tsydän.png-ad08e3faa3929b5a936410850f0c9044.ctex::
-Tyhjäsydän.png::CompressedTexture2D::5939951845890887006::1794218961::1794218961::1::::<><><>0<>0<>3bb22062909b30ef706d92506d5615f8<>res://.godot/imported/Tyhjäsydän.png-2e0220c32b567fbcd98bfc9a34bf6828.ctex::
-::res://Art/[1] Forest Level/::1794317764
-ForestBack.png::CompressedTexture2D::7480540009011625454::1794299179::1794317764::1::::<><><>0<>0<>5d6ffbe34b1f056d3e33806ee6a7935d<>res://.godot/imported/ForestBack.png-6a4ca2a96795175b42f0c78af3028c5a.ctex::
-ForestCloud.png::CompressedTexture2D::2252711286909141434::1794299179::1794317764::1::::<><><>0<>0<>6fb9a32d0cca87790448e16d21878c58<>res://.godot/imported/ForestCloud.png-7e5a92746e1137534c34ab2b3c979c3d.ctex::
-ForestMid.png::CompressedTexture2D::1357996930443546625::1794299179::1794317764::1::::<><><>0<>0<>3a11ade625a966fdccd1ed99c33d167f<>res://.godot/imported/ForestMid.png-e27c480df9caf6ec0d49c2ef4eabab10.ctex::
-ForestPath.png::CompressedTexture2D::3849902969397754457::1794299179::1794317764::1::::<><><>0<>0<>81605324f41917a07ddbdd16c019ebac<>res://.godot/imported/ForestPath.png-8cfa679770c25bf39c747cf575b9bc47.ctex::
-ForestSun.png::CompressedTexture2D::7148391936765328187::1794299179::1794317764::1::::<><><>0<>0<>83b5dd2bfdd25a334d3b85784c6320b6<>res://.godot/imported/ForestSun.png-3fca3beda999e6f86b0165954ce1f5ec.ctex::
-::res://Art/[2] Desert Level/::1794317764
-DesertBack.png::CompressedTexture2D::5286400823805125688::1794299179::1794317764::1::::<><><>0<>0<>eed590de7539bc72687d25e794f6ca62<>res://.godot/imported/DesertBack.png-77cd0ec584c79d467ae6249b1ab0dcc2.ctex::
-DesertFront.png::CompressedTexture2D::7056264609904154667::1794299179::1794317764::1::::<><><>0<>0<>0f8b886bfefa0f6edcb6e6583ddf5ebb<>res://.godot/imported/DesertFront.png-7ab3044a090f83cefd5a86414a6e9f2d.ctex::
-DesertMid.png::CompressedTexture2D::2057483696773349926::1794299179::1794317764::1::::<><><>0<>0<>bd9b27b76216a67d0378b20e4cfdf021<>res://.godot/imported/DesertMid.png-3bfdf3c2ebc4117fb051a93fe5543d60.ctex::
-DesertPath.png::CompressedTexture2D::308118721984873301::1794299179::1794317764::1::::<><><>0<>0<>176c900900bca8c44c659308426e0a77<>res://.godot/imported/DesertPath.png-9f4024472a3c95cee3920d7d145fe4ba.ctex::
-DesertSun.png::CompressedTexture2D::3794336605927234668::1794299179::1794317764::1::::<><><>0<>0<>f5c360993df13e1da3d783397ca2d789<>res://.godot/imported/DesertSun.png-781167d90a3e98461855f5ac2cda3f75.ctex::
-::res://Art/[4] City Level/::1794317764
-CityBack.png::CompressedTexture2D::1582420864561964852::1794299179::1794317764::1::::<><><>0<>0<>27d0dba31279da67507a8ef3280d00c7<>res://.godot/imported/CityBack.png-373328484ccc33f5a020706591e7ee06.ctex::
-CityFront.png::CompressedTexture2D::93474408171843063::1794299179::1794317764::1::::<><><>0<>0<>66917563402899ec3fd58ba1117e8f96<>res://.godot/imported/CityFront.png-a2228c2a4792204d2570a9fce0730f51.ctex::
-CityMid.png::CompressedTexture2D::1976898187960254667::1794299179::1794317764::1::::<><><>0<>0<>23d40d08a75caa4fa00db8148f27deae<>res://.godot/imported/CityMid.png-44f0ed6548220b1690d397d2b0348214.ctex::
-CityMoon.png::CompressedTexture2D::3764566788747716699::1794299179::1794317764::1::::<><><>0<>0<>dd9b7a4abb92d0c7f8c0c2841ce0f41d<>res://.godot/imported/CityMoon.png-ca2f3d8cda26fe97d196c9d25bd343be.ctex::
-CityPlayerPath1.png::CompressedTexture2D::7474787076056904624::1794299179::1794317764::1::::<><><>0<>0<>b9b6c70e61f24353c8fa163a1d32f923<>res://.godot/imported/CityPlayerPath1.png-ab0f3a963b1273523260013e565cefec.ctex::
-CityPlayerPath2.png::CompressedTexture2D::4603306050156078362::1794299179::1794317764::1::::<><><>0<>0<>f0200a5c1417679823ba688252779fc3<>res://.godot/imported/CityPlayerPath2.png-25a8486fa7a393fca0a4338a45ca3e66.ctex::
-::res://Audio/::1794299179
-::res://Audio/Music/::1794317763
-Autiomaa (mp3cut.net).mp3::AudioStreamMP3::414149256419619097::1794299179::1794317763::1::::<><><>0<>0<>ca3b5de2a492b3644402346532fce3ae<>res://.godot/imported/Autiomaa (mp3cut.net).mp3-559085502a9e3f70ae6879545e116acb.mp3str::
-Kaupunki (mp3cut.net).mp3::AudioStreamMP3::214352746610186834::1794299179::1794317763::1::::<><><>0<>0<>0406e7230b068af693d2abeddca732af<>res://.godot/imported/Kaupunki (mp3cut.net).mp3-be07111857f0e22c8c2c85c1a3b5b900.mp3str::
-metsäsound (1) (mp3cut.net).mp3::AudioStreamMP3::2779613694462891038::1794299179::1794317763::1::::<><><>0<>0<>899a88ca4d8da78f1fd0a4c039701d98<>res://.godot/imported/metsäsound (1) (mp3cut.net).mp3-defebda8928652741edcd6ec5dcff5aa.mp3str::
-pyramiidi (mp3cut.net).mp3::AudioStreamMP3::7894548331668348394::1794299179::1794317763::1::::<><><>0<>0<>bcb9ad01000f5e1cc3414d9dd3d36031<>res://.godot/imported/pyramiidi (mp3cut.net).mp3-31f69ec097d3553aa2e762b7b7794dea.mp3str::
-::res://Audio/SFX/::1794317764
-Ampumisääni.wav::AudioStreamWAV::8222571507732447527::1794299179::1794317764::1::::<><><>0<>0<>6a067e5b802ba6e0efdf63471df32718<>res://.godot/imported/Ampumisääni.wav-5f1413559474de315726b50deac8f713.sample::
-Hyppysoundi.wav::AudioStreamWAV::8129761322495194788::1794299179::1794317764::1::::<><><>0<>0<>f01ac3a264b9cade0234100a31b5add7<>res://.godot/imported/Hyppysoundi.wav-71bec782dc366dea5e79ba95c508d995.sample::
-Kuolema.mp3::AudioStreamMP3::714857950973997340::1794299179::1794299179::1::::<><><>0<>0<>177c791aefd432c27272ebe2d4a04260<>res://.godot/imported/Kuolema.mp3-22bcc5d66f09ad8012452f644a5f5624.mp3str::
-::res://Scenes/::1794317676
-bullet.tscn::PackedScene::8698525671236891573::1794317676::0::1::::<><><>0<>0<><>::
-city_level.tscn::PackedScene::2076351080026660488::1794299179::0::1::::<><><>0<>0<><>::uid://btvt4n68ojrl0::::res://Art/[4] City Level/CityMoon.png<>uid://7dh3cucne42a::::res://Art/[1] Forest Level/ForestCloud.png<>uid://wxvv3t8hrxc5::::res://Art/blur.gdshader<>uid://wssif7o8lsu3::::res://Art/[4] City Level/CityBack.png<>uid://3fvhvk7uoj1d::::res://Art/[4] City Level/CityMid.png<>uid://covvneytgu11d::::res://Scenes/clouds.tscn<>uid://deq3wevmngrqm::::res://Art/[4] City Level/CityPlayerPath1.png<>uid://bljrlm8kqfe2::::res://Art/[4] City Level/CityFront.png<>uid://db3mglkw0vgk::::res://Audio/Music/Kaupunki (mp3cut.net).mp3
-cloudrandomparent.tscn::PackedScene::6268885050509266887::1794299179::0::1::::<><><>0<>0<><>::uid://vwrpjhwf6j3j::::res://Scripts/cloud_random_parent.gd<>uid://7dh3cucne42a::::res://Art/[1] Forest Level/ForestCloud.png<>uid://cpyiwn0ou0bsy::::res://Scripts/cloud_random.gd
-clouds.tscn::PackedScene::5800135631363584831::1794299179::0::1::::<><><>0<>0<><>::uid://7dh3cucne42a::::res://Art/[1] Forest Level/ForestCloud.png<>uid://ddya0sqvrr1vp::::res://Scripts/cloudsspeed.gd
-desert_level.tscn::PackedScene::7565587066594087879::1794299179::0::1::::<><><>0<>0<><>::uid://mpkbutnmuuhs::::res://Scripts/desert_level.gd<>uid://bucaf08ust31q::::res://Art/[2] Desert Level/DesertSun.png<>uid://chk1iqdfkjte3::::res://Art/[2] Desert Level/DesertBack.png<>uid://wxvv3t8hrxc5::::res://Art/blur.gdshader<>uid://eniw152742xt::::res://Art/[2] Desert Level/DesertPath.png<>uid://4kwprab3os5s::::res://Art/[2] Desert Level/DesertMid.png<>uid://f5u8ijkg174p::::res://Audio/Music/Autiomaa (mp3cut.net).mp3<>uid://c7sdwafh6dqjr::::res://Art/[2] Desert Level/DesertFront.png<>uid://dm7jxcl7pibr1::::res://Art/cactus(3).png
-enemy.tscn::PackedScene::8153979636178841512::1794317647::0::1::::<><><>0<>0<><>::uid://bs1am4pvy4404::::res://Scripts/enemy.gd<>uid://wrhpas3km2w6::::res://Art/EnemySpriteSheet.png<>uid://cuojqwup3jh3h::::res://Scripts/enemy_hit_damage.gd<>uid://djk1laudutl30::::res://Scripts/enemy_hitbox.gd
-floor.tscn::PackedScene::6248103776921688608::1793704655::0::1::::<><><>0<>0<><>::
-forest_level.tscn::PackedScene::3051024778621863561::1794299179::0::1::::<><><>0<>0<><>::uid://dy6xy4peupoy8::::res://Scripts/forest_level.gd<>uid://covvneytgu11d::::res://Scenes/clouds.tscn<>uid://detvnvt87k6b7::::res://Art/[1] Forest Level/ForestBack.png<>uid://c83y8aisgvjgd::::res://Art/[1] Forest Level/ForestSun.png<>uid://7dh3cucne42a::::res://Art/[1] Forest Level/ForestCloud.png<>uid://wxvv3t8hrxc5::::res://Art/blur.gdshader<>uid://tl3am04iewbh::::res://Art/[1] Forest Level/ForestMid.png<>uid://bu36lsm5apis4::::res://Art/[1] Forest Level/ForestPath.png<>uid://bfup3je70wt15::::res://Audio/Music/metsäsound (1) (mp3cut.net).mp3
-main.tscn::PackedScene::5635154163532176580::1794317647::0::1::::<><><>0<>0<><>::uid://dni6178hpjabt::::res://Scenes/player.tscn<>uid://cemdqx36vs1su::::res://Scripts/main.gd<>uid://cvavmd63w7nrk::::res://Scenes/floor.tscn<>uid://bnr5gyyec5u4o::::res://Scripts/camera.gd<>uid://cwo3rml1g4j5y::::res://Scripts/rocks.gd<>uid://yvk3536rjjq1::::res://Scripts/Treetrunk_damage.gd<>uid://hbi2mu35sq7v::::res://Art/tree trunk.png<>uid://du77uxwfjc6ls::::res://Art/rock formation2.png<>uid://bnvax3ww487pd::::res://Scripts/cactus.gd<>uid://bfuih3pouqaq5::::res://Scripts/rocks_damage.gd<>uid://b4inwnqb28qfw::::res://Art/cactus(2).png<>uid://dof34an74x401::::res://Scenes/enemy.tscn<>uid://qckr1bty1als::::res://Art/shot_cactus(1).png<>uid://b8thf08mo5v8m::::res://Art/shot_cactus(2).png<>uid://b1tcxklc75xwc::::res://Scripts/obstaclespawn.gd<>uid://ccksgnn44niul::::res://Scripts/treetrunk.gd<>uid://bslv3uxvbu0xc::::res://Art/shot_cactus(3).png<>uid://b4pcr7k1ateik::::res://Art/quicksand(1).png<>uid://coam156hyhw5v::::res://Scripts/quicksand.gd<>uid://dx6j4ruuncqik::::res://Scripts/start_camera.gd<>uid://bknn6cxyhntfm::::res://Art/quicksand(2).png<>uid://c7g73wgutn8wx::::res://Scripts/cactus_damage.gd<>uid://cr74x1rwi7gjl::::res://Art/quicksand(3).png<>uid://deramwruoj5kf::::res://Scripts/quicksand_damage.gd
-player.tscn::PackedScene::8090162429887687181::1794317647::0::1::::<><><>0<>0<><>::uid://bwdqh4oltv4jl::::res://Scripts/player.gd<>uid://dwpvda868d48w::::res://Art/PlayerSpriteSheet.webp
-::res://Scripts/::1794317676
-bullet_hurtbox.gd::GDScript::4649359294229598770::1794317647::0::1::::<>Area2D<><>0<>0<><>::
-cactus.gd::GDScript::3342270162761758745::1794317647::0::1::::<>StaticBody2D<><>0<>0<><>::
-cactus_damage.gd::GDScript::7033264742042639391::1794299179::0::1::::<>Area2D<><>0<>0<><>::
-camera.gd::GDScript::3335803595174288584::1794049331::0::1::::<>Camera2D<><>0<>0<><>::
-clouds.gd::GDScript::5803277229227090108::1794049331::0::1::::<>Sprite2D<><>0<>0<><>::
-cloudsspeed.gd::GDScript::7419419264053191161::1794049331::0::1::::<>Sprite2D<><>0<>0<><>::
-cloud_random.gd::GDScript::5875744833549631240::1793704655::0::1::::<>Sprite2D<><>0<>0<><>::
-cloud_random_parent.gd::GDScript::1520441487304871469::1793704655::0::1::::<>Parallax2D<><>0<>0<><>::
-desert_level.gd::GDScript::873841826114647568::1794049331::0::1::::<>Node2D<><>0<>0<><>::
-enemy.gd::GDScript::3703516667646707499::1794317647::0::1::::<>CharacterBody2D<><>0<>0<><>::
-enemy_hitbox.gd::GDScript::7813203737966956085::1794310978::0::1::::<>Area2D<><>0<>0<><>::
-enemy_hit_damage.gd::GDScript::6206095741470166211::1794310978::0::1::::<>Area2D<><>0<>0<><>::
-forest_level.gd::GDScript::8909230905213575041::1794049331::0::1::::<>Node2D<><>0<>0<><>::
-luoti.gd::GDScript::1424520350037216286::1794317647::0::1::::<>Area2D<><>0<>0<><>::
-main.gd::GDScript::5078581251396703008::1794299179::0::1::::<>Node2D<><>0<>0<><>::
-obstaclespawn.gd::GDScript::4250716845215614394::1794310978::0::1::::<>Marker2D<><>0<>0<><>::
-player.gd::GDScript::3937753894764045801::1794317676::0::1::::<>CharacterBody2D<><>0<>0<><>::
-quicksand.gd::GDScript::5756261836813243201::1794227017::0::1::::<>StaticBody2D<><>0<>0<><>::
-quicksand_damage.gd::GDScript::7475134459680491833::1794317647::0::1::::<>Area2D<><>0<>0<><>::
-rocks.gd::GDScript::6347628298737136256::1794228805::0::1::::<>StaticBody2D<><>0<>0<><>::
-rocks_damage.gd::GDScript::2779152187953246846::1794299179::0::1::::<>Area2D<><>0<>0<><>::
-start_camera.gd::GDScript::8838200330807260218::1794049331::0::1::::<>Area2D<><>0<>0<><>::
-treetrunk.gd::GDScript::4934967157079001579::1794228805::0::1::::<>StaticBody2D<><>0<>0<><>::
-Treetrunk_damage.gd::GDScript::1728542972691642774::1794299179::0::1::::<>Area2D<><>0<>0<><>::
+::res://::1794321758
+export_presets.cfg::TextFile::-1::1794321682::0::1::::<><><>0<>0<><>::
+pöö.txt::TextFile::-1::1794321682::0::1::::<><><>0<>0<><>::
+README.md::TextFile::-1::1794321682::0::1::::<><><>0<>0<><>::
+testi.txt::TextFile::-1::1793730588::0::1::::<><><>0<>0<><>::
+::res://Art/::1794321682
+auto.png::CompressedTexture2D::3035864528607349552::1794235529::1794321760::1::::<><><>0<>0<>a99814d4f2e2ad561212f4e7629065d8<>res://.godot/imported/auto.png-6cbf11469c6b10613bdc68b19b2c2820.ctex::
+blur.gdshader::Shader::1592949308414691990::1793736814::0::1::::<><><>0<>0<><>::
+cactus(2).png::CompressedTexture2D::4439241487203644888::1794235529::1794321760::1::::<><><>0<>0<>dc6395aab3cf9eedc45c352f2be93b53<>res://.godot/imported/cactus(2).png-26a2c283f9c60854d6ed070bca30997d.ctex::
+cactus(3).png::CompressedTexture2D::8068175912574159056::1793739262::1793740238::1::::<><><>0<>0<>a02e3acc1fce5dca5b62f41ff02f2df8<>res://.godot/imported/cactus(3).png-6273a33c7f0362aa7dcba48669a68543.ctex::
+EnemySpriteSheet.png::CompressedTexture2D::1579700816806205687::1793730588::1793735539::1::::<><><>0<>0<>c99e883abb005579e86400758acdbecf<>res://.godot/imported/EnemySpriteSheet.png-cea02733578342c1a6c0411d90395e1e.ctex::
+kauppa.png::CompressedTexture2D::4914566065903878999::1794235529::1794321761::1::::<><><>0<>0<>a09b913879aca14512dc6e335238e543<>res://.godot/imported/kauppa.png-981ef9b6a7a6cfdcf1a20c90f4d6bfd9.ctex::
+patruuna.png::CompressedTexture2D::7974524062469617917::1794235529::1794321766::1::::<><><>0<>0<>d58bf0e2e7b91c2a8dab9abd9767c234<>res://.godot/imported/patruuna.png-ac17e6daf3446e165185f46a25ef9ff8.ctex::
+playerframes.tres::SpriteFrames::2730794564761737056::1794235529::0::1::::<><><>0<>0<><>::uid://dwpvda868d48w::::res://Art/PlayerSpriteSheet.webp
+PlayerSpriteSheet.webp::CompressedTexture2D::8735662744088018228::1793730588::1793735539::1::::<><><>0<>0<>d03fa382590f919e5cbdc84a1de6e658<>res://.godot/imported/PlayerSpriteSheet.webp-4b9780829b9b32d230fbd7ddd334f676.ctex::
+quicksand(1).png::CompressedTexture2D::4453016305366174466::1794235529::1794321760::1::::<><><>0<>0<>df61b612112336dafe5cf92a0d9112ca<>res://.godot/imported/quicksand(1).png-b57d2d063262f70c0bef8c8ea24e09cc.ctex::
+quicksand(2).png::CompressedTexture2D::3115990853070757274::1794235529::1794321760::1::::<><><>0<>0<>2708bfaa673d08955bc36bac6c5f836e<>res://.godot/imported/quicksand(2).png-5c29a5ac6c86d59ec3dc725d97ead8e9.ctex::
+quicksand(3).png::CompressedTexture2D::6033915056293019349::1794235529::1794321760::1::::<><><>0<>0<>562abd388ea9f6223f602c1aabc10b5a<>res://.godot/imported/quicksand(3).png-58bc359e9a8a71c2fd434f6686eeecb6.ctex::
+rock formation2.png::CompressedTexture2D::8631078913878557892::1793739070::1793739082::1::::<><><>0<>0<>6b8a1a826dd32cb79fd9843d1ed0f7a3<>res://.godot/imported/rock formation2.png-64d8e0ed1180df000e4a8ed0414413f9.ctex::
+rock formation.png::CompressedTexture2D::1767152514221647104::1793730588::1793735539::1::::<><><>0<>0<>40bd4a74b44ed543072b3bef3009c547<>res://.godot/imported/rock formation.png-d3cfa39efc772da849dbb25bbf767506.ctex::
+shot_cactus(1).png::CompressedTexture2D::1127789150188961144::1794235529::1794321760::1::::<><><>0<>0<>f6b9f6bbb4de3e01f6b6ff98e1425ee8<>res://.godot/imported/shot_cactus(1).png-d4ccf05e48fcb9f305a4abcf9f209dbe.ctex::
+shot_cactus(2).png::CompressedTexture2D::4742311013621632850::1794235529::1794321760::1::::<><><>0<>0<>6b9d9b1c2f01c4bf3219ffa2c404fe73<>res://.godot/imported/shot_cactus(2).png-92730d8bc00b3bd60133b81d3d8416f9.ctex::
+shot_cactus(3).png::CompressedTexture2D::3673854170503574788::1794235529::1794321760::1::::<><><>0<>0<>61c971bdecc3d66dec5115adf52ffa64<>res://.godot/imported/shot_cactus(3).png-a8c8d1482b0ebe313c4b071500a1dfab.ctex::
+sieni.png::CompressedTexture2D::3238753130953379294::1794235529::1794321762::1::::<><><>0<>0<>f8d864ba5ff1def0a5680dd825f45cd1<>res://.godot/imported/sieni.png-e58176d7276b2f74d92313746b8daf5f.ctex::
+sro.png::CompressedTexture2D::5367488954217772647::1794321682::1794321760::1::::<><><>0<>0<>41bdc1c1398d1bc3e83dbf6d021ab00d<>res://.godot/imported/sro.png-fb10a6806e677a3018fc480d935f47b3.ctex::
+srologo.png::CompressedTexture2D::6791885110708892811::1794321682::1794321760::1::::<><><>0<>0<>baa6ddfb8151e4cf4c3d323d2f45df97<>res://.godot/imported/srologo.png-a20162c676d935391e142cbc9c66af0b.ctex::
+tree trunk.png::CompressedTexture2D::493920898087149445::1793730588::1793735539::1::::<><><>0<>0<>d1573874475f364f1986c608a6b8dd7d<>res://.godot/imported/tree trunk.png-9b1f500dbd879c89b3923207b274c98d.ctex::
+tsydän.png::CompressedTexture2D::8824389759471448910::1794235529::1794321761::1::::<><><>0<>0<>4393ec95ee1339a1c5e0f8275a173687<>res://.godot/imported/tsydän.png-ad08e3faa3929b5a936410850f0c9044.ctex::
+Tyhjäsydän.png::CompressedTexture2D::5939951845890887006::1794235529::1794321761::1::::<><><>0<>0<>3bb22062909b30ef706d92506d5615f8<>res://.godot/imported/Tyhjäsydän.png-2e0220c32b567fbcd98bfc9a34bf6828.ctex::
+::res://Art/[1] Forest Level/::1794236410
+ForestBack.png::CompressedTexture2D::7480540009011625454::1794236410::1794321760::1::::<><><>0<>0<>5d6ffbe34b1f056d3e33806ee6a7935d<>res://.godot/imported/ForestBack.png-6a4ca2a96795175b42f0c78af3028c5a.ctex::
+ForestCloud.png::CompressedTexture2D::2252711286909141434::1794236410::1794321760::1::::<><><>0<>0<>6fb9a32d0cca87790448e16d21878c58<>res://.godot/imported/ForestCloud.png-7e5a92746e1137534c34ab2b3c979c3d.ctex::
+ForestMid.png::CompressedTexture2D::1357996930443546625::1794236410::1794321760::1::::<><><>0<>0<>3a11ade625a966fdccd1ed99c33d167f<>res://.godot/imported/ForestMid.png-e27c480df9caf6ec0d49c2ef4eabab10.ctex::
+ForestPath.png::CompressedTexture2D::3849902969397754457::1794236410::1794321760::1::::<><><>0<>0<>81605324f41917a07ddbdd16c019ebac<>res://.godot/imported/ForestPath.png-8cfa679770c25bf39c747cf575b9bc47.ctex::
+ForestSun.png::CompressedTexture2D::7148391936765328187::1794236410::1794321760::1::::<><><>0<>0<>83b5dd2bfdd25a334d3b85784c6320b6<>res://.godot/imported/ForestSun.png-3fca3beda999e6f86b0165954ce1f5ec.ctex::
+::res://Art/[2] Desert Level/::1794236410
+DesertBack.png::CompressedTexture2D::5286400823805125688::1794235529::1794321760::1::::<><><>0<>0<>eed590de7539bc72687d25e794f6ca62<>res://.godot/imported/DesertBack.png-77cd0ec584c79d467ae6249b1ab0dcc2.ctex::
+DesertFront.png::CompressedTexture2D::7056264609904154667::1794235529::1794321760::1::::<><><>0<>0<>0f8b886bfefa0f6edcb6e6583ddf5ebb<>res://.godot/imported/DesertFront.png-7ab3044a090f83cefd5a86414a6e9f2d.ctex::
+DesertMid.png::CompressedTexture2D::2057483696773349926::1794235529::1794321760::1::::<><><>0<>0<>bd9b27b76216a67d0378b20e4cfdf021<>res://.godot/imported/DesertMid.png-3bfdf3c2ebc4117fb051a93fe5543d60.ctex::
+DesertPath.png::CompressedTexture2D::308118721984873301::1794235529::1794321760::1::::<><><>0<>0<>176c900900bca8c44c659308426e0a77<>res://.godot/imported/DesertPath.png-9f4024472a3c95cee3920d7d145fe4ba.ctex::
+DesertSun.png::CompressedTexture2D::3794336605927234668::1794236410::1794321760::1::::<><><>0<>0<>f5c360993df13e1da3d783397ca2d789<>res://.godot/imported/DesertSun.png-781167d90a3e98461855f5ac2cda3f75.ctex::
+::res://Art/[4] City Level/::1794236410
+CityBack.png::CompressedTexture2D::1582420864561964852::1794236410::1794321760::1::::<><><>0<>0<>27d0dba31279da67507a8ef3280d00c7<>res://.godot/imported/CityBack.png-373328484ccc33f5a020706591e7ee06.ctex::
+CityFront.png::CompressedTexture2D::93474408171843063::1794236410::1794321760::1::::<><><>0<>0<>66917563402899ec3fd58ba1117e8f96<>res://.godot/imported/CityFront.png-a2228c2a4792204d2570a9fce0730f51.ctex::
+CityMid.png::CompressedTexture2D::1976898187960254667::1794236410::1794321760::1::::<><><>0<>0<>23d40d08a75caa4fa00db8148f27deae<>res://.godot/imported/CityMid.png-44f0ed6548220b1690d397d2b0348214.ctex::
+CityMoon.png::CompressedTexture2D::3764566788747716699::1794235529::1794321760::1::::<><><>0<>0<>dd9b7a4abb92d0c7f8c0c2841ce0f41d<>res://.godot/imported/CityMoon.png-ca2f3d8cda26fe97d196c9d25bd343be.ctex::
+CityPlayerPath1.png::CompressedTexture2D::7474787076056904624::1794235529::1794321760::1::::<><><>0<>0<>b9b6c70e61f24353c8fa163a1d32f923<>res://.godot/imported/CityPlayerPath1.png-ab0f3a963b1273523260013e565cefec.ctex::
+CityPlayerPath2.png::CompressedTexture2D::4603306050156078362::1794235529::1794321760::1::::<><><>0<>0<>f0200a5c1417679823ba688252779fc3<>res://.godot/imported/CityPlayerPath2.png-25a8486fa7a393fca0a4338a45ca3e66.ctex::
+::res://Audio/::1794235529
+::res://Audio/Music/::1794235529
+Autiomaa (mp3cut.net).mp3::AudioStreamMP3::414149256419619097::1794235529::1794321760::1::::<><><>0<>0<>ca3b5de2a492b3644402346532fce3ae<>res://.godot/imported/Autiomaa (mp3cut.net).mp3-559085502a9e3f70ae6879545e116acb.mp3str::
+Kaupunki (mp3cut.net).mp3::AudioStreamMP3::214352746610186834::1794235529::1794321760::1::::<><><>0<>0<>0406e7230b068af693d2abeddca732af<>res://.godot/imported/Kaupunki (mp3cut.net).mp3-be07111857f0e22c8c2c85c1a3b5b900.mp3str::
+metsäsound (1) (mp3cut.net).mp3::AudioStreamMP3::2779613694462891038::1794235529::1794321760::1::::<><><>0<>0<>899a88ca4d8da78f1fd0a4c039701d98<>res://.godot/imported/metsäsound (1) (mp3cut.net).mp3-defebda8928652741edcd6ec5dcff5aa.mp3str::
+pyramiidi (mp3cut.net).mp3::AudioStreamMP3::7894548331668348394::1794235529::1794321760::1::::<><><>0<>0<>bcb9ad01000f5e1cc3414d9dd3d36031<>res://.godot/imported/pyramiidi (mp3cut.net).mp3-31f69ec097d3553aa2e762b7b7794dea.mp3str::
+::res://Audio/SFX/::1794321682
+Ampumisääni.wav::AudioStreamWAV::8222571507732447527::1794235529::1794321766::1::::<><><>0<>0<>6a067e5b802ba6e0efdf63471df32718<>res://.godot/imported/Ampumisääni.wav-5f1413559474de315726b50deac8f713.sample::
+Hyppysoundi.wav::AudioStreamWAV::8129761322495194788::1794235529::1794321766::1::::<><><>0<>0<>f01ac3a264b9cade0234100a31b5add7<>res://.godot/imported/Hyppysoundi.wav-71bec782dc366dea5e79ba95c508d995.sample::
+Kuolema.mp3::AudioStreamMP3::714857950973997340::1794321682::1794321760::1::::<><><>0<>0<>177c791aefd432c27272ebe2d4a04260<>res://.godot/imported/Kuolema.mp3-22bcc5d66f09ad8012452f644a5f5624.mp3str::
+::res://Scenes/::1794321682
+bullet.tscn::PackedScene::8698525671236891573::1794321682::0::1::::<><><>0<>0<><>::uid://ukbv3g0jq0te::::res://Scripts/bullet.gd<>uid://dlu6imvj0ixwf::::res://Art/patruuna.png<>uid://b7igjefdxt0be::::res://Scripts/bullet_hurtbox.gd
+city_level.tscn::PackedScene::2076351080026660488::1794236410::0::1::::<><><>0<>0<><>::uid://btvt4n68ojrl0::::res://Art/[4] City Level/CityMoon.png<>uid://7dh3cucne42a::::res://Art/[1] Forest Level/ForestCloud.png<>uid://wxvv3t8hrxc5::::res://Art/blur.gdshader<>uid://wssif7o8lsu3::::res://Art/[4] City Level/CityBack.png<>uid://3fvhvk7uoj1d::::res://Art/[4] City Level/CityMid.png<>uid://covvneytgu11d::::res://Scenes/clouds.tscn<>uid://deq3wevmngrqm::::res://Art/[4] City Level/CityPlayerPath1.png<>uid://bljrlm8kqfe2::::res://Art/[4] City Level/CityFront.png<>uid://db3mglkw0vgk::::res://Audio/Music/Kaupunki (mp3cut.net).mp3
+cloudrandomparent.tscn::PackedScene::6268885050509266887::1794236410::0::1::::<><><>0<>0<><>::uid://vwrpjhwf6j3j::::res://Scripts/cloud_random_parent.gd<>uid://7dh3cucne42a::::res://Art/[1] Forest Level/ForestCloud.png<>uid://cpyiwn0ou0bsy::::res://Scripts/cloud_random.gd
+clouds.tscn::PackedScene::5800135631363584831::1794236410::0::1::::<><><>0<>0<><>::uid://7dh3cucne42a::::res://Art/[1] Forest Level/ForestCloud.png<>uid://ddya0sqvrr1vp::::res://Scripts/cloudsspeed.gd
+desert_level.tscn::PackedScene::7565587066594087879::1794236410::0::1::::<><><>0<>0<><>::uid://mpkbutnmuuhs::::res://Scripts/desert_level.gd<>uid://bucaf08ust31q::::res://Art/[2] Desert Level/DesertSun.png<>uid://chk1iqdfkjte3::::res://Art/[2] Desert Level/DesertBack.png<>uid://wxvv3t8hrxc5::::res://Art/blur.gdshader<>uid://eniw152742xt::::res://Art/[2] Desert Level/DesertPath.png<>uid://4kwprab3os5s::::res://Art/[2] Desert Level/DesertMid.png<>uid://f5u8ijkg174p::::res://Audio/Music/Autiomaa (mp3cut.net).mp3<>uid://c7sdwafh6dqjr::::res://Art/[2] Desert Level/DesertFront.png<>uid://dm7jxcl7pibr1::::res://Art/cactus(3).png
+enemy.tscn::PackedScene::8153979636178841512::1794321682::0::1::::<><><>0<>0<><>::uid://bs1am4pvy4404::::res://Scripts/enemy.gd<>uid://wrhpas3km2w6::::res://Art/EnemySpriteSheet.png<>uid://cuojqwup3jh3h::::res://Scripts/enemy_hit_damage.gd<>uid://djk1laudutl30::::res://Scripts/enemy_hitbox.gd
+floor.tscn::PackedScene::6248103776921688608::1793730588::0::1::::<><><>0<>0<><>::
+forest_level.tscn::PackedScene::3051024778621863561::1794236410::0::1::::<><><>0<>0<><>::uid://dy6xy4peupoy8::::res://Scripts/forest_level.gd<>uid://covvneytgu11d::::res://Scenes/clouds.tscn<>uid://detvnvt87k6b7::::res://Art/[1] Forest Level/ForestBack.png<>uid://c83y8aisgvjgd::::res://Art/[1] Forest Level/ForestSun.png<>uid://7dh3cucne42a::::res://Art/[1] Forest Level/ForestCloud.png<>uid://wxvv3t8hrxc5::::res://Art/blur.gdshader<>uid://tl3am04iewbh::::res://Art/[1] Forest Level/ForestMid.png<>uid://bu36lsm5apis4::::res://Art/[1] Forest Level/ForestPath.png<>uid://bfup3je70wt15::::res://Audio/Music/metsäsound (1) (mp3cut.net).mp3
+main.tscn::PackedScene::5635154163532176580::1794321682::0::1::::<><><>0<>0<><>::uid://dni6178hpjabt::::res://Scenes/player.tscn<>uid://cemdqx36vs1su::::res://Scripts/main.gd<>uid://cvavmd63w7nrk::::res://Scenes/floor.tscn<>uid://bnr5gyyec5u4o::::res://Scripts/camera.gd<>uid://cwo3rml1g4j5y::::res://Scripts/rocks.gd<>uid://yvk3536rjjq1::::res://Scripts/Treetrunk_damage.gd<>uid://hbi2mu35sq7v::::res://Art/tree trunk.png<>uid://du77uxwfjc6ls::::res://Art/rock formation2.png<>uid://bnvax3ww487pd::::res://Scripts/cactus.gd<>uid://bfuih3pouqaq5::::res://Scripts/rocks_damage.gd<>uid://b4inwnqb28qfw::::res://Art/cactus(2).png<>uid://dof34an74x401::::res://Scenes/enemy.tscn<>uid://qckr1bty1als::::res://Art/shot_cactus(1).png<>uid://b8thf08mo5v8m::::res://Art/shot_cactus(2).png<>uid://b1tcxklc75xwc::::res://Scripts/obstaclespawn.gd<>uid://ccksgnn44niul::::res://Scripts/treetrunk.gd<>uid://bslv3uxvbu0xc::::res://Art/shot_cactus(3).png<>uid://b4pcr7k1ateik::::res://Art/quicksand(1).png<>uid://coam156hyhw5v::::res://Scripts/quicksand.gd<>uid://dx6j4ruuncqik::::res://Scripts/start_camera.gd<>uid://bknn6cxyhntfm::::res://Art/quicksand(2).png<>uid://c7g73wgutn8wx::::res://Scripts/cactus_damage.gd<>uid://cr74x1rwi7gjl::::res://Art/quicksand(3).png<>uid://deramwruoj5kf::::res://Scripts/quicksand_damage.gd
+player.tscn::PackedScene::8090162429887687181::1794321682::0::1::::<><><>0<>0<><>::uid://bwdqh4oltv4jl::::res://Scripts/player.gd<>uid://dwpvda868d48w::::res://Art/PlayerSpriteSheet.webp
+::res://Scripts/::1794321682
+bullet.gd::GDScript::1424520350037216286::1794321682::0::1::::<>Area2D<><>0<>0<><>::
+bullet_hurtbox.gd::GDScript::4649359294229598770::1794321682::0::1::::<>Area2D<><>0<>0<><>::
+cactus.gd::GDScript::3342270162761758745::1794321682::0::1::::<>StaticBody2D<><>0<>0<><>::
+cactus_damage.gd::GDScript::7033264742042639391::1794235529::0::1::::<>Area2D<><>0<>0<><>::
+camera.gd::GDScript::3335803595174288584::1794235529::0::1::::<>Camera2D<><>0<>0<><>::
+clouds.gd::GDScript::5803277229227090108::1793736255::0::1::::<>Sprite2D<><>0<>0<><>::
+cloudsspeed.gd::GDScript::7419419264053191161::1793736255::0::1::::<>Sprite2D<><>0<>0<><>::
+cloud_random.gd::GDScript::5875744833549631240::1793730588::0::1::::<>Sprite2D<><>0<>0<><>::
+cloud_random_parent.gd::GDScript::1520441487304871469::1793730588::0::1::::<>Parallax2D<><>0<>0<><>::
+desert_level.gd::GDScript::873841826114647568::1794235529::0::1::::<>Node2D<><>0<>0<><>::
+enemy.gd::GDScript::3703516667646707499::1794321682::0::1::::<>CharacterBody2D<><>0<>0<><>::
+enemy_hitbox.gd::GDScript::7813203737966956085::1794321682::0::1::::<>Area2D<><>0<>0<><>::
+enemy_hit_damage.gd::GDScript::6206095741470166211::1794321682::0::1::::<>Area2D<><>0<>0<><>::
+forest_level.gd::GDScript::8909230905213575041::1793736255::0::1::::<>Node2D<><>0<>0<><>::
+main.gd::GDScript::5078581251396703008::1794235529::0::1::::<>Node2D<><>0<>0<><>::
+obstaclespawn.gd::GDScript::4250716845215614394::1794321682::0::1::::<>Marker2D<><>0<>0<><>::
+player.gd::GDScript::3937753894764045801::1794321682::0::1::::<>CharacterBody2D<><>0<>0<><>::
+quicksand.gd::GDScript::5756261836813243201::1794235529::0::1::::<>StaticBody2D<><>0<>0<><>::
+quicksand_damage.gd::GDScript::7475134459680491833::1794321682::0::1::::<>Area2D<><>0<>0<><>::
+rocks.gd::GDScript::6347628298737136256::1794235529::0::1::::<>StaticBody2D<><>0<>0<><>::
+rocks_damage.gd::GDScript::2779152187953246846::1794235529::0::1::::<>Area2D<><>0<>0<><>::
+start_camera.gd::GDScript::8838200330807260218::1794235529::0::1::::<>Area2D<><>0<>0<><>::
+treetrunk.gd::GDScript::4934967157079001579::1793736255::0::1::::<>StaticBody2D<><>0<>0<><>::
+Treetrunk_damage.gd::GDScript::1728542972691642774::1794235529::0::1::::<>Area2D<><>0<>0<><>::
