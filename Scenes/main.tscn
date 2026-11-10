@@ -179,8 +179,8 @@ position = Vector2(-45, -40)
 polygon = PackedVector2Array(14, -7, 28, -13, 28, -25, 38, -30, 45, -47, 45, -85, 41, -88, 23, -88, 23, -49, 19, -34, 12, -68, -11, -68, -15, -60, -16, 2, -19, -6, -27, -18, -27, -37, -21, -37, -21, -40, -27, -40, -29, -50, -47, -50, -46, -10, -41, 6, -32, 10, -31, 23, -20, 30, -12, 30, -14, 66, 12, 65)
 
 [node name="Hurtbox" type="Area2D" parent="Camera/ObstacleSpawn/Cactus" unique_id=1913894825]
-collision_layer = 16
-collision_mask = 32
+collision_layer = 24
+collision_mask = 48
 script = ExtResource("18_3pmx8")
 
 [node name="HurtboxShape" type="CollisionShape2D" parent="Camera/ObstacleSpawn/Cactus/Hurtbox" unique_id=176346409]
