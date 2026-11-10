@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 res://Scenes/main.tscn
 res://Scripts/player.gd
 res://Scenes/luoti.tscn
@@ -8,3 +9,9 @@ res://Scripts/enemy.gd
 res://Scenes/player.tscn
 res://Scripts/cactus.gd
 res://Scripts/quicksand_damage.gd
+=======
+res://Scenes/luoti.tscn
+res://Art/blur.gdshader
+res://Scripts/player.gd
+res://Scenes/bullet.tscn
+>>>>>>> main

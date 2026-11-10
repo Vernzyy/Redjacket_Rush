@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var bullet_scene: PackedScene = preload("res://Scenes/luoti.tscn")
+@export var bullet_scene: PackedScene = preload("res://Scenes/bullet.tscn")
 @onready var muzzle: Marker2D = $Muzzle
 
 var can_shoot: bool = true
