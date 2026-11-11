@@ -1,4 +1,5 @@
 # SRO
+![logo](https://github.com/Vernzyy/gd-test/blob/joninbranch/Art/sro.png)
 
 This game is still WIP so expect bugs or unfinished features.
 To run the game, simply launch the executable file.
