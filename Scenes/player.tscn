@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bwdqh4oltv4jl" path="res://Scripts/player.gd" id="1_fkybt"]
 [ext_resource type="Texture2D" uid="uid://dwpvda868d48w" path="res://Art/PlayerSpriteSheet.webp" id="2_cvnsp"]
-[ext_resource type="AudioStream" uid="uid://dpfcs0ohfugq6" path="res://Audio/SFX/Ampumisääni.wav" id="3_6t5aa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
 atlas = ExtResource("2_cvnsp")
@@ -141,11 +140,7 @@ height = 90.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1347578906 groups=["player"]]
 script = ExtResource("1_fkybt")
-
-[node name="ShootSound" type="AudioStreamPlayer2D" parent="." unique_id=1571273574]
-scale = Vector2(4, 4)
-stream = ExtResource("3_6t5aa")
-volume_db = 2.938
+muzzle_crouch_offset = 20.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1767237859]
 texture_filter = 1
@@ -165,22 +160,22 @@ shape = SubResource("CapsuleShape2D_cvnsp")
 disabled = true
 
 [node name="HurtboxStanding" type="Area2D" parent="." unique_id=170184606]
-collision_layer = 8
-collision_mask = 16
+collision_layer = 2
+collision_mask = 24
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxStanding" unique_id=1902874299]
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_sfgjk")
 
 [node name="HurtboxCrouching" type="Area2D" parent="." unique_id=1013395072]
-collision_layer = 8
-collision_mask = 16
+collision_layer = 2
+collision_mask = 24
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxCrouching" unique_id=677976201]
 position = Vector2(0, 17)
 shape = SubResource("CapsuleShape2D_ivv4a")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=89241970]
-position = Vector2(42, -11)
+position = Vector2(35, -12)
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

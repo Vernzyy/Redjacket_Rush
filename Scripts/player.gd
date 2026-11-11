@@ -1,19 +1,13 @@
 extends CharacterBody2D
 
-@export var bullet_scene: PackedScene = preload("res://Scenes/luoti.tscn")
+@export var bullet_scene: PackedScene = preload("res://Scenes/bullet.tscn")
 @onready var muzzle: Marker2D = $Muzzle
 
 var can_shoot: bool = true
 @export var shoot_cooldown: float = 0.25
 
-# Lisää nämä tähän väliin:
-var muzzle_default_y: float
-
-func _ready() -> void:
-	muzzle_default_y = $Muzzle.position.y
-	health = max_health
-	standing_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
-	crouching_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
+@export var muzzle_crouch_offset: float = 10.0
+var muzzle_standing_y: float
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("shoot"):
@@ -40,14 +34,13 @@ var invincible := false
 @onready var standing_hurtbox: Area2D = $HurtboxStanding
 @onready var crouching_hurtbox: Area2D = $HurtboxCrouching
 
+func _ready() -> void:
+	health = max_health
+	standing_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
+	crouching_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
+	muzzle_standing_y = muzzle.position.y
 
-	
-	
 func _physics_process(delta: float) -> void:
-	if Input.is_action_pressed("crouch"):
-		$Muzzle.position.y = 5  # Laita tähän lukuun sopiva arvo, jotta piippu siirtyy alas
-	else:
-		$Muzzle.position.y = -10  # Normaali korkeus (tai alkuperäinen arvo)
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -66,13 +59,12 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction:
 		velocity.x = direction * SPEED
-		# Päivitetään katselusuunta VAIN silloin, kun oikeasti liikutaan
-		if direction < 0:
-			$AnimatedSprite2D.flip_h = true
-		else:
-			$AnimatedSprite2D.flip_h = false
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+	
+		
+	if can_shoot and velocity.x != 0:
+		$AnimatedSprite2D.flip_h = velocity.x < 0
 	
 	if not is_on_floor():
 		$AnimatedSprite2D.play("jump")
@@ -92,6 +84,8 @@ func _physics_process(delta: float) -> void:
 			$CollisionStanding.set_deferred("disabled", false)
 			$CollisionCrouching.set_deferred("disabled", true)
 			$AnimatedSprite2D.play("idle")
+	var crouching := Input.is_action_pressed("crouch") and not jumping
+	muzzle.position.y = muzzle_standing_y + (muzzle_crouch_offset if crouching else 0.0)
 		
 	move_and_slide()
 
@@ -140,7 +134,6 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	jumping = false
-	
 
 
 func shoot() -> void:
@@ -148,19 +141,13 @@ func shoot() -> void:
 		return
 	
 	can_shoot = false
-	
-	# Soitetaan ampumisääni täällä
-	$ShootSound.play()
+	$AnimatedSprite2D.flip_h = false
 	
 	var bullet_instance = bullet_scene.instantiate()
 	bullet_instance.global_position = muzzle.global_position
-	
-	if $AnimatedSprite2D.flip_h:
-		bullet_instance.scale.x = -1
-	else:
-		bullet_instance.scale.x = 1
-		
+	bullet_instance.global_rotation = global_rotation
 	get_tree().root.add_child(bullet_instance)
 	
+	# Odotetaan määritetty aika ennen seuraavaa laukausta
 	await get_tree().create_timer(shoot_cooldown).timeout
 	can_shoot = true
