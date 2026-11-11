@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://ov7em3ufwl8b"]
 
 [ext_resource type="Script" uid="uid://mpkbutnmuuhs" path="res://Scripts/desert_level.gd" id="1_cvsgq"]
-[ext_resource type="Texture2D" uid="uid://chk1iqdfkjte3" path="res://Art/[2] Desert Level/DesertBack.png" id="2_ccwud"]
+[ext_resource type="Texture2D" uid="uid://bnvribjw6k0ur" path="res://Art/[3] Pyramid Level/pyramid_interior_background.png" id="2_twjw2"]
 [ext_resource type="Texture2D" uid="uid://4kwprab3os5s" path="res://Art/[2] Desert Level/DesertMid.png" id="3_31mgg"]
 [ext_resource type="Texture2D" uid="uid://c7sdwafh6dqjr" path="res://Art/[2] Desert Level/DesertFront.png" id="4_a1bbn"]
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="5_74enq"]
 [ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/cactus(3).png" id="6_mv2u3"]
-[ext_resource type="Texture2D" uid="uid://bucaf08ust31q" path="res://Art/[2] Desert Level/DesertSun.png" id="7_ilhyn"]
-[ext_resource type="Texture2D" uid="uid://eniw152742xt" path="res://Art/[2] Desert Level/DesertPath.png" id="8_8piig"]
+[ext_resource type="Texture2D" uid="uid://4v2g7hqrpe26" path="res://Art/[3] Pyramid Level/pyramid_path1.png" id="7_twjw2"]
 [ext_resource type="AudioStream" uid="uid://dkqgb7uqrhhta" path="res://Audio/Music/pyramiidi (mp3cut.net).mp3" id="9_cvsgq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r40yp"]
@@ -28,7 +27,7 @@ repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundBack" unique_id=2006753487]
 scale = Vector2(7.2, 7.2)
-texture = ExtResource("2_ccwud")
+texture = ExtResource("2_twjw2")
 centered = false
 
 [node name="BackgroundMid" type="Parallax2D" parent="." unique_id=1368447131]
@@ -88,16 +87,6 @@ flip_h = true
 wait_time = 2.0
 autostart = true
 
-[node name="Sun" type="Parallax2D" parent="." unique_id=1530030188]
-z_index = 1
-scroll_scale = Vector2(-0.01, -0.01)
-
-[node name="Sprite2D" type="Sprite2D" parent="Sun" unique_id=1156101169]
-texture_filter = 1
-position = Vector2(10, 90)
-scale = Vector2(4.8125, 4.8125)
-texture = ExtResource("7_ilhyn")
-
 [node name="Path" type="Parallax2D" parent="." unique_id=1968308634]
 z_index = 1
 texture_filter = 1
@@ -106,7 +95,7 @@ repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Path" unique_id=858089539]
 scale = Vector2(7.2, 7.2)
-texture = ExtResource("8_8piig")
+texture = ExtResource("7_twjw2")
 centered = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636571441]
