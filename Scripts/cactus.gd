@@ -8,13 +8,26 @@ func _process(_delta: float) -> void:
 		queue_free()
 
 func _ready() -> void:
-	$Hurtbox.area_entered.connect(_on_hurtbox_area_entered)
+	$Hurtbox.body_entered.connect(_on_hurtbox_body_entered)
 	$AnimatedSprite2D.play("default")
-
-func _on_hurtbox_area_entered(area: Node2D) -> void:
-	if area.is_in_group("bullet"):
+	
+func take_damage(amount: int) -> void:
+	# Estetään se, että kaktus voi ottaa vahinkoa monta kertaa saman kuoleman aikana
+	$Hurtbox.set_deferred("monitoring", false)
+	$CactusCollision.set_deferred("disabled", true)
+	
+	# Soitetaan kuolema-/osuma-animaatio
+	$AnimatedSprite2D.play("shot")
+	
+	# Odotetaan, että animaatio pyörii loppuun asti ennen kuin poistetaan kaktus pelistä
+	await $AnimatedSprite2D.animation_finished
+	queue_free()
+	
+func _on_hurtbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
 		$Hurtbox.set_deferred("monitoring", false)
 		$AnimatedSprite2D.play("shot")
 		await $AnimatedSprite2D.animation_finished
 		$CactusCollision.set_deferred("disabled", true)
-		queue_free()
+		hide()
+		

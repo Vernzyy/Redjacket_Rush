@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cf1as3jbfro0l"]
+
+[ext_resource type="Script" uid="uid://bnvax3ww487pd" path="res://Scripts/cactus.gd" id="1_0akkt"]
+[ext_resource type="Texture2D" uid="uid://b4inwnqb28qfw" path="res://Art/cactus(2).png" id="2_x6vup"]
+[ext_resource type="Texture2D" uid="uid://qckr1bty1als" path="res://Art/shot_cactus(1).png" id="3_1xsmg"]
+[ext_resource type="Texture2D" uid="uid://b8thf08mo5v8m" path="res://Art/shot_cactus(2).png" id="4_756jn"]
+[ext_resource type="Texture2D" uid="uid://bslv3uxvbu0xc" path="res://Art/shot_cactus(3).png" id="5_joo8e"]
+[ext_resource type="Script" uid="uid://c7g73wgutn8wx" path="res://Scripts/cactus_damage.gd" id="6_v675n"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gtif3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_x6vup")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1xsmg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_756jn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_joo8e")
+}],
+"loop": 0,
+"name": &"shot",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtif3"]
+size = Vector2(147, 174)
+
+[node name="Cactus" type="StaticBody2D" unique_id=3884776]
+z_index = 5
+collision_layer = 5
+script = ExtResource("1_0akkt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=415063390]
+z_index = 4
+position = Vector2(8.000015, -68)
+scale = Vector2(3.828125, 3.828125)
+sprite_frames = SubResource("SpriteFrames_gtif3")
+animation = &"shot"
+
+[node name="CactusCollision" type="CollisionPolygon2D" parent="." unique_id=1126418635]
+position = Vector2(-45, -40)
+polygon = PackedVector2Array(14, -7, 28, -13, 28, -25, 38, -30, 45, -47, 45, -85, 41, -88, 23, -88, 23, -49, 19, -34, 12, -68, -11, -68, -15, -60, -16, 2, -19, -6, -27, -18, -27, -37, -21, -37, -21, -40, -27, -40, -29, -50, -47, -50, -46, -10, -41, 6, -32, 10, -31, 23, -20, 30, -12, 30, -14, 66, 12, 65)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1540701071]
+collision_layer = 17
+collision_mask = 2
+script = ExtResource("6_v675n")
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Hurtbox" unique_id=1159337554]
+position = Vector2(-45.5, -62)
+shape = SubResource("RectangleShape2D_gtif3")

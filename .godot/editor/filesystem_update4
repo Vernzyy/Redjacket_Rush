@@ -1,0 +1,5 @@
+res://Scenes/main.tscn
+res://Art/blur.gdshader
+res://Scenes/luoti.gd
+res://Scripts/cactus.gd
+res://Scripts/obstaclespawn.gd
