@@ -62,7 +62,7 @@ radius = 53.0
 height = 132.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=773174708]
-collision_mask = 0
+collision_layer = 21
 script = ExtResource("1_1f0kj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1918776961]
@@ -75,8 +75,8 @@ animation = &"idle"
 shape = SubResource("CapsuleShape2D_gtif3")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=2013134714]
-collision_layer = 24
-collision_mask = 34
+collision_layer = 0
+collision_mask = 40
 script = ExtResource("3_afpow")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1656483014]
@@ -84,7 +84,7 @@ shape = SubResource("CapsuleShape2D_gtif3")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=990587912]
 collision_layer = 0
-collision_mask = 20
+collision_mask = 4
 script = ExtResource("4_287tu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=170564891]
