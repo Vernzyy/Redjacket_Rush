@@ -6,9 +6,13 @@ Game works on Windows and Linux
 
 ### Controls:
 move left - A / left arrow
+
 move right - D / right arrow
+
 jump - W / up arrow
+
 crouch - S / down arrow
+
 shoot - Spacebar
 
 If you have any questions, you can email any of the developers, or personally ask us if you happen to run into us
