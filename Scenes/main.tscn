@@ -96,6 +96,7 @@ polygon = PackedVector2Array(5, -14, 20, -14.3333435, 20, 1.3333282, 15.333313, 
 
 [node name="Hurtbox" type="Area2D" parent="Camera/ObstacleSpawn/Treetrunk" unique_id=309887805]
 collision_layer = 16
+collision_mask = 0
 script = ExtResource("9_pdsj5")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Camera/ObstacleSpawn/Treetrunk/Hurtbox" unique_id=2074017772]
@@ -119,6 +120,7 @@ polygon = PackedVector2Array(106, 1, 6, -5, -79, -25, -84, -19, -88, -4, -94, 0,
 
 [node name="Hurtbox" type="Area2D" parent="Camera/ObstacleSpawn/Rocks" unique_id=664028124]
 collision_layer = 16
+collision_mask = 0
 script = ExtResource("12_ee4r6")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Camera/ObstacleSpawn/Rocks/Hurtbox" unique_id=1203175551]
@@ -128,6 +130,31 @@ polygon = PackedVector2Array(106, 1, 6, -5, -79, -25, -84, -19, -88, -4, -94, 0,
 
 [node name="Cactus" parent="Camera/ObstacleSpawn" unique_id=3884776 instance=ExtResource("13_fevyy")]
 position = Vector2(43.47, 0)
+<<<<<<< HEAD
+=======
+collision_layer = 5
+script = ExtResource("11_6iyac")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Camera/ObstacleSpawn/Cactus" unique_id=1302232739]
+z_index = 4
+position = Vector2(8.000015, -68)
+scale = Vector2(3.828125, 3.828125)
+sprite_frames = SubResource("SpriteFrames_gtif3")
+animation = &"shot"
+
+[node name="CactusCollision" type="CollisionPolygon2D" parent="Camera/ObstacleSpawn/Cactus" unique_id=1556720371]
+position = Vector2(-45, -40)
+polygon = PackedVector2Array(14, -7, 28, -13, 28, -25, 38, -30, 45, -47, 45, -85, 41, -88, 23, -88, 23, -49, 19, -34, 12, -68, -11, -68, -15, -60, -16, 2, -19, -6, -27, -18, -27, -37, -21, -37, -21, -40, -27, -40, -29, -50, -47, -50, -46, -10, -41, 6, -32, 10, -31, 23, -20, 30, -12, 30, -14, 66, 12, 65)
+
+[node name="Hurtbox" type="Area2D" parent="Camera/ObstacleSpawn/Cactus" unique_id=1913894825]
+collision_layer = 24
+collision_mask = 48
+script = ExtResource("18_3pmx8")
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Camera/ObstacleSpawn/Cactus/Hurtbox" unique_id=176346409]
+position = Vector2(-45.5, -62)
+shape = SubResource("RectangleShape2D_gtif3")
+>>>>>>> main
 
 [node name="Quicksand" type="StaticBody2D" parent="Camera/ObstacleSpawn" unique_id=1394543903]
 z_index = 5
@@ -147,6 +174,7 @@ shape = SubResource("RectangleShape2D_hibaj")
 
 [node name="Hurtbox" type="Area2D" parent="Camera/ObstacleSpawn/Quicksand" unique_id=1754846552]
 collision_layer = 16
+collision_mask = 0
 script = ExtResource("23_u50mg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/ObstacleSpawn/Quicksand/Hurtbox" unique_id=1962197846]
@@ -160,7 +188,7 @@ offset_left = 512.0
 offset_top = 656.0
 offset_right = 786.0
 offset_bottom = 707.0
-text = "DEBUG: 1 = forest, 2 = desert, 3 = city"
+text = "DEBUG: 1 = forest, 2 = desert, 3 = pyramid, 4 = city"
 horizontal_alignment = 1
 vertical_alignment = 1
 
