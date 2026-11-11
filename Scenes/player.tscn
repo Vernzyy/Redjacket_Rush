@@ -140,6 +140,7 @@ height = 90.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1347578906 groups=["player"]]
 script = ExtResource("1_fkybt")
+muzzle_crouch_offset = 20.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1767237859]
 texture_filter = 1
@@ -159,22 +160,22 @@ shape = SubResource("CapsuleShape2D_cvnsp")
 disabled = true
 
 [node name="HurtboxStanding" type="Area2D" parent="." unique_id=170184606]
-collision_layer = 8
-collision_mask = 16
+collision_layer = 2
+collision_mask = 24
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxStanding" unique_id=1902874299]
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_sfgjk")
 
 [node name="HurtboxCrouching" type="Area2D" parent="." unique_id=1013395072]
-collision_layer = 8
-collision_mask = 16
+collision_layer = 2
+collision_mask = 24
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxCrouching" unique_id=677976201]
 position = Vector2(0, 17)
 shape = SubResource("CapsuleShape2D_ivv4a")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=89241970]
-position = Vector2(35, 4)
+position = Vector2(35, -12)
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
