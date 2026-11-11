@@ -8,17 +8,50 @@
 [ext_resource type="Script" uid="uid://yvk3536rjjq1" path="res://Scripts/Treetrunk_damage.gd" id="9_pdsj5"]
 [ext_resource type="Texture2D" uid="uid://hbi2mu35sq7v" path="res://Art/tree trunk.png" id="10_6iyac"]
 [ext_resource type="Texture2D" uid="uid://du77uxwfjc6ls" path="res://Art/rock formation2.png" id="10_hptm8"]
+[ext_resource type="Script" uid="uid://bnvax3ww487pd" path="res://Scripts/cactus.gd" id="11_6iyac"]
 [ext_resource type="Script" uid="uid://bfuih3pouqaq5" path="res://Scripts/rocks_damage.gd" id="12_ee4r6"]
+[ext_resource type="Texture2D" uid="uid://b4inwnqb28qfw" path="res://Art/cactus(2).png" id="12_wsu2k"]
 [ext_resource type="PackedScene" uid="uid://dof34an74x401" path="res://Scenes/enemy.tscn" id="13_fdnlq"]
-[ext_resource type="PackedScene" uid="uid://cf1as3jbfro0l" path="res://Scenes/cactus.tscn" id="13_fevyy"]
+[ext_resource type="Texture2D" uid="uid://qckr1bty1als" path="res://Art/shot_cactus(1).png" id="13_k12tt"]
+[ext_resource type="Texture2D" uid="uid://b8thf08mo5v8m" path="res://Art/shot_cactus(2).png" id="14_h1bgf"]
 [ext_resource type="Script" uid="uid://b1tcxklc75xwc" path="res://Scripts/obstaclespawn.gd" id="14_jkdf5"]
 [ext_resource type="Script" uid="uid://ccksgnn44niul" path="res://Scripts/treetrunk.gd" id="14_wsu2k"]
+[ext_resource type="Texture2D" uid="uid://bslv3uxvbu0xc" path="res://Art/shot_cactus(3).png" id="15_b3802"]
 [ext_resource type="Texture2D" uid="uid://b4pcr7k1ateik" path="res://Art/quicksand(1).png" id="16_fevyy"]
 [ext_resource type="Script" uid="uid://coam156hyhw5v" path="res://Scripts/quicksand.gd" id="16_hibaj"]
 [ext_resource type="Script" uid="uid://dx6j4ruuncqik" path="res://Scripts/start_camera.gd" id="16_k12tt"]
 [ext_resource type="Texture2D" uid="uid://bknn6cxyhntfm" path="res://Art/quicksand(2).png" id="17_hibaj"]
+[ext_resource type="Script" uid="uid://c7g73wgutn8wx" path="res://Scripts/cactus_damage.gd" id="18_3pmx8"]
 [ext_resource type="Texture2D" uid="uid://cr74x1rwi7gjl" path="res://Art/quicksand(3).png" id="18_pdsj5"]
 [ext_resource type="Script" uid="uid://deramwruoj5kf" path="res://Scripts/quicksand_damage.gd" id="23_u50mg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gtif3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_wsu2k")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_k12tt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_h1bgf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_b3802")
+}],
+"loop": 0,
+"name": &"shot",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtif3"]
+size = Vector2(147, 174)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u4n4h"]
 animations = [{
@@ -96,6 +129,7 @@ polygon = PackedVector2Array(5, -14, 20, -14.3333435, 20, 1.3333282, 15.333313, 
 
 [node name="Hurtbox" type="Area2D" parent="Camera/ObstacleSpawn/Treetrunk" unique_id=309887805]
 collision_layer = 16
+collision_mask = 0
 script = ExtResource("9_pdsj5")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Camera/ObstacleSpawn/Treetrunk/Hurtbox" unique_id=2074017772]
@@ -119,6 +153,7 @@ polygon = PackedVector2Array(106, 1, 6, -5, -79, -25, -84, -19, -88, -4, -94, 0,
 
 [node name="Hurtbox" type="Area2D" parent="Camera/ObstacleSpawn/Rocks" unique_id=664028124]
 collision_layer = 16
+collision_mask = 0
 script = ExtResource("12_ee4r6")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Camera/ObstacleSpawn/Rocks/Hurtbox" unique_id=1203175551]
@@ -126,8 +161,31 @@ position = Vector2(180.32089, -15.263164)
 scale = Vector2(0.80658793, 0.78947395)
 polygon = PackedVector2Array(106, 1, 6, -5, -79, -25, -84, -19, -88, -4, -94, 0, -99, 10, -104, 16, -120, 25, -136, 42, -136, 51, 149, 51, 154, 46, 160, 41, 160, 35, 145, 20, 135, 15, 110, 11)
 
-[node name="Cactus" parent="Camera/ObstacleSpawn" unique_id=3884776 instance=ExtResource("13_fevyy")]
+[node name="Cactus" type="StaticBody2D" parent="Camera/ObstacleSpawn" unique_id=1961915044]
+z_index = 5
 position = Vector2(43.47, 0)
+collision_layer = 5
+script = ExtResource("11_6iyac")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Camera/ObstacleSpawn/Cactus" unique_id=1302232739]
+z_index = 4
+position = Vector2(8.000015, -68)
+scale = Vector2(3.828125, 3.828125)
+sprite_frames = SubResource("SpriteFrames_gtif3")
+animation = &"shot"
+
+[node name="CactusCollision" type="CollisionPolygon2D" parent="Camera/ObstacleSpawn/Cactus" unique_id=1556720371]
+position = Vector2(-45, -40)
+polygon = PackedVector2Array(14, -7, 28, -13, 28, -25, 38, -30, 45, -47, 45, -85, 41, -88, 23, -88, 23, -49, 19, -34, 12, -68, -11, -68, -15, -60, -16, 2, -19, -6, -27, -18, -27, -37, -21, -37, -21, -40, -27, -40, -29, -50, -47, -50, -46, -10, -41, 6, -32, 10, -31, 23, -20, 30, -12, 30, -14, 66, 12, 65)
+
+[node name="Hurtbox" type="Area2D" parent="Camera/ObstacleSpawn/Cactus" unique_id=1913894825]
+collision_layer = 24
+collision_mask = 48
+script = ExtResource("18_3pmx8")
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Camera/ObstacleSpawn/Cactus/Hurtbox" unique_id=176346409]
+position = Vector2(-45.5, -62)
+shape = SubResource("RectangleShape2D_gtif3")
 
 [node name="Quicksand" type="StaticBody2D" parent="Camera/ObstacleSpawn" unique_id=1394543903]
 z_index = 5
@@ -147,6 +205,7 @@ shape = SubResource("RectangleShape2D_hibaj")
 
 [node name="Hurtbox" type="Area2D" parent="Camera/ObstacleSpawn/Quicksand" unique_id=1754846552]
 collision_layer = 16
+collision_mask = 0
 script = ExtResource("23_u50mg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/ObstacleSpawn/Quicksand/Hurtbox" unique_id=1962197846]
@@ -160,7 +219,7 @@ offset_left = 512.0
 offset_top = 656.0
 offset_right = 786.0
 offset_bottom = 707.0
-text = "DEBUG: 1 = forest, 2 = desert, 3 = city"
+text = "DEBUG: 1 = forest, 2 = desert, 3 = pyramid, 4 = city"
 horizontal_alignment = 1
 vertical_alignment = 1
 
