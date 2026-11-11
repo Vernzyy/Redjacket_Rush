@@ -4,7 +4,7 @@ This game is still WIP so expect bugs or unfinished features.
 To run the game, simply launch the executable file.
 Game works on Windows and Linux
 
-Controls:
+### Controls:
 move left - A / left arrow
 move right - D / right arrow
 jump - W / up arrow
