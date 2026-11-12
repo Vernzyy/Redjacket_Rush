@@ -112,8 +112,6 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 	var amount: int = area.get("damage") if area.get("damage") != null else 1
 	take_damage(amount)
 
-
-
 func shoot() -> void:
 	if not can_shoot or bullet_scene == null:
 		return
