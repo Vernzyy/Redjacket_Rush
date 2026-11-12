@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bs1am4pvy4404" path="res://Scripts/enemy.gd" id="1_1f0kj"]
 [ext_resource type="Texture2D" uid="uid://wrhpas3km2w6" path="res://Art/EnemySpriteSheet.png" id="1_hghv2"]
+[ext_resource type="PackedScene" uid="uid://dv6vpgwlaukw8" path="res://Scenes/bullet.tscn" id="2_0830c"]
 [ext_resource type="Script" uid="uid://cuojqwup3jh3h" path="res://Scripts/enemy_hit_damage.gd" id="3_afpow"]
 [ext_resource type="Script" uid="uid://djk1laudutl30" path="res://Scripts/enemy_hitbox.gd" id="4_287tu"]
 
@@ -64,6 +65,7 @@ height = 132.0
 [node name="Enemy" type="CharacterBody2D" unique_id=773174708]
 collision_mask = 0
 script = ExtResource("1_1f0kj")
+bullet_scene = ExtResource("2_0830c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1918776961]
 texture_filter = 1
@@ -92,3 +94,10 @@ script = ExtResource("4_287tu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=170564891]
 shape = SubResource("CapsuleShape2D_287tu")
+
+[node name="ShooterTimer" type="Timer" parent="." unique_id=590008628]
+wait_time = 3.0
+autostart = true
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1578564918]
+position = Vector2(-40, -13)

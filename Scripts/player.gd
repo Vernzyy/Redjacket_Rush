@@ -18,6 +18,7 @@ var health: int
 var invincible := false
 var jumping := false
 var crouch_height = 10
+var facing := 1
 
 signal health_changed(new_health: int)
 signal died
@@ -43,10 +44,11 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction:
 		velocity.x = direction * SPEED
+		facing = sign(direction)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-	if can_shoot and velocity.x != 0:
-		$AnimatedSprite2D.flip_h = velocity.x < 0
+	if can_shoot:
+		$AnimatedSprite2D.flip_h = facing < 0
 	if not is_on_floor():
 		$AnimatedSprite2D.play("jump")
 	if jumping != true:
@@ -66,8 +68,8 @@ func _physics_process(delta: float) -> void:
 			$CollisionCrouching.set_deferred("disabled", true)
 			$AnimatedSprite2D.play("idle")
 	var crouching := Input.is_action_pressed("crouch") and not jumping
-	muzzle.position.y = muzzle_standing_y + (muzzle_crouch_offset if crouching else 0.0)
-		
+	muzzle.position.y = muzzle_standing_y + (muzzle_crouch_offset if crouching else -1)
+	muzzle.position.x = abs(muzzle.position.x) * facing
 	move_and_slide()
 
 	const MARGIN := 16.0
@@ -115,11 +117,20 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 func shoot() -> void:
 	if not can_shoot or bullet_scene == null:
 		return
+	
 	can_shoot = false
-	$AnimatedSprite2D.flip_h = false
+	
+	# Soitetaan ampumisääni (varmista että solmun nimi on AudioStreamPlayer2D tai ShootSound)
+	$AudioStreamPlayer2D.play()
+	
 	var bullet_instance = bullet_scene.instantiate()
-	bullet_instance.global_position = muzzle.global_position
+	bullet_instance.global_position = $Muzzle.global_position
 	bullet_instance.global_rotation = global_rotation
+	bullet_instance.global_rotation = global_rotation
+	# Asetetaan luodille oikea ampumasuunta hahmon katselusuunnan mukaan
+	bullet_instance.direction = facing
+		
 	get_tree().root.add_child(bullet_instance)
+	
 	await get_tree().create_timer(shoot_cooldown).timeout
 	can_shoot = true
