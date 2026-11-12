@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://31jqybcq6sou"]
+
+[ext_resource type="Script" uid="uid://cwo3rml1g4j5y" path="res://Scripts/rocks.gd" id="1_rupba"]
+[ext_resource type="Texture2D" uid="uid://du77uxwfjc6ls" path="res://Art/rock formation2.png" id="2_bnx0d"]
+[ext_resource type="Script" uid="uid://bfuih3pouqaq5" path="res://Scripts/rocks_damage.gd" id="3_o33tv"]
+
+[node name="Rocks" type="StaticBody2D" unique_id=13297725]
+z_index = 5
+collision_layer = 5
+script = ExtResource("1_rupba")
+
+[node name="RockSprite" type="Sprite2D" parent="." unique_id=1262608884]
+texture_filter = 1
+position = Vector2(-17, -95)
+scale = Vector2(4, 4)
+texture = ExtResource("2_bnx0d")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=2003354032]
+position = Vector2(-17, -15.263164)
+scale = Vector2(0.80658793, 0.78947395)
+polygon = PackedVector2Array(106, 1, 6, -5, -79, -25, -84, -19, -88, -4, -94, 0, -99, 10, -104, 16, -120, 25, -136, 42, -136, 51, 149, 51, 154, 46, 160, 41, 160, 35, 145, 20, 135, 15, 110, 11)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1662597738]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_o33tv")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hurtbox" unique_id=1610656530]
+position = Vector2(-18.50845, -17.939148)
+scale = Vector2(0.8340372, 0.8799342)
+polygon = PackedVector2Array(106, 1, 6, -5, -79, -25, -84, -19, -88, -4, -94, 0, -99, 10, -104, 16, -120, 25, -136, 42, -136, 51, 149, 51, 154, 46, 160, 41, 160, 35, 145, 20, 135, 15, 110, 11)

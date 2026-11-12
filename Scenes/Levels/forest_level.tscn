@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://tl3am04iewbh" path="res://Art/[1] Forest Level/ForestMid.png" id="7_ioy6f"]
 [ext_resource type="Texture2D" uid="uid://bu36lsm5apis4" path="res://Art/[1] Forest Level/ForestPath.png" id="8_b6sij"]
 [ext_resource type="AudioStream" uid="uid://bfup3je70wt15" path="res://Audio/Music/metsäsound (1) (mp3cut.net).mp3" id="9_dsyyn"]
+[ext_resource type="PackedScene" uid="uid://cxlprllfssbd6" path="res://Scenes/Obstacles/treetrunk.tscn" id="10_jus2x"]
+[ext_resource type="PackedScene" uid="uid://31jqybcq6sou" path="res://Scenes/Obstacles/rocks.tscn" id="11_ee54y"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h1bgf"]
 shader = ExtResource("6_lx4yj")
@@ -17,47 +19,53 @@ shader = ExtResource("6_lx4yj")
 script = ExtResource("1_m7b07")
 clouds_scene = ExtResource("2_dsyyn")
 
-[node name="BackgroundBack" type="Parallax2D" parent="." unique_id=2132379484]
+[node name="Backgroud" type="Node2D" parent="." unique_id=368701031]
+
+[node name="BackgroundBack" type="Parallax2D" parent="Backgroud" unique_id=2132379484]
 texture_filter = 1
 repeat_size = Vector2(720, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="BackgroundBack" unique_id=29191199]
+[node name="Sprite2D" type="Sprite2D" parent="Backgroud/BackgroundBack" unique_id=29191199]
 position = Vector2(360, 360)
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("3_n8oid")
 
-[node name="Sun" type="Parallax2D" parent="." unique_id=602427771]
+[node name="Sun" type="Parallax2D" parent="Backgroud" unique_id=602427771]
 scroll_scale = Vector2(-0.05, -0.05)
 
-[node name="Sprite2D" type="Sprite2D" parent="Sun" unique_id=638051106]
+[node name="Sprite2D" type="Sprite2D" parent="Backgroud/Sun" unique_id=638051106]
 texture_filter = 1
 position = Vector2(10, 90)
 scale = Vector2(4.8125, 4.8125)
 texture = ExtResource("4_df873")
 
-[node name="Cloud" type="Parallax2D" parent="." unique_id=756871315]
+[node name="Cloud" type="Parallax2D" parent="Backgroud" unique_id=756871315]
 visible = false
 z_index = 1
 repeat_size = Vector2(720, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="Cloud" unique_id=1282543244]
+[node name="Sprite2D" type="Sprite2D" parent="Backgroud/Cloud" unique_id=1282543244]
 visible = false
 position = Vector2(360, 360)
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("5_2anry")
 
-[node name="clouds" parent="." unique_id=937341791 instance=ExtResource("2_dsyyn")]
+[node name="clouds" parent="Backgroud" unique_id=937341791 instance=ExtResource("2_dsyyn")]
 
-[node name="BackgroundMid" type="Parallax2D" parent="." unique_id=1640262135]
+[node name="Timer" type="Timer" parent="Backgroud" unique_id=685331467]
+wait_time = 2.0
+autostart = true
+
+[node name="BackgroundMid" type="Parallax2D" parent="Backgroud" unique_id=1640262135]
 z_index = 2
 scroll_scale = Vector2(0.6, 0.6)
 scroll_offset = Vector2(-181, -29)
 repeat_size = Vector2(720, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="BackgroundMid" unique_id=11552416]
+[node name="Sprite2D" type="Sprite2D" parent="Backgroud/BackgroundMid" unique_id=11552416]
 texture_filter = 1
 texture_repeat = 2
 material = SubResource("ShaderMaterial_h1bgf")
@@ -65,36 +73,107 @@ scale = Vector2(7.2, 7.2)
 texture = ExtResource("7_ioy6f")
 centered = false
 
-[node name="BackgroundFront" type="Parallax2D" parent="." unique_id=1361502270]
+[node name="BackgroundFront" type="Parallax2D" parent="Backgroud" unique_id=1361502270]
 z_index = 3
 texture_filter = 1
 scroll_scale = Vector2(0.75, 0.75)
 repeat_size = Vector2(720, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="BackgroundFront" unique_id=1937674856]
+[node name="Sprite2D" type="Sprite2D" parent="Backgroud/BackgroundFront" unique_id=1937674856]
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("7_ioy6f")
 centered = false
 
-[node name="Path" type="Parallax2D" parent="." unique_id=477969844]
+[node name="Path" type="Parallax2D" parent="Backgroud" unique_id=477969844]
 z_index = 4
 texture_filter = 1
 repeat_size = Vector2(720, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="Path" unique_id=1060096200]
+[node name="Sprite2D" type="Sprite2D" parent="Backgroud/Path" unique_id=1060096200]
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("8_b6sij")
 centered = false
 
-[node name="Timer" type="Timer" parent="." unique_id=685331467]
-wait_time = 2.0
-autostart = true
+[node name="Obstacles" type="Node2D" parent="." unique_id=2101487768]
+
+[node name="Treetrunk" parent="Obstacles" unique_id=2053745594 instance=ExtResource("10_jus2x")]
+position = Vector2(1153, 658)
+
+[node name="Treetrunk2" parent="Obstacles" unique_id=1019557574 instance=ExtResource("10_jus2x")]
+position = Vector2(1680, 658)
+
+[node name="Treetrunk3" parent="Obstacles" unique_id=1156808139 instance=ExtResource("10_jus2x")]
+position = Vector2(2680, 489)
+
+[node name="Treetrunk4" parent="Obstacles" unique_id=1593901643 instance=ExtResource("10_jus2x")]
+position = Vector2(3649, 658)
+
+[node name="Treetrunk5" parent="Obstacles" unique_id=786523520 instance=ExtResource("10_jus2x")]
+position = Vector2(3743, 658)
+
+[node name="Treetrunk6" parent="Obstacles" unique_id=985318222 instance=ExtResource("10_jus2x")]
+position = Vector2(6309, 658)
+
+[node name="Treetrunk7" parent="Obstacles" unique_id=132114874 instance=ExtResource("10_jus2x")]
+position = Vector2(6649, 658)
+
+[node name="Treetrunk8" parent="Obstacles" unique_id=299075142 instance=ExtResource("10_jus2x")]
+position = Vector2(6837.0005, 658)
+
+[node name="Treetrunk9" parent="Obstacles" unique_id=1452316182 instance=ExtResource("10_jus2x")]
+position = Vector2(7537.0005, 658)
+
+[node name="Treetrunk10" parent="Obstacles" unique_id=63235962 instance=ExtResource("10_jus2x")]
+position = Vector2(8103, 658)
+
+[node name="Treetrunk11" parent="Obstacles" unique_id=1697811026 instance=ExtResource("10_jus2x")]
+position = Vector2(8519, 658)
+
+[node name="Treetrunk12" parent="Obstacles" unique_id=923348702 instance=ExtResource("10_jus2x")]
+position = Vector2(9041, 658)
+
+[node name="Treetrunk13" parent="Obstacles" unique_id=441664784 instance=ExtResource("10_jus2x")]
+position = Vector2(9425, 658)
+
+[node name="Treetrunk14" parent="Obstacles" unique_id=2103207485 instance=ExtResource("10_jus2x")]
+position = Vector2(9987, 658)
+
+[node name="Rocks" parent="Obstacles" unique_id=13297725 instance=ExtResource("11_ee54y")]
+position = Vector2(2114, 645)
+
+[node name="Rocks2" parent="Obstacles" unique_id=1350726882 instance=ExtResource("11_ee54y")]
+position = Vector2(3267, 645)
+
+[node name="Rocks3" parent="Obstacles" unique_id=554214129 instance=ExtResource("11_ee54y")]
+position = Vector2(4436, 645)
+
+[node name="Rocks4" parent="Obstacles" unique_id=401732602 instance=ExtResource("11_ee54y")]
+position = Vector2(5443, 645)
+
+[node name="Rocks5" parent="Obstacles" unique_id=1784792793 instance=ExtResource("11_ee54y")]
+position = Vector2(5786, 645)
+
+[node name="Rocks6" parent="Obstacles" unique_id=162407065 instance=ExtResource("11_ee54y")]
+position = Vector2(7215, 645)
+
+[node name="Rocks7" parent="Obstacles" unique_id=1989055490 instance=ExtResource("11_ee54y")]
+position = Vector2(7822, 645)
+
+[node name="Rocks8" parent="Obstacles" unique_id=960717846 instance=ExtResource("11_ee54y")]
+position = Vector2(8784, 645)
+
+[node name="Rocks9" parent="Obstacles" unique_id=1088548394 instance=ExtResource("11_ee54y")]
+position = Vector2(10386, 645)
 
 [node name="ForestLevelMusic" type="AudioStreamPlayer" parent="." unique_id=799501944]
 stream = ExtResource("9_dsyyn")
 volume_db = 10.0
 autoplay = true
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1674191032]
+visible = false
+color = Color(0.7529412, 1, 0.81960785, 1)
+
+[connection signal="timeout" from="Backgroud/Timer" to="." method="_on_timer_timeout"]

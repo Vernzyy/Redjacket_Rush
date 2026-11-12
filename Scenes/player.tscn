@@ -124,11 +124,11 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u4n4h"]
 radius = 19.0
-height = 122.0
+height = 130.5263
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
 radius = 19.0
-height = 90.0
+height = 98.94737
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sfgjk"]
 radius = 19.0
@@ -146,10 +146,10 @@ muzzle_crouch_offset = 20.0
 texture_filter = 1
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_u4n4h")
-animation = &"jump"
+animation = &"idle crouch"
 
 [node name="CollisionStanding" type="CollisionShape2D" parent="." unique_id=7957526]
-position = Vector2(0, 1)
+position = Vector2(0, 2)
 scale = Vector2(0.95, 0.95)
 shape = SubResource("CapsuleShape2D_u4n4h")
 

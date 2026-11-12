@@ -14,7 +14,7 @@ func _ready():
 
 func _on_timer_timeout():
 	spawn_cloud(false)
-	$Timer.wait_time = randf_range(6.0, 10.0)
+	$Backgroud/Timer.wait_time = randf_range(6.0, 10.0)
 	
 func spawn_cloud(on_screen: bool):
 	var cam = get_viewport().get_camera_2d()
