@@ -54,7 +54,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LevelTimer" type="Timer" parent="Camera" unique_id=331007297]
-wait_time = 120.0
+wait_time = 60.0
 
 [node name="StartCamera" type="Area2D" parent="." unique_id=180975420]
 collision_layer = 0
