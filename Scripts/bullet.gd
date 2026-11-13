@@ -3,6 +3,7 @@ extends Area2D
 
 @export var speed: float = 600.0
 var direction := 1
+var damage = 1
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
