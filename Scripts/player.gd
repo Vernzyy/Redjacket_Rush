@@ -13,7 +13,7 @@ extends CharacterBody2D
 
 var can_shoot: bool = true
 var muzzle_standing_y: float
-var muzzle_crouch_offset: float = 10.0
+var muzzle_crouch_offset: float = 20.0
 var health: int
 var invincible := false
 var jumping := false

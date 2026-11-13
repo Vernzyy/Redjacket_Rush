@@ -146,7 +146,7 @@ script = ExtResource("1_fkybt")
 texture_filter = 1
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_u4n4h")
-animation = &"idle crouch"
+animation = &"idle"
 
 [node name="CollisionStanding" type="CollisionShape2D" parent="." unique_id=7957526]
 position = Vector2(0, 2)
@@ -176,7 +176,7 @@ position = Vector2(0, 17)
 shape = SubResource("CapsuleShape2D_ivv4a")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=89241970]
-position = Vector2(35, -12)
+position = Vector2(45, -12)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2025606909]
 stream = ExtResource("3_6t5aa")
