@@ -24,6 +24,8 @@ func _ready() -> void:
 	hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 	hitbox.body_entered.connect(_on_hitbox_body_entered)
 	$ShooterTimer.timeout.connect(_on_shoot_timer_timeout)
+	$ShooterTimer.start()
+	
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -81,6 +83,8 @@ func _on_shoot_timer_timeout() -> void:
 	bullet_instance.global_position = $Muzzle.global_position
 	bullet_instance.direction = facing
 	get_tree().root.add_child(bullet_instance)
+	$AudioStreamPlayer2D.stop()
+	$AudioStreamPlayer2D.play()
 	
 	var player = get_tree().get_first_node_in_group("player")
 	if player:

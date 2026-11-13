@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dv6vpgwlaukw8" path="res://Scenes/bullet.tscn" id="2_0830c"]
 [ext_resource type="Script" uid="uid://cuojqwup3jh3h" path="res://Scripts/enemy_hit_damage.gd" id="3_afpow"]
 [ext_resource type="Script" uid="uid://djk1laudutl30" path="res://Scripts/enemy_hitbox.gd" id="4_287tu"]
+[ext_resource type="AudioStream" uid="uid://dpfcs0ohfugq6" path="res://Audio/SFX/Ampumisääni.wav" id="6_ghaa6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1f0kj"]
 atlas = ExtResource("1_hghv2")
@@ -101,3 +102,7 @@ autostart = true
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1578564918]
 position = Vector2(-40, -13)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=658447915]
+stream = ExtResource("6_ghaa6")
+volume_db = 2.325
