@@ -178,7 +178,7 @@ position = Vector2(0, 17)
 shape = SubResource("CapsuleShape2D_ivv4a")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=89241970]
-position = Vector2(45, -12)
+position = Vector2(52, -11)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2025606909]
 stream = ExtResource("3_6t5aa")

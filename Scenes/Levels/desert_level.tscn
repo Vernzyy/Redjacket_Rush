@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://df13d4msfooap"]
 
 [ext_resource type="Script" uid="uid://mpkbutnmuuhs" path="res://Scripts/desert_level.gd" id="1_vprrx"]
+[ext_resource type="Texture2D" uid="uid://dx3jof8ewn67r" path="res://Art/[2] Desert Level/DesertBackSky.png" id="2_dnv5l"]
 [ext_resource type="Texture2D" uid="uid://bucaf08ust31q" path="res://Art/[2] Desert Level/DesertSun.png" id="2_e3hjw"]
 [ext_resource type="Texture2D" uid="uid://chk1iqdfkjte3" path="res://Art/[2] Desert Level/DesertBack.png" id="2_r40yp"]
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="3_jkejb"]
 [ext_resource type="Texture2D" uid="uid://eniw152742xt" path="res://Art/[2] Desert Level/DesertPath.png" id="3_vprrx"]
 [ext_resource type="Texture2D" uid="uid://4kwprab3os5s" path="res://Art/[2] Desert Level/DesertMid.png" id="3_wk6ug"]
+[ext_resource type="Script" uid="uid://dmmcw5rsvw4aa" path="res://Scenes/Levels/sprite_2d.gd" id="4_di2sv"]
 [ext_resource type="AudioStream" uid="uid://f5u8ijkg174p" path="res://Audio/Music/Autiomaa (mp3cut.net).mp3" id="4_e3hjw"]
 [ext_resource type="Texture2D" uid="uid://c7sdwafh6dqjr" path="res://Art/[2] Desert Level/DesertFront.png" id="4_m8kry"]
 [ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/cactus(3).png" id="4_rvu3b"]
@@ -22,11 +24,34 @@ script = ExtResource("1_vprrx")
 [node name="BackgroundBack" type="Parallax2D" parent="." unique_id=2119894295]
 z_index = 1
 texture_filter = 1
-scroll_scale = Vector2(0.1, 0.1)
+scroll_scale = Vector2(0, 0)
 repeat_size = Vector2(720, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundBack" unique_id=2006753487]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("2_dnv5l")
+centered = false
+
+[node name="Sun" type="Parallax2D" parent="." unique_id=1530030188]
+z_index = 1
+scroll_scale = Vector2(0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sun" unique_id=1156101169]
+texture_filter = 1
+position = Vector2(641, -17.000008)
+scale = Vector2(4.8125, 4.8125)
+texture = ExtResource("2_e3hjw")
+script = ExtResource("4_di2sv")
+
+[node name="BackgroundBack2" type="Parallax2D" parent="." unique_id=1645732371]
+z_index = 1
+texture_filter = 1
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="BackgroundBack2" unique_id=493948754]
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("2_r40yp")
 centered = false
@@ -84,16 +109,6 @@ flip_h = true
 [node name="Timer" type="Timer" parent="." unique_id=664326210]
 wait_time = 2.0
 autostart = true
-
-[node name="Sun" type="Parallax2D" parent="." unique_id=1530030188]
-z_index = 1
-scroll_scale = Vector2(-0.01, -0.01)
-
-[node name="Sprite2D" type="Sprite2D" parent="Sun" unique_id=1156101169]
-texture_filter = 1
-position = Vector2(10, 90)
-scale = Vector2(4.8125, 4.8125)
-texture = ExtResource("2_e3hjw")
 
 [node name="Path" type="Parallax2D" parent="." unique_id=1968308634]
 z_index = 1

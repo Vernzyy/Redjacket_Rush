@@ -33,7 +33,7 @@ scale = Vector2(7.2, 7.2)
 texture = ExtResource("3_n8oid")
 
 [node name="Sun" type="Parallax2D" parent="Backgroud" unique_id=602427771]
-scroll_scale = Vector2(-0.05, -0.05)
+scroll_scale = Vector2(-0.12, -0.12)
 
 [node name="Sprite2D" type="Sprite2D" parent="Backgroud/Sun" unique_id=638051106]
 texture_filter = 1
