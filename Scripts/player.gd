@@ -81,10 +81,11 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 func take_damage(amount: int) -> void:
 	if invincible:
 		return
-	health = max(health - amount, 0)
-	health_changed.emit(health)
-	print(health)
-	if health == 0:
+	
+	health -= amount
+	update_health_ui()  # <--- Lisää tämä tähän
+	
+	if health <= 0:
 		die()
 	else:
 		start_invincibility()
@@ -97,6 +98,11 @@ func start_invincibility() -> void:
 	await get_tree().create_timer(invincibility_time).timeout
 	invincible = false
 	$AnimatedSprite2D.modulate.a = 1.0
+	
+func update_health_ui() -> void:
+	$CanvasLayer/HBoxContainer/Heart1.visible = health >= 1
+	$CanvasLayer/HBoxContainer/Heart2.visible = health >= 2
+	$CanvasLayer/HBoxContainer/Heart3.visible = health >= 3
 	
 func die() -> void:
 	died.emit()
