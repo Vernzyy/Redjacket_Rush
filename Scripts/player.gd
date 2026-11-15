@@ -124,3 +124,7 @@ func shoot() -> void:
 	get_tree().root.add_child(bullet_instance)
 	await get_tree().create_timer(shoot_cooldown).timeout
 	can_shoot = true
+
+
+func _on_main_level_changed(level_name: String) -> void:
+	position.x = 69

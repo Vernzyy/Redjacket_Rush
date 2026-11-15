@@ -23,3 +23,6 @@ func _on_timer_2_timeout() -> void:
 
 func _on_start_camera_body_entered(body: Node2D) -> void:
 	levelstarted = true
+
+func _on_main_level_changed(level_name: String) -> void:
+	levelstarted = false

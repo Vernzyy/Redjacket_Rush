@@ -1,5 +1,6 @@
 extends Node2D
 
+signal level_changed(level_name: String)
 
 const ForestLevel = preload("res://Scenes/Levels/forest_level.tscn")
 const DesertLevel = preload("res://Scenes/Levels/desert_level.tscn")
@@ -11,6 +12,13 @@ const LEVELS := {
 	"forest_debug": ForestLevel,
 	"pyramid_debug": PyramidLevel,
 	"city_debug": CityLevel,
+}
+
+const LEVEL_NAMES := {
+	ForestLevel: "forest",
+	DesertLevel: "desert",
+	CityLevel: "city",
+	PyramidLevel: "pyramid",
 }
 
 var current_scene: Node = null
@@ -33,6 +41,7 @@ func switch_to(level: PackedScene) -> void:
 	current_scene = level.instantiate()
 	current_level = level
 	add_child(current_scene)
+	level_changed.emit(LEVEL_NAMES[level])
 
 func _on_player_died() -> void:
 	return
