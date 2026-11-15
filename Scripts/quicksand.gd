@@ -1,6 +1,5 @@
 extends StaticBody2D
 
-@export var damage: int = 99
 
 func _ready() -> void:
 	$AnimatedSprite2D.play("default")

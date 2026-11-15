@@ -54,7 +54,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LevelTimer" type="Timer" parent="Camera" unique_id=331007297]
-wait_time = 60.0
+wait_time = 30.0
 
 [node name="StartCamera" type="Area2D" parent="." unique_id=180975420]
 collision_layer = 0
@@ -65,6 +65,10 @@ script = ExtResource("16_k12tt")
 position = Vector2(1251.5, 358.5)
 shape = SubResource("RectangleShape2D_fk1p3")
 
+[connection signal="level_changed" from="." to="Player" method="_on_main_level_changed"]
+[connection signal="level_changed" from="." to="Camera" method="_on_main_level_changed"]
+[connection signal="level_changed" from="." to="Camera/EnemySpawn" method="_on_main_level_changed"]
+[connection signal="level_changed" from="." to="StartCamera" method="_on_main_level_changed"]
 [connection signal="died" from="Player" to="." method="_on_player_died"]
 [connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="Camera/LevelTimer" to="Camera" method="_on_timer_2_timeout"]
