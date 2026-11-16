@@ -97,7 +97,7 @@ script = ExtResource("4_287tu")
 shape = SubResource("CapsuleShape2D_287tu")
 
 [node name="ShooterTimer" type="Timer" parent="." unique_id=590008628]
-wait_time = 3.0
+wait_time = 2.0
 autostart = true
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1578564918]
