@@ -16,7 +16,7 @@ scale = Vector2(1.57, 1.57)
 texture = ExtResource("2_avsd1")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1410213267]
-polygon = PackedVector2Array(5, -14, 20, -14.3333435, 20, 1.3333282, 15.333313, 5, -13.666687, 5)
+polygon = PackedVector2Array(5, -14, 20, -14.3333435, 20, 1.3333282, -3, 25, -18.666668, 24.666668, -19, 10)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1350816624]
 collision_layer = 16
@@ -26,4 +26,4 @@ script = ExtResource("3_ot6tt")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hurtbox" unique_id=930398762]
 position = Vector2(-0.44883174, 0.02873984)
 scale = Vector2(1.0891081, 1.0775857)
-polygon = PackedVector2Array(5, -14, 20, -14.3333435, 20, 1.3333282, 15.333313, 5, -13.666687, 5)
+polygon = PackedVector2Array(5, -14, 20, -14.3333435, 20, 1.3333282, 1.6363527, 12.656002, -18.2576, 12.656002, -17.95154, 8.944)
