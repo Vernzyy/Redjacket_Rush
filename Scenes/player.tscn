@@ -148,7 +148,7 @@ script = ExtResource("1_fkybt")
 texture_filter = 1
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_u4n4h")
-animation = &"idle"
+animation = &"idle crouch"
 
 [node name="CollisionStanding" type="CollisionShape2D" parent="." unique_id=7957526]
 position = Vector2(0, 2)
@@ -168,6 +168,7 @@ collision_mask = 24
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxStanding" unique_id=1902874299]
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_sfgjk")
+debug_color = Color(0.97939974, 0, 0.39222088, 0.41960785)
 
 [node name="HurtboxCrouching" type="Area2D" parent="." unique_id=1013395072]
 collision_layer = 2
@@ -176,6 +177,7 @@ collision_mask = 24
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxCrouching" unique_id=677976201]
 position = Vector2(0, 17)
 shape = SubResource("CapsuleShape2D_ivv4a")
+debug_color = Color(0.96104735, 0, 0.5153212, 0.41960785)
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=89241970]
 position = Vector2(52, -11)
