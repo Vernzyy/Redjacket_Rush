@@ -13,7 +13,12 @@ func _process(delta: float) -> void:
 func _on_start_camera_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		startcamera = true
-		$Timer2.start()
+		$LevelTimer.start()
 
 func _on_timer_2_timeout() -> void:
 	startcamera = false
+
+
+func _on_main_level_changed(level_name: String) -> void:
+	startcamera = false
+	position.x = 0
