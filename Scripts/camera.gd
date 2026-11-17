@@ -1,5 +1,6 @@
 extends Camera2D
 
+signal level_timer_finished
 
 @export var SCROLL_SPEED := 100.0
 
@@ -16,9 +17,18 @@ func _on_start_camera_body_entered(body: Node2D) -> void:
 		$LevelTimer.start()
 
 func _on_timer_2_timeout() -> void:
-	startcamera = false
+	print("level timer fired")
+	level_timer_finished.emit()
 
 
 func _on_main_level_changed(level_name: String) -> void:
-	startcamera = false
+	stop_scrolling()
 	position.x = 0
+	$LevelTimer.stop()
+
+func restart_level_timer() -> void:
+	$LevelTimer.stop()
+	$LevelTimer.start()
+
+func stop_scrolling() -> void:
+	startcamera = false

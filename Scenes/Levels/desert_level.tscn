@@ -12,14 +12,70 @@
 [ext_resource type="Texture2D" uid="uid://c7sdwafh6dqjr" path="res://Art/[2] Desert Level/DesertFront.png" id="4_m8kry"]
 [ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/cactus(3).png" id="4_rvu3b"]
 [ext_resource type="PackedScene" uid="uid://cf1as3jbfro0l" path="res://Scenes/Obstacles/cactus.tscn" id="11_q74ha"]
+[ext_resource type="Texture2D" uid="uid://bakprmw8fiqux" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid(1).png" id="11_tudma"]
+[ext_resource type="Texture2D" uid="uid://cjd65aav3ia1y" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open1.png" id="12_4kisa"]
 [ext_resource type="PackedScene" uid="uid://y6mugqkqu4j8" path="res://Scenes/Obstacles/quicksand.tscn" id="12_daq8t"]
+[ext_resource type="Texture2D" uid="uid://de1xot1dfoagf" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open2.png" id="13_00ghw"]
 [ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="14_3udfy"]
+[ext_resource type="Texture2D" uid="uid://c4ecm1u0w8d2g" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open3.png" id="14_w6cfo"]
+[ext_resource type="Texture2D" uid="uid://bemmswqjdamsa" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open4.png" id="15_6i6yh"]
+[ext_resource type="Texture2D" uid="uid://qmu4ghix8gbe" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open5.png" id="16_wyf2c"]
+[ext_resource type="Texture2D" uid="uid://c1khr58efpi4q" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open6(7).png" id="17_gqbxk"]
+[ext_resource type="Texture2D" uid="uid://q6os1jm3kix1" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open7.png" id="18_mfsi8"]
+[ext_resource type="Texture2D" uid="uid://bim0ioyd68vbw" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open8.png" id="19_v3ihe"]
+[ext_resource type="Texture2D" uid="uid://bh1qj6cungssd" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open9.png" id="20_tyj12"]
+[ext_resource type="Texture2D" uid="uid://brq8mhrtywrlw" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open10.png" id="21_r511r"]
+[ext_resource type="Texture2D" uid="uid://bmyw4mxurujrx" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open11.png" id="22_56o7y"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r40yp"]
 shader = ExtResource("3_jkejb")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jkejb"]
 shader = ExtResource("3_jkejb")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u4n4h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_4kisa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_00ghw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_w6cfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_6i6yh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_wyf2c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_gqbxk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_mfsi8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_v3ihe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_tyj12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_r511r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_56o7y")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4n4h"]
+size = Vector2(284.5, 713)
 
 [node name="DesertLevel" type="Node2D" unique_id=25526181]
 script = ExtResource("1_vprrx")
@@ -125,6 +181,29 @@ repeat_times = 3
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("3_vprrx")
 centered = false
+
+[node name="Transition" type="Node2D" parent="Background" unique_id=2141702844]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Transition" unique_id=816544310]
+z_index = 9
+position = Vector2(1270.0001, 360)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("11_tudma")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Background/Transition" unique_id=315852483]
+z_index = 11
+position = Vector2(1270, 360)
+scale = Vector2(7.2, 7.2)
+sprite_frames = SubResource("SpriteFrames_u4n4h")
+
+[node name="Loadpoint" type="Area2D" parent="Background/Transition" unique_id=1128025876]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Transition/Loadpoint" unique_id=1262116628]
+position = Vector2(1855, 364)
+shape = SubResource("RectangleShape2D_u4n4h")
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1937884258]
 
