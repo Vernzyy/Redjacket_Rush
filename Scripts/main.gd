@@ -44,4 +44,4 @@ func switch_to(level: PackedScene) -> void:
 	level_changed.emit(LEVEL_NAMES[level])
 
 func _on_player_died() -> void:
-	return
+	$Camera/GameOverText.visible = true
