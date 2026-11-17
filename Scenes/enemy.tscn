@@ -64,7 +64,7 @@ radius = 53.0
 height = 132.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=773174708]
-collision_mask = 0
+z_index = 10
 script = ExtResource("1_1f0kj")
 bullet_scene = ExtResource("2_0830c")
 
@@ -79,7 +79,6 @@ position = Vector2(0, -2)
 shape = SubResource("CapsuleShape2D_gtif3")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=2013134714]
-visible = false
 collision_layer = 24
 collision_mask = 34
 script = ExtResource("3_afpow")
@@ -88,7 +87,6 @@ script = ExtResource("3_afpow")
 shape = SubResource("CapsuleShape2D_gtif3")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=990587912]
-visible = false
 collision_layer = 0
 collision_mask = 20
 script = ExtResource("4_287tu")

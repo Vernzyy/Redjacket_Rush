@@ -64,4 +64,4 @@ func _on_load_point_reached() -> void:
 	switch_to.call_deferred(PyramidLevel)
 
 func _on_player_died() -> void:
-	return
+	$Camera/GameOverText.visible = true

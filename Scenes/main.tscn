@@ -32,16 +32,11 @@ SCROLL_SPEED = 180.0
 z_index = 10
 position = Vector2(1483, 656)
 script = ExtResource("5_6bp64")
+enemy_scene = ExtResource("13_fdnlq")
 
 [node name="EnemyTimer" type="Timer" parent="Camera/EnemySpawn" unique_id=1371986282]
 wait_time = 4.0
 autostart = true
-
-[node name="Enemy" parent="Camera/EnemySpawn" unique_id=773174708 instance=ExtResource("13_fdnlq")]
-process_mode = 4
-z_index = 10
-position = Vector2(612, -114)
-collision_mask = 9
 
 [node name="Label" type="Label" parent="Camera" unique_id=1294309906]
 z_index = 10
@@ -57,6 +52,16 @@ vertical_alignment = 1
 wait_time = 30.0
 one_shot = true
 
+[node name="GameOverText" type="Label" parent="Camera" unique_id=770061603]
+visible = false
+z_index = 10
+offset_left = 48.0
+offset_top = 235.0
+offset_right = 1206.0
+offset_bottom = 555.0
+theme_override_font_sizes/font_size = 202
+text = "GAME OVER"
+
 [node name="StartCamera" type="Area2D" parent="." unique_id=180975420]
 collision_layer = 0
 collision_mask = 2
@@ -66,12 +71,16 @@ script = ExtResource("16_k12tt")
 position = Vector2(1251.5, 358.5)
 shape = SubResource("RectangleShape2D_fk1p3")
 
+[node name="Enemy" parent="." unique_id=773174708 instance=ExtResource("13_fdnlq")]
+position = Vector2(809, 298)
+
 [connection signal="level_changed" from="." to="Player" method="_on_main_level_changed"]
 [connection signal="level_changed" from="." to="Camera" method="_on_main_level_changed"]
 [connection signal="level_changed" from="." to="Camera/EnemySpawn" method="_on_main_level_changed"]
 [connection signal="level_changed" from="." to="StartCamera" method="_on_main_level_changed"]
 [connection signal="died" from="Player" to="." method="_on_player_died"]
 [connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_timer_2_timeout"]
+[connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_enemy_timer_timeout"]
 [connection signal="timeout" from="Camera/LevelTimer" to="Camera" method="_on_timer_2_timeout"]
 [connection signal="body_entered" from="StartCamera" to="Camera" method="_on_start_camera_body_entered"]
 [connection signal="body_entered" from="StartCamera" to="Camera/EnemySpawn" method="_on_start_camera_body_entered"]

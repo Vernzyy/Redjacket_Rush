@@ -42,7 +42,6 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		can_jump = false
 		get_tree().create_timer(JUMP_COOLDOWN).timeout.connect(func(): can_jump = true)
 
-
 func _process(_delta: float) -> void:
 	var cam := get_viewport().get_camera_2d()
 	if cam and global_position.x < cam.global_position.x - 300:
@@ -55,7 +54,6 @@ func take_damage(amount: int) -> void:
 	if health == 0:
 		enemy_die()
 		
-
 func enemy_die() -> void:
 	enemy_died.emit()
 	print("Enemy dead")
@@ -90,5 +88,6 @@ func _on_shoot_timer_timeout() -> void:
 	if player:
 		facing = sign(player.global_position.x - global_position.x)
 		$Muzzle.position.x = abs($Muzzle.position.x) * facing
-	
-	
+
+func _on_main_level_changed(level_name: String) -> void:
+	enemy_die()
