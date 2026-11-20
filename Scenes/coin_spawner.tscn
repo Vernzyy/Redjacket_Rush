@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dyspevegho1e5"]
+
+[ext_resource type="Script" uid="uid://qnj7s2nxb2dx" path="res://Scripts/coin_spawner.gd" id="1_nh5rv"]
+
+[node name="CoinSpawner" type="Node2D" unique_id=1691852342]
+script = ExtResource("1_nh5rv")
+
+[node name="Timer" type="Timer" parent="." unique_id=1744350299]
+wait_time = 3.0
+one_shot = true

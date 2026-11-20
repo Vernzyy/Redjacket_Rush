@@ -1,6 +1,7 @@
 extends Camera2D
 
 signal level_timer_finished
+signal scrolling_started
 
 @export var SCROLL_SPEED := 100.0
 
@@ -14,6 +15,7 @@ func _process(delta: float) -> void:
 func _on_start_camera_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		startcamera = true
+		scrolling_started.emit()
 		$LevelTimer.start()
 
 func _on_timer_2_timeout() -> void:
