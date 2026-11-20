@@ -3,6 +3,8 @@ extends Node2D
 signal level_changed(level_name: String)
 @onready var camera: Camera2D =$Camera
 
+const CoinSpawner = preload("res://Scenes/coin_spawner.tscn")
+
 const ForestLevel = preload("res://Scenes/Levels/forest_level.tscn")
 const DesertLevel = preload("res://Scenes/Levels/desert_level.tscn")
 const CityLevel = preload("res://Scenes/Levels/city_level.tscn")
@@ -25,7 +27,10 @@ const LEVEL_NAMES := {
 var current_scene: Node = null
 var current_level: PackedScene = null
 
+var spawner: Node = null
+
 func _ready() -> void:
+	camera.scrolling_started.connect(_on_scrolling_started)
 	camera.level_timer_finished.connect(_on_level_timer_finished)
 	switch_to(ForestLevel)
 
@@ -44,6 +49,9 @@ func switch_to(level: PackedScene) -> void:
 	current_level = level
 	add_child(current_scene)
 	
+	spawner = CoinSpawner.instantiate()
+	current_scene.add_child(spawner)
+	
 	if current_scene.has_signal("pyramid_arrived"):
 		current_scene.pyramid_arrived.connect(_on_pyramid_arrived)
 	if current_scene.has_signal("load_point_reached"):
@@ -51,11 +59,18 @@ func switch_to(level: PackedScene) -> void:
 	
 	level_changed.emit(LEVEL_NAMES[level])
 
+func _on_scrolling_started() -> void:
+	if spawner:
+		spawner.start()
+
 func _on_level_timer_finished() -> void:
+	if spawner:
+		spawner.stop()
 	if current_scene.has_method("on_level_timer_finished"):
 		current_scene.on_level_timer_finished()
 	else:
 		camera.stop_scrolling()
+
 func _on_pyramid_arrived() -> void:
 	camera.stop_scrolling()
 	current_scene.open_door()
