@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://h3e5skwpl1jg"]
+
+[ext_resource type="Script" uid="uid://chbkw7dspeyum" path="res://Scripts/hudscript.gd" id="1_isxhc"]
+[ext_resource type="Texture2D" uid="uid://dxyun7b0l7so1" path="res://Art/tsydän.png" id="2_fccik"]
+
+[node name="HUD" type="CanvasLayer" unique_id=20014815]
+script = ExtResource("1_isxhc")
+
+[node name="CoinsText" type="Label" parent="." unique_id=812338367]
+offset_left = 1009.0
+offset_top = 659.0
+offset_right = 1156.0
+offset_bottom = 710.0
+theme_override_font_sizes/font_size = 38
+text = "Coins"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinsNumber" type="Label" parent="." unique_id=2147252154]
+offset_left = 1153.0
+offset_top = 658.0
+offset_right = 1246.0
+offset_bottom = 711.0
+theme_override_font_sizes/font_size = 38
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Heart1" type="Sprite2D" parent="." unique_id=520213258]
+visible = false
+position = Vector2(86.00006, 648)
+scale = Vector2(0.2, 0.195)
+texture = ExtResource("2_fccik")
+
+[node name="Heart2" type="Sprite2D" parent="." unique_id=513042650]
+visible = false
+position = Vector2(186, 648)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_fccik")
+
+[node name="Heart3" type="Sprite2D" parent="." unique_id=1243269490]
+visible = false
+position = Vector2(286, 648)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_fccik")
