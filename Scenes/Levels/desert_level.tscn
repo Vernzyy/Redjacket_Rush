@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://df13d4msfooap"]
+
+[ext_resource type="Script" uid="uid://mpkbutnmuuhs" path="res://Scripts/desert_level.gd" id="1_vprrx"]
+[ext_resource type="Texture2D" uid="uid://dx3jof8ewn67r" path="res://Art/[2] Desert Level/DesertBackSky.png" id="2_dnv5l"]
+[ext_resource type="Texture2D" uid="uid://bucaf08ust31q" path="res://Art/[2] Desert Level/DesertSun.png" id="2_e3hjw"]
+[ext_resource type="Texture2D" uid="uid://chk1iqdfkjte3" path="res://Art/[2] Desert Level/DesertBack.png" id="2_r40yp"]
+[ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="3_jkejb"]
+[ext_resource type="Texture2D" uid="uid://eniw152742xt" path="res://Art/[2] Desert Level/DesertPath.png" id="3_vprrx"]
+[ext_resource type="Texture2D" uid="uid://4kwprab3os5s" path="res://Art/[2] Desert Level/DesertMid.png" id="3_wk6ug"]
+[ext_resource type="Script" uid="uid://dmmcw5rsvw4aa" path="res://Scripts/sprite_2d.gd" id="4_di2sv"]
+[ext_resource type="AudioStream" uid="uid://f5u8ijkg174p" path="res://Audio/Music/Autiomaa (mp3cut.net).mp3" id="4_e3hjw"]
+[ext_resource type="Texture2D" uid="uid://c7sdwafh6dqjr" path="res://Art/[2] Desert Level/DesertFront.png" id="4_m8kry"]
+[ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/cactus(3).png" id="4_rvu3b"]
+[ext_resource type="PackedScene" uid="uid://cf1as3jbfro0l" path="res://Scenes/Obstacles/cactus.tscn" id="11_q74ha"]
+[ext_resource type="Texture2D" uid="uid://bakprmw8fiqux" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid(1).png" id="11_tudma"]
+[ext_resource type="Texture2D" uid="uid://cjd65aav3ia1y" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open1.png" id="12_4kisa"]
+[ext_resource type="PackedScene" uid="uid://y6mugqkqu4j8" path="res://Scenes/Obstacles/quicksand.tscn" id="12_daq8t"]
+[ext_resource type="Texture2D" uid="uid://de1xot1dfoagf" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open2.png" id="13_00ghw"]
+[ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="14_3udfy"]
+[ext_resource type="Texture2D" uid="uid://c4ecm1u0w8d2g" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open3.png" id="14_w6cfo"]
+[ext_resource type="Texture2D" uid="uid://bemmswqjdamsa" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open4.png" id="15_6i6yh"]
+[ext_resource type="Texture2D" uid="uid://qmu4ghix8gbe" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open5.png" id="16_wyf2c"]
+[ext_resource type="Texture2D" uid="uid://c1khr58efpi4q" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open6(7).png" id="17_gqbxk"]
+[ext_resource type="Texture2D" uid="uid://q6os1jm3kix1" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open7.png" id="18_mfsi8"]
+[ext_resource type="Texture2D" uid="uid://bim0ioyd68vbw" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open8.png" id="19_v3ihe"]
+[ext_resource type="Texture2D" uid="uid://bh1qj6cungssd" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open9.png" id="20_tyj12"]
+[ext_resource type="Texture2D" uid="uid://brq8mhrtywrlw" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open10.png" id="21_r511r"]
+[ext_resource type="Texture2D" uid="uid://bmyw4mxurujrx" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open11.png" id="22_56o7y"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r40yp"]
+shader = ExtResource("3_jkejb")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jkejb"]
+shader = ExtResource("3_jkejb")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u4n4h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_4kisa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_00ghw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_w6cfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_6i6yh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_wyf2c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_gqbxk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_mfsi8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_v3ihe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_tyj12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_r511r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_56o7y")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4n4h"]
+size = Vector2(284.5, 713)
+
+[node name="DesertLevel" type="Node2D" unique_id=25526181]
+script = ExtResource("1_vprrx")
+
+[node name="Background" type="Node2D" parent="." unique_id=2039674838]
+
+[node name="BackgroundBack" type="Parallax2D" parent="Background" unique_id=2119894295]
+z_index = 1
+texture_filter = 1
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/BackgroundBack" unique_id=2006753487]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("2_dnv5l")
+centered = false
+
+[node name="Sun" type="Parallax2D" parent="Background" unique_id=1530030188]
+z_index = 1
+scroll_scale = Vector2(0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Sun" unique_id=1156101169]
+texture_filter = 1
+position = Vector2(641, -17.000008)
+scale = Vector2(4.8125, 4.8125)
+texture = ExtResource("2_e3hjw")
+script = ExtResource("4_di2sv")
+
+[node name="BackgroundBack2" type="Parallax2D" parent="Background" unique_id=1645732371]
+z_index = 1
+texture_filter = 1
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/BackgroundBack2" unique_id=493948754]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("2_r40yp")
+centered = false
+
+[node name="BackgroundMid" type="Parallax2D" parent="Background" unique_id=1368447131]
+z_index = 1
+texture_filter = 1
+scroll_scale = Vector2(0.25, 0.25)
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/BackgroundMid" unique_id=336782322]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("3_wk6ug")
+centered = false
+
+[node name="BackgroundFront" type="Parallax2D" parent="Background" unique_id=463943085]
+z_index = 1
+texture_filter = 1
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/BackgroundFront" unique_id=1762221829]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("4_m8kry")
+centered = false
+
+[node name="Foreground" type="Parallax2D" parent="Background" unique_id=588203199]
+z_index = 1
+texture_filter = 1
+scroll_scale = Vector2(2, 2)
+repeat_size = Vector2(960, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Foreground" unique_id=536710093]
+z_index = 11
+texture_filter = 2
+material = SubResource("ShaderMaterial_r40yp")
+position = Vector2(43, 552.99994)
+scale = Vector2(5.783126, 5.783126)
+texture = ExtResource("4_rvu3b")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background/Foreground" unique_id=361678330]
+z_index = 11
+texture_filter = 2
+material = SubResource("ShaderMaterial_jkejb")
+position = Vector2(245, 516)
+scale = Vector2(7.1498156, 7.1498156)
+texture = ExtResource("4_rvu3b")
+centered = false
+flip_h = true
+
+[node name="Timer" type="Timer" parent="Background" unique_id=664326210]
+wait_time = 2.0
+autostart = true
+
+[node name="Path" type="Parallax2D" parent="Background" unique_id=1968308634]
+z_index = 1
+texture_filter = 1
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Path" unique_id=858089539]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("3_vprrx")
+centered = false
+
+[node name="Transition" type="Node2D" parent="Background" unique_id=2141702844]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Transition" unique_id=816544310]
+z_index = 9
+position = Vector2(1270.0001, 360)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("11_tudma")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Background/Transition" unique_id=315852483]
+z_index = 11
+position = Vector2(1270, 360)
+scale = Vector2(7.2, 7.2)
+sprite_frames = SubResource("SpriteFrames_u4n4h")
+
+[node name="Loadpoint" type="Area2D" parent="Background/Transition" unique_id=1128025876]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Transition/Loadpoint" unique_id=1262116628]
+position = Vector2(1855, 364)
+shape = SubResource("RectangleShape2D_u4n4h")
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1937884258]
+
+[node name="Cactus" parent="Obstacles" unique_id=1795761898 instance=ExtResource("11_q74ha")]
+position = Vector2(2001, 639)
+
+[node name="Cactus2" parent="Obstacles" unique_id=1393127081 instance=ExtResource("11_q74ha")]
+position = Vector2(2705, 639)
+
+[node name="Cactus3" parent="Obstacles" unique_id=979991125 instance=ExtResource("11_q74ha")]
+position = Vector2(4426, 639)
+
+[node name="Cactus4" parent="Obstacles" unique_id=1490289420 instance=ExtResource("11_q74ha")]
+position = Vector2(4757, 639)
+
+[node name="Cactus5" parent="Obstacles" unique_id=267926777 instance=ExtResource("11_q74ha")]
+position = Vector2(5494, 639)
+
+[node name="Quicksand" parent="Obstacles" unique_id=1782793681 instance=ExtResource("12_daq8t")]
+position = Vector2(1556, 658)
+
+[node name="Quicksand2" parent="Obstacles" unique_id=1775640044 instance=ExtResource("12_daq8t")]
+position = Vector2(2194, 658)
+
+[node name="Quicksand3" parent="Obstacles" unique_id=723940314 instance=ExtResource("12_daq8t")]
+position = Vector2(2910, 658)
+
+[node name="Quicksand4" parent="Obstacles" unique_id=839826115 instance=ExtResource("12_daq8t")]
+position = Vector2(3666, 658)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636571441]
+stream = ExtResource("4_e3hjw")
+volume_db = 10.0
+autoplay = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1871518011]
+z_index = 3
+position = Vector2(640, 583)
+scale = Vector2(0.11999947, 0.11999947)
+texture = ExtResource("14_3udfy")
+
+[connection signal="timeout" from="Background/Timer" to="." method="_on_timer_timeout"]

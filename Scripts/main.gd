@@ -1,20 +1,32 @@
 extends Node2D
 
+signal level_changed(level_name: String)
+@onready var camera: Camera2D =$Camera
 
-const ForestLevel = preload("res://Scenes/forest_level.tscn")
-const DesertLevel = preload("res://Scenes/desert_level.tscn")
-const CityLevel = preload("res://Scenes/city_level.tscn")
+const ForestLevel = preload("res://Scenes/Levels/forest_level.tscn")
+const DesertLevel = preload("res://Scenes/Levels/desert_level.tscn")
+const CityLevel = preload("res://Scenes/Levels/city_level.tscn")
+const PyramidLevel = preload("res://Scenes/Levels/pyramid_level.tscn")
 
 const LEVELS := {
 	"desert_debug": DesertLevel,
 	"forest_debug": ForestLevel,
+	"pyramid_debug": PyramidLevel,
 	"city_debug": CityLevel,
+}
+
+const LEVEL_NAMES := {
+	ForestLevel: "forest",
+	DesertLevel: "desert",
+	CityLevel: "city",
+	PyramidLevel: "pyramid",
 }
 
 var current_scene: Node = null
 var current_level: PackedScene = null
 
 func _ready() -> void:
+	camera.level_timer_finished.connect(_on_level_timer_finished)
 	switch_to(ForestLevel)
 
 func _process(_delta):
@@ -31,6 +43,25 @@ func switch_to(level: PackedScene) -> void:
 	current_scene = level.instantiate()
 	current_level = level
 	add_child(current_scene)
+	
+	if current_scene.has_signal("pyramid_arrived"):
+		current_scene.pyramid_arrived.connect(_on_pyramid_arrived)
+	if current_scene.has_signal("load_point_reached"):
+		current_scene.load_point_reached.connect(_on_load_point_reached)
+	
+	level_changed.emit(LEVEL_NAMES[level])
+
+func _on_level_timer_finished() -> void:
+	if current_scene.has_method("on_level_timer_finished"):
+		current_scene.on_level_timer_finished()
+	else:
+		camera.stop_scrolling()
+func _on_pyramid_arrived() -> void:
+	camera.stop_scrolling()
+	current_scene.open_door()
+
+func _on_load_point_reached() -> void:
+	switch_to.call_deferred(PyramidLevel)
 
 func _on_player_died() -> void:
-	return
+	$Camera/GameOverText.visible = true

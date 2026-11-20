@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cxlprllfssbd6"]
+
+[ext_resource type="Script" uid="uid://ccksgnn44niul" path="res://Scripts/treetrunk.gd" id="1_d2nno"]
+[ext_resource type="Texture2D" uid="uid://hbi2mu35sq7v" path="res://Art/tree trunk.png" id="2_avsd1"]
+[ext_resource type="Script" uid="uid://yvk3536rjjq1" path="res://Scripts/Treetrunk_damage.gd" id="3_ot6tt"]
+
+[node name="Treetrunk" type="StaticBody2D" unique_id=2053745594]
+z_index = 5
+scale = Vector2(3, 3)
+collision_layer = 5
+script = ExtResource("1_d2nno")
+
+[node name="TreetrunkSprite" type="Sprite2D" parent="." unique_id=1170744190]
+texture_filter = 1
+scale = Vector2(1.57, 1.57)
+texture = ExtResource("2_avsd1")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1410213267]
+polygon = PackedVector2Array(5, -14, 20, -14.3333435, 20, 1.3333282, -3, 25, -18.666668, 24.666668, -19, 10)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1350816624]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_ot6tt")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hurtbox" unique_id=930398762]
+position = Vector2(-0.44883174, 0.02873984)
+scale = Vector2(1.0891081, 1.0775857)
+polygon = PackedVector2Array(1.6363527, -11.162676, 20.612123, -11.7813425, 20, 1.3333282, 0.7181702, 20.698671, -17.64548, 21.008005, -17.95154, 8.944)

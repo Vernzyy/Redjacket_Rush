@@ -1,5 +1,8 @@
 extends CharacterBody2D
 
+@export var bullet_scene: PackedScene
+var facing := -1
+
 const SPEED = 100
 const JUMP_VELOCITY = -400
 
@@ -20,6 +23,9 @@ func _ready() -> void:
 	health = max_health
 	hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 	hitbox.body_entered.connect(_on_hitbox_body_entered)
+	$ShooterTimer.timeout.connect(_on_shoot_timer_timeout)
+	$ShooterTimer.start()
+	
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -36,7 +42,6 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		can_jump = false
 		get_tree().create_timer(JUMP_COOLDOWN).timeout.connect(func(): can_jump = true)
 
-
 func _process(_delta: float) -> void:
 	var cam := get_viewport().get_camera_2d()
 	if cam and global_position.x < cam.global_position.x - 300:
@@ -49,7 +54,6 @@ func take_damage(amount: int) -> void:
 	if health == 0:
 		enemy_die()
 		
-
 func enemy_die() -> void:
 	enemy_died.emit()
 	print("Enemy dead")
@@ -68,3 +72,22 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 	var other := area.get_parent()
 	if other.has_signal("died"):
 		other.take_damage(contact_damage)
+		
+		
+func _on_shoot_timer_timeout() -> void:
+	if bullet_scene == null:
+		return
+	var bullet_instance = bullet_scene.instantiate()
+	bullet_instance.global_position = $Muzzle.global_position
+	bullet_instance.direction = facing
+	get_tree().root.add_child(bullet_instance)
+	$AudioStreamPlayer2D.stop()
+	$AudioStreamPlayer2D.play()
+	
+	var player = get_tree().get_first_node_in_group("player")
+	if player:
+		facing = sign(player.global_position.x - global_position.x)
+		$Muzzle.position.x = abs($Muzzle.position.x) * facing
+
+func _on_main_level_changed(level_name: String) -> void:
+	enemy_die()
