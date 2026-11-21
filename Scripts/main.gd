@@ -33,6 +33,7 @@ func _ready() -> void:
 	camera.scrolling_started.connect(_on_scrolling_started)
 	camera.level_timer_finished.connect(_on_level_timer_finished)
 	switch_to(ForestLevel)
+	get_tree().paused = true
 
 func _process(_delta):
 	for action in LEVELS:
@@ -80,3 +81,8 @@ func _on_load_point_reached() -> void:
 
 func _on_player_died() -> void:
 	$Camera/GameOverText.visible = true
+
+
+func _on_button_pressed() -> void:
+	get_tree().paused = false
+	$HUD/Button.visible = false
