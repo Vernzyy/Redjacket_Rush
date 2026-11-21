@@ -17,6 +17,15 @@ script = ExtResource("1_hptm8")
 
 [node name="HUD" parent="." unique_id=994270069 instance=ExtResource("8_344ge")]
 
+[node name="Button" type="Button" parent="HUD" unique_id=1995165672]
+process_mode = 2
+offset_left = 461.0
+offset_top = 284.0
+offset_right = 742.0
+offset_bottom = 403.0
+text = "Start
+"
+
 [node name="Floor" parent="." unique_id=487131987 instance=ExtResource("2_8gbba")]
 
 [node name="Player" parent="." unique_id=1347578906 instance=ExtResource("1_bo1nx")]
@@ -81,6 +90,7 @@ position = Vector2(809, 298)
 [connection signal="level_changed" from="." to="Camera" method="_on_main_level_changed"]
 [connection signal="level_changed" from="." to="Camera/EnemySpawn" method="_on_main_level_changed"]
 [connection signal="level_changed" from="." to="StartCamera" method="_on_main_level_changed"]
+[connection signal="pressed" from="HUD/Button" to="." method="_on_button_pressed"]
 [connection signal="died" from="Player" to="." method="_on_player_died"]
 [connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_enemy_timer_timeout"]
 [connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_timer_2_timeout"]
