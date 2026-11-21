@@ -83,9 +83,6 @@ script = ExtResource("16_k12tt")
 position = Vector2(1251.5, 358.5)
 shape = SubResource("RectangleShape2D_fk1p3")
 
-[node name="Enemy" parent="." unique_id=773174708 instance=ExtResource("13_fdnlq")]
-position = Vector2(809, 298)
-
 [connection signal="level_changed" from="." to="Player" method="_on_main_level_changed"]
 [connection signal="level_changed" from="." to="Camera" method="_on_main_level_changed"]
 [connection signal="level_changed" from="." to="Camera/EnemySpawn" method="_on_main_level_changed"]
