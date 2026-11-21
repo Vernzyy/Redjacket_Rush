@@ -6,11 +6,9 @@ extends Node2D
 const CLOUD_DX := 31.0
 const CLOUD_DY := -42.0
 
-
 func _ready():
 	for i in 2:
 		spawn_cloud(true)
-
 
 func _on_timer_timeout():
 	spawn_cloud(false)
@@ -23,17 +21,14 @@ func spawn_cloud(on_screen: bool):
 	if cam:
 		center = cam.get_screen_center_position()
 		half = half / cam.zoom
-	
 	var factor = randf_range(0.8, 2.0)
-	var s = round(7.2 * factor)
-		
+	var s = round(7.2 * factor)	
 	var target_x
 	if on_screen:
 		target_x = randf_range(center.x - half.x, center.x + half.x)
 	else:
 		target_x = center.x + half.x + randf_range(100.0, 600.0)
 	var target_y = randf_range(18.0, 148.0)
-		
 	var cloud = clouds_scene.instantiate()
 	cloud.scale = Vector2(s, s)
 	cloud.position.x = target_x - s * CLOUD_DX
