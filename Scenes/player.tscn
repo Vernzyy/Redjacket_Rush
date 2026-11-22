@@ -148,7 +148,7 @@ script = ExtResource("1_fkybt")
 texture_filter = 1
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_u4n4h")
-animation = &"idle crouch"
+animation = &"idle"
 
 [node name="CollisionStanding" type="CollisionShape2D" parent="." unique_id=7957526]
 position = Vector2(0, 2)
