@@ -138,7 +138,7 @@ height = 122.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ivv4a"]
 radius = 18.0
-height = 90.0
+height = 94.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1347578906 groups=["player"]]
 collision_mask = 17
@@ -165,7 +165,7 @@ disabled = true
 collision_layer = 2
 collision_mask = 24
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxStanding" unique_id=1902874299]
+[node name="HurtboxShape" type="CollisionShape2D" parent="HurtboxStanding" unique_id=1902874299]
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_sfgjk")
 debug_color = Color(0.97939974, 0, 0.39222088, 0.41960785)
@@ -174,9 +174,10 @@ debug_color = Color(0.97939974, 0, 0.39222088, 0.41960785)
 collision_layer = 2
 collision_mask = 24
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxCrouching" unique_id=677976201]
+[node name="HurtboxShape" type="CollisionShape2D" parent="HurtboxCrouching" unique_id=677976201]
 position = Vector2(0, 17)
 shape = SubResource("CapsuleShape2D_ivv4a")
+disabled = true
 debug_color = Color(0.96104735, 0, 0.5153212, 0.41960785)
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=89241970]
