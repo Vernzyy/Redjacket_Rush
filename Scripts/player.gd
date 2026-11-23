@@ -19,17 +19,25 @@ var invincible := false
 var jumping := false
 var crouch_height = 10
 var facing := 1
+var falling := false
+var _saved_mask := 0
 
 signal health_changed(new_health: int)
 signal died
 
 func _ready() -> void:
+	_saved_mask = collision_mask
 	health = max_health
 	standing_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 	crouching_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 	muzzle_standing_y = muzzle.position.y
 
 func _physics_process(delta: float) -> void:
+	if falling:
+		velocity.y += 980.0 * delta
+		velocity.x = 0.5 * SPEED
+		move_and_slide()
+		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -135,3 +143,13 @@ func _on_main_level_changed(level_name: String) -> void:
 	position.x = 69
 	health = max_health
 	update_health_ui()
+
+func fall_through() -> void:
+	if falling:
+		return
+	falling = true
+	set_deferred("collision_mask", 0)
+	
+func restore_collision() -> void:
+	falling = false
+	collision_mask = _saved_mask
