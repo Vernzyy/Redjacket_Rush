@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var invincibility_time: float = 0.5
 @export var shoot_cooldown: float = 0.25
 @export var bullet_scene: PackedScene = preload("res://Scenes/bullet.tscn")
+@export var off_screen_death_y := 900.0
 
 @onready var muzzle: Marker2D = $Muzzle
 @onready var standing_hurtbox: Area2D = $HurtboxStanding
@@ -36,7 +37,9 @@ func _physics_process(delta: float) -> void:
 	if falling:
 		velocity.y += 980.0 * delta
 		velocity.x = 0.5 * SPEED
+		$AnimatedSprite2D.play("fall")
 		move_and_slide()
+		_check_off_screen()
 		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -149,6 +152,11 @@ func fall_through() -> void:
 		return
 	falling = true
 	set_deferred("collision_mask", 0)
+	
+func _check_off_screen() -> void:
+	if global_position.y > off_screen_death_y:
+		falling = false
+		die()
 	
 func restore_collision() -> void:
 	falling = false

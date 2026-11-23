@@ -24,6 +24,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x7k7i"]
+size = Vector2(128.25, 54)
+
 [node name="AcUnitTall" type="StaticBody2D" unique_id=1450152774]
 z_index = 5
 collision_layer = 5
@@ -31,26 +34,38 @@ script = ExtResource("1_bjs83")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1352833339]
 position = Vector2(1689, 590)
-scale = Vector2(4, 4)
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("2_x3mck")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=164571280]
-position = Vector2(1717, 625)
-scale = Vector2(4, 4)
+position = Vector2(1707, 611)
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_u4n4h")
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=433905240]
-position = Vector2(1621, 625)
-scale = Vector2(4, 4)
+position = Vector2(1643, 611)
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_u4n4h")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=146758753]
+position = Vector2(640, 224)
+scale = Vector2(0.6212077, 0.62120765)
 polygon = PackedVector2Array(1482, 710, 1483, 648, 1490, 627, 1503, 611, 1514, 603, 1526, 599, 1562, 599, 1562, 523, 1570, 508, 1749, 507, 1756, 524, 1756, 713, 1562, 713)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1694790110]
-collision_layer = 0
-collision_mask = 16
+collision_layer = 24
+collision_mask = 48
 script = ExtResource("6_q08tr")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hurtbox" unique_id=1872405370]
-polygon = PackedVector2Array(1482, 710, 1482, 648, 1491, 628, 1503, 612, 1564, 611, 1566, 526, 1750, 528, 1751, 708)
+position = Vector2(647, 228.99998)
+scale = Vector2(0.6153613, 0.6153612)
+polygon = PackedVector2Array(1482, 710, 1482, 648, 1496.6818, 630.5239, 1512.9323, 617.52344, 1590.9352, 615.89844, 1597.4354, 534.6454, 1750, 528, 1751, 708)
+
+[node name="EnemyJumpMarker" type="StaticBody2D" parent="." unique_id=217598733]
+collision_layer = 64
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyJumpMarker" unique_id=522975930]
+position = Vector2(1708, 653)
+shape = SubResource("RectangleShape2D_x7k7i")

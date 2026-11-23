@@ -1,22 +1,21 @@
 extends CharacterBody2D
 
 @export var bullet_scene: PackedScene
+@export var max_health: int = 3
+@onready var hurtbox: Area2D = $Hurtbox
+@onready var hitbox: Area2D = $Hitbox
+@export var contact_damage: int = 2
+
 var facing := -1
-
-const SPEED = 100
-const JUMP_VELOCITY = -400
-
-const JUMP_COOLDOWN := 2.0
+var health: int
 var can_jump := true
 
 signal health_changed(new_health: int)
 signal enemy_died
 
-@export var max_health: int = 3
-var health: int
-
-@onready var hurtbox: Area2D = $Hurtbox
-@onready var hitbox: Area2D = $Hitbox
+const SPEED = 160
+const JUMP_VELOCITY = -600
+const JUMP_COOLDOWN := 2.0
 
 func _ready() -> void:
 	$AnimatedSprite2D.play("walk")
@@ -31,9 +30,7 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	
 	velocity.x = -1 * SPEED
-
 	move_and_slide()
 	
 func _on_hitbox_body_entered(body: Node2D) -> void:
@@ -50,7 +47,6 @@ func _process(_delta: float) -> void:
 func take_damage(amount: int) -> void:
 	health = max(health - amount, 0)
 	health_changed.emit(health)
-	
 	if health == 0:
 		enemy_die()
 		
@@ -59,7 +55,6 @@ func enemy_die() -> void:
 	print("Enemy dead")
 	queue_free()
 
-@export var contact_damage: int = 2
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 
