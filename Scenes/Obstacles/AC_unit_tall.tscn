@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://by4h1uares3v8"]
+
+[ext_resource type="Script" uid="uid://bqfye6g7xgnvl" path="res://Scripts/ac_unit_tall.gd" id="1_bjs83"]
+[ext_resource type="Texture2D" uid="uid://y0od3rte1b2j" path="res://Art/[4] City Level/AC-unit.png" id="2_x3mck"]
+[ext_resource type="Texture2D" uid="uid://iyxkfksm5ar4" path="res://Art/[4] City Level/fan.png" id="3_w3mmd"]
+[ext_resource type="Texture2D" uid="uid://ddfev4x3o3s7v" path="res://Art/[4] City Level/fan-2.png" id="4_aosyq"]
+[ext_resource type="Texture2D" uid="uid://1mlorqhop1cp" path="res://Art/[4] City Level/fan_3.png" id="5_lrqtm"]
+[ext_resource type="Script" uid="uid://dqb8gs42f2rk2" path="res://Scripts/ac_unit_tall_damage.gd" id="6_q08tr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u4n4h"]
+animations = [{
+"frames": [{
+"duration": 0.75,
+"texture": ExtResource("3_w3mmd")
+}, {
+"duration": 0.75,
+"texture": ExtResource("4_aosyq")
+}, {
+"duration": 0.75,
+"texture": ExtResource("5_lrqtm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="AcUnitTall" type="StaticBody2D" unique_id=1450152774]
+z_index = 5
+collision_layer = 5
+script = ExtResource("1_bjs83")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1352833339]
+position = Vector2(1689, 590)
+scale = Vector2(4, 4)
+texture = ExtResource("2_x3mck")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=164571280]
+position = Vector2(1717, 625)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_u4n4h")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=433905240]
+position = Vector2(1621, 625)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_u4n4h")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=146758753]
+polygon = PackedVector2Array(1482, 710, 1483, 648, 1490, 627, 1503, 611, 1514, 603, 1526, 599, 1562, 599, 1562, 523, 1570, 508, 1749, 507, 1756, 524, 1756, 713, 1562, 713)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1694790110]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("6_q08tr")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hurtbox" unique_id=1872405370]
+polygon = PackedVector2Array(1482, 710, 1482, 648, 1491, 628, 1503, 612, 1564, 611, 1566, 526, 1750, 528, 1751, 708)
