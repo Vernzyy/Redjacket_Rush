@@ -12,8 +12,8 @@ var facing := -1
 var health: int
 var can_jump := true
 
-const SPEED = 100
-const JUMP_VELOCITY = -400
+const SPEED = 160
+const JUMP_VELOCITY = -600
 const JUMP_COOLDOWN := 2.0
 
 signal health_changed(new_health: int)
