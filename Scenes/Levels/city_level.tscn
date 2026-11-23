@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c0bo2a12t5fcs" path="res://Scenes/Obstacles/AC_unit.tscn" id="10_0o2yr"]
 [ext_resource type="AudioStream" uid="uid://db3mglkw0vgk" path="res://Audio/Music/Kaupunki (mp3cut.net).mp3" id="10_qic1k"]
 [ext_resource type="PackedScene" uid="uid://e86255ncuqg6" path="res://Scenes/Obstacles/city_gap.tscn" id="11_fprmd"]
+[ext_resource type="PackedScene" uid="uid://by4h1uares3v8" path="res://Scenes/Obstacles/AC_unit_tall.tscn" id="12_fprmd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_go45r"]
 shader = ExtResource("5_xsias")
@@ -182,8 +183,7 @@ autoplay = true
 [node name="Obstacles" type="Node2D" parent="." unique_id=1299341792]
 
 [node name="AcUnitShort" parent="Obstacles" unique_id=150301830 instance=ExtResource("10_0o2yr")]
-z_index = 5
-position = Vector2(28, 120)
+position = Vector2(26, 160)
 
 [node name="CityGap" parent="Obstacles" unique_id=1937908960 instance=ExtResource("11_fprmd")]
 position = Vector2(1440, 0)
@@ -208,3 +208,24 @@ position = Vector2(10080, 0)
 
 [node name="CityGap8" parent="Obstacles" unique_id=1515435741 instance=ExtResource("11_fprmd")]
 position = Vector2(11520, 0)
+
+[node name="AcUnitShort2" parent="Obstacles" unique_id=1729278988 instance=ExtResource("10_0o2yr")]
+position = Vector2(1404, 160)
+
+[node name="AcUnitShort3" parent="Obstacles" unique_id=215056526 instance=ExtResource("10_0o2yr")]
+position = Vector2(4399, 160)
+
+[node name="AcUnitShort4" parent="Obstacles" unique_id=1135001953 instance=ExtResource("10_0o2yr")]
+position = Vector2(8229, 160)
+
+[node name="AcUnitTall" parent="Obstacles" unique_id=1450152774 instance=ExtResource("12_fprmd")]
+position = Vector2(1966, -7)
+
+[node name="AcUnitTall2" parent="Obstacles" unique_id=157763856 instance=ExtResource("12_fprmd")]
+position = Vector2(2836, -7)
+
+[node name="AcUnitTall3" parent="Obstacles" unique_id=1683110869 instance=ExtResource("12_fprmd")]
+position = Vector2(5256, -7)
+
+[node name="AcUnitTall4" parent="Obstacles" unique_id=1138016319 instance=ExtResource("12_fprmd")]
+position = Vector2(9266, -7)

@@ -21,6 +21,10 @@ region = Rect2(64, 64, 32, 32)
 atlas = ExtResource("2_cvnsp")
 region = Rect2(96, 64, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4iuc"]
+atlas = ExtResource("2_cvnsp")
+region = Rect2(32, 96, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_3smsa"]
 atlas = ExtResource("2_cvnsp")
 region = Rect2(0, 0, 32, 32)
@@ -74,6 +78,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"crouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4iuc")
+}],
+"loop": 1,
+"name": &"fall",
 "speed": 5.0
 }, {
 "frames": [{
@@ -149,7 +161,7 @@ script = ExtResource("1_fkybt")
 texture_filter = 1
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_u4n4h")
-animation = &"idle crouch"
+animation = &"fall"
 
 [node name="CollisionStanding" type="CollisionShape2D" parent="." unique_id=7957526]
 position = Vector2(0, 2)
