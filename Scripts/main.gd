@@ -1,22 +1,23 @@
 extends Node2D
 
-signal level_changed(level_name: String)
+
 @onready var camera: Camera2D =$Camera
 
-const CoinSpawner = preload("res://Scenes/coin_spawner.tscn")
+var current_scene: Node = null
+var current_level: PackedScene = null
+var spawner: Node = null
 
+const CoinSpawner = preload("res://Scenes/coin_spawner.tscn")
 const ForestLevel = preload("res://Scenes/Levels/forest_level.tscn")
 const DesertLevel = preload("res://Scenes/Levels/desert_level.tscn")
 const CityLevel = preload("res://Scenes/Levels/city_level.tscn")
 const PyramidLevel = preload("res://Scenes/Levels/pyramid_level.tscn")
-
 const LEVELS := {
 	"desert_debug": DesertLevel,
 	"forest_debug": ForestLevel,
 	"pyramid_debug": PyramidLevel,
 	"city_debug": CityLevel,
 }
-
 const LEVEL_NAMES := {
 	ForestLevel: "forest",
 	DesertLevel: "desert",
@@ -24,15 +25,13 @@ const LEVEL_NAMES := {
 	PyramidLevel: "pyramid",
 }
 
-var current_scene: Node = null
-var current_level: PackedScene = null
-
-var spawner: Node = null
+signal level_changed(level_name: String)
 
 func _ready() -> void:
 	camera.scrolling_started.connect(_on_scrolling_started)
 	camera.level_timer_finished.connect(_on_level_timer_finished)
 	switch_to(ForestLevel)
+	get_tree().paused = true
 
 func _process(_delta):
 	for action in LEVELS:
@@ -80,3 +79,7 @@ func _on_load_point_reached() -> void:
 
 func _on_player_died() -> void:
 	$Camera/GameOverText.visible = true
+
+func _on_button_pressed() -> void:
+	get_tree().paused = false
+	$HUD/Button.visible = false
