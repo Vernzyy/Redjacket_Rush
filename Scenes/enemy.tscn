@@ -107,3 +107,7 @@ position = Vector2(-40, -13)
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=658447915]
 stream = ExtResource("6_ghaa6")
 volume_db = 2.325
+
+[node name="JumpCooldown" type="Timer" parent="." unique_id=1217383415]
+wait_time = 2.0
+one_shot = true

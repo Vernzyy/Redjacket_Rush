@@ -59,7 +59,7 @@ script = ExtResource("6_j4x3q")
 z_index = 5
 position = Vector2(330.8644, 104.053734)
 scale = Vector2(0.785395, 0.74776757)
-polygon = PackedVector2Array(1310, 528, 1310, 483, 1310, 483, 1333.2599, 455.9522, 1383, 454, 1385, 428, 1395, 416, 1562.444, 421.18207, 1562.444, 525.49255)
+polygon = PackedVector2Array(1310, 528, 1310, 483, 1310, 483, 1333.2599, 455.9522, 1383, 454, 1394.3756, 430.5432, 1422.387, 429.20593, 1514.0607, 445.25372, 1529.3396, 510.7821)
 
 [node name="EnemyJumpMarker" type="StaticBody2D" parent="." unique_id=534801951]
 collision_layer = 64
