@@ -51,7 +51,7 @@ sprite_frames = SubResource("SpriteFrames_u4n4h")
 polygon = PackedVector2Array(1382, 497, 1558, 497, 1559, 421, 1552, 409, 1422, 409, 1415, 421, 1414, 436, 1392, 436, 1378, 440, 1369, 448, 1364, 458, 1362, 466, 1362, 497)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=2041971341]
-collision_layer = 0
+collision_layer = 16
 collision_mask = 16
 script = ExtResource("6_j4x3q")
 
