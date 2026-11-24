@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://e86255ncuqg6"]
+
+[ext_resource type="Script" uid="uid://b1t42cne7l23b" path="res://Scripts/city_gap.gd" id="1_452bg"]
+[ext_resource type="Texture2D" uid="uid://b6t41pqh44qb7" path="res://Art/[4] City Level/CityPlayerPath2.png" id="2_7py2t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4n4h"]
+size = Vector2(107, 61)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x7k7i"]
+
+[node name="CityGap" type="Area2D" unique_id=1937908960]
+z_index = 4
+collision_layer = 20
+collision_mask = 2
+script = ExtResource("1_452bg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=515039385]
+position = Vector2(360, 360.00003)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("2_7py2t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=566405935]
+position = Vector2(366.5, 677.5)
+shape = SubResource("RectangleShape2D_u4n4h")
+
+[node name="EnemyJumpMarker" type="StaticBody2D" parent="." unique_id=1821646379]
+position = Vector2(449, 640)
+collision_layer = 64
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyJumpMarker" unique_id=1345841227]
+position = Vector2(-16, -1)
+shape = SubResource("RectangleShape2D_x7k7i")
