@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://dx6j4ruuncqik" path="res://Scripts/start_camera.gd" id="16_k12tt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fk1p3"]
-size = Vector2(81, 735)
+size = Vector2(408, 735)
 
 [node name="main" type="Node2D" unique_id=1343443844]
 script = ExtResource("1_hptm8")
@@ -80,7 +80,7 @@ collision_mask = 2
 script = ExtResource("16_k12tt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StartCamera" unique_id=1048284729]
-position = Vector2(1251.5, 358.5)
+position = Vector2(1088, 358.5)
 shape = SubResource("RectangleShape2D_fk1p3")
 
 [connection signal="level_changed" from="." to="Player" method="_on_main_level_changed"]
