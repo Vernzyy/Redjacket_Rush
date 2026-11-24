@@ -50,7 +50,7 @@ sprite_frames = SubResource("SpriteFrames_u4n4h")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=146758753]
 position = Vector2(640, 224)
 scale = Vector2(0.6212077, 0.62120765)
-polygon = PackedVector2Array(1482, 710, 1483, 648, 1490, 627, 1503, 611, 1514, 603, 1526, 599, 1562, 599, 1562, 523, 1570, 508, 1749, 507, 1756, 524, 1756, 713, 1562, 713)
+polygon = PackedVector2Array(1484.2058, 709.90753, 1485.8154, 647.1266, 1490, 627, 1503, 611, 1514, 603, 1526, 599, 1562, 599, 1562, 523, 1570, 508, 1749, 507, 1756, 524, 1756, 713, 1562, 713)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1694790110]
 collision_layer = 24
