@@ -8,9 +8,9 @@
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="6_lx4yj"]
 [ext_resource type="Texture2D" uid="uid://tl3am04iewbh" path="res://Art/[1] Forest Level/ForestMid.png" id="7_ioy6f"]
 [ext_resource type="Texture2D" uid="uid://bu36lsm5apis4" path="res://Art/[1] Forest Level/ForestPath.png" id="8_b6sij"]
-[ext_resource type="AudioStream" uid="uid://bfup3je70wt15" path="res://Audio/Music/metsäsound (1) (mp3cut.net).mp3" id="9_dsyyn"]
 [ext_resource type="PackedScene" uid="uid://cxlprllfssbd6" path="res://Scenes/Obstacles/treetrunk.tscn" id="10_jus2x"]
 [ext_resource type="PackedScene" uid="uid://31jqybcq6sou" path="res://Scenes/Obstacles/rocks.tscn" id="11_ee54y"]
+[ext_resource type="AudioStream" uid="uid://dl6vgdkr2yf7d" path="res://Audio/Music/metsäsound (2) (mp3cut.net).mp3" id="11_yqfqw"]
 [ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="12_ee54y"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h1bgf"]
@@ -169,7 +169,7 @@ position = Vector2(8784, 645)
 position = Vector2(10386, 645)
 
 [node name="ForestLevelMusic" type="AudioStreamPlayer" parent="." unique_id=799501944]
-stream = ExtResource("9_dsyyn")
+stream = ExtResource("11_yqfqw")
 volume_db = 10.0
 autoplay = true
 

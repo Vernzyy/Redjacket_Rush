@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c8wccbhighrvi"
+path="res://.godot/imported/pyramiidi (mp3cut.net) (1).mp3-ef13dc60c90a7004f7dbd34005b31cc1.mp3str"
+
+[deps]
+
+source_file="res://Audio/Music/pyramiidi (mp3cut.net) (1).mp3"
+dest_files=["res://.godot/imported/pyramiidi (mp3cut.net) (1).mp3-ef13dc60c90a7004f7dbd34005b31cc1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -100,3 +100,4 @@ func _spawn_dart() -> void:
 	var dart := Dart.instantiate()
 	dart.global_position = Vector2(cam.global_position.x + dart_spawn_ahead, randf_range(dart_min_y, dart_max_y))
 	current_scene.add_child(dart)
+	

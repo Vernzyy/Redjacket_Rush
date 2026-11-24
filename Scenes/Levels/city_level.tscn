@@ -8,8 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://covvneytgu11d" path="res://Scenes/clouds.tscn" id="8_b3k43"]
 [ext_resource type="Texture2D" uid="uid://deq3wevmngrqm" path="res://Art/[4] City Level/CityPlayerPath1.png" id="8_qic1k"]
 [ext_resource type="Texture2D" uid="uid://bljrlm8kqfe2" path="res://Art/[4] City Level/CityFront.png" id="8_xsias"]
+[ext_resource type="AudioStream" uid="uid://dlbsflcll04sx" path="res://Audio/Music/Kaupunkimusiikki.mp3" id="9_fprmd"]
 [ext_resource type="PackedScene" uid="uid://c0bo2a12t5fcs" path="res://Scenes/Obstacles/AC_unit.tscn" id="10_0o2yr"]
-[ext_resource type="AudioStream" uid="uid://db3mglkw0vgk" path="res://Audio/Music/Kaupunki (mp3cut.net).mp3" id="10_qic1k"]
 [ext_resource type="PackedScene" uid="uid://e86255ncuqg6" path="res://Scenes/Obstacles/city_gap.tscn" id="11_fprmd"]
 [ext_resource type="PackedScene" uid="uid://by4h1uares3v8" path="res://Scenes/Obstacles/AC_unit_tall.tscn" id="12_fprmd"]
 
@@ -176,8 +176,8 @@ scale = Vector2(7.2, 7.2)
 centered = false
 
 [node name="CityLevelMusic" type="AudioStreamPlayer" parent="." unique_id=2113023793]
-stream = ExtResource("10_qic1k")
-volume_db = 10.0
+stream = ExtResource("9_fprmd")
+volume_db = -15.086
 autoplay = true
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1299341792]

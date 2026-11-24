@@ -7,6 +7,7 @@ extends CharacterBody2D
 
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var hitbox: Area2D = $Hitbox
+@onready var hurt_sound = $HurtSound
 
 var facing := -1
 var health: int
@@ -46,12 +47,19 @@ func _process(_delta: float) -> void:
 func take_damage(amount: int) -> void:
 	health = max(health - amount, 0)
 	health_changed.emit(health)
+	if hurt_sound:
+		hurt_sound.play()
 	if health == 0:
 		enemy_die()
+		
 
 func enemy_die() -> void:
 	enemy_died.emit()
 	print("Enemy dead")
+	hide()
+	set_physics_process(false)
+	if hurt_sound and hurt_sound.playing:
+		await hurt_sound.finished
 	queue_free()
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
@@ -61,6 +69,7 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 	var other := area.get_parent()
 	if other.has_signal("died"):
 		other.take_damage(contact_damage)
+		
 
 func _try_jump() -> void:
 	if can_jump and is_on_floor() and hitbox.has_overlapping_bodies():
