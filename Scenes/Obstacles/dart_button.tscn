@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bb8sq7iv46wa3"]
+
+[ext_resource type="Script" uid="uid://s2kh0njruyu2" path="res://Scripts/dart_button.gd" id="1_anh8w"]
+[ext_resource type="Texture2D" uid="uid://4xh6e8j373kc" path="res://Art/trap_button(1).png" id="1_b8nec"]
+[ext_resource type="Texture2D" uid="uid://b3ef1n1ir3tsx" path="res://Art/trap_button_mid.png" id="2_anh8w"]
+[ext_resource type="Texture2D" uid="uid://bqf138h5meunk" path="res://Art/trap_button-pressed.png" id="3_8k0jx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u4n4h"]
+animations = [{
+"frames": [{
+"duration": 0.7,
+"texture": ExtResource("2_anh8w")
+}, {
+"duration": 0.5,
+"texture": ExtResource("3_8k0jx")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_8k0jx")
+}],
+"loop": 0,
+"name": &"pressed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_b8nec")
+}],
+"loop": 1,
+"name": &"static",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sfgjk"]
+size = Vector2(9, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4n4h"]
+size = Vector2(9, 8)
+
+[node name="DartButton" type="StaticBody2D" unique_id=1534221858]
+scale = Vector2(4, 4)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_anh8w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=514793762]
+sprite_frames = SubResource("SpriteFrames_u4n4h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1342082804]
+position = Vector2(19.5, 41)
+shape = SubResource("RectangleShape2D_sfgjk")
+
+[node name="Detector" type="Area2D" parent="." unique_id=1033058503]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector" unique_id=543786864]
+position = Vector2(19.5, 41)
+shape = SubResource("RectangleShape2D_u4n4h")

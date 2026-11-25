@@ -11,6 +11,7 @@ extends CharacterBody2D
 @onready var muzzle: Marker2D = $Muzzle
 @onready var standing_hurtbox: Area2D = $HurtboxStanding
 @onready var crouching_hurtbox: Area2D = $HurtboxCrouching
+@onready var hurt_sound = $HurtSound
 
 var can_shoot: bool = true
 var muzzle_standing_y: float
@@ -104,8 +105,13 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 func take_damage(amount: int) -> void:
 	if invincible:
 		return
+
 	health -= amount
-	update_health_ui()  # <--- Lisää tämä tähän
+	update_health_ui()
+
+	if hurt_sound:
+		hurt_sound.play()
+
 	if health <= 0:
 		die()
 	else:

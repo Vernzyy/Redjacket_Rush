@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dwpvda868d48w" path="res://Art/PlayerSpriteSheet.webp" id="2_cvnsp"]
 [ext_resource type="AudioStream" uid="uid://dpfcs0ohfugq6" path="res://Audio/SFX/Ampumisääni.wav" id="3_6t5aa"]
 [ext_resource type="Texture2D" uid="uid://dxyun7b0l7so1" path="res://Art/tsydän.png" id="4_vgqql"]
+[ext_resource type="AudioStream" uid="uid://dqnrgkapcehs5" path="res://Audio/SFX/Osamu2.mp3" id="5_fkybt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
 atlas = ExtResource("2_cvnsp")
@@ -219,5 +220,9 @@ texture = ExtResource("4_vgqql")
 position = Vector2(987, 65)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("4_vgqql")
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=315154134]
+stream = ExtResource("5_fkybt")
+volume_db = 8.211
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

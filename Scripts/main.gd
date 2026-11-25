@@ -3,10 +3,15 @@ extends Node2D
 
 @onready var camera: Camera2D =$Camera
 
+@export var dart_spawn_ahead := 1400.0
+@export var dart_min_y := 540.0
+@export var dart_max_y := 600.0
+
 var current_scene: Node = null
 var current_level: PackedScene = null
 var spawner: Node = null
 
+const Dart = preload("res://Scenes/Obstacles/dart.tscn")
 const CoinSpawner = preload("res://Scenes/coin_spawner.tscn")
 const ForestLevel = preload("res://Scenes/Levels/forest_level.tscn")
 const DesertLevel = preload("res://Scenes/Levels/desert_level.tscn")
@@ -35,6 +40,7 @@ func _ready() -> void:
 	camera.level_timer_finished.connect(_on_level_timer_finished)
 	switch_to(ForestLevel)
 	get_tree().paused = true
+	Events.dart_requested.connect(_on_dart_requested)
 
 func _process(_delta):
 	for action in LEVELS:
@@ -92,3 +98,15 @@ func _on_player_died() -> void:
 func _on_button_pressed() -> void:
 	get_tree().paused = false
 	$HUD/Button.visible = false
+
+func _on_dart_requested() -> void:
+	_spawn_dart.call_deferred()
+	print("trying to spawn dart")
+
+func _spawn_dart() -> void:
+	print("dart spawned")
+	var cam := get_viewport().get_camera_2d()
+	var dart := Dart.instantiate()
+	dart.global_position = Vector2(cam.global_position.x + dart_spawn_ahead, randf_range(dart_min_y, dart_max_y))
+	current_scene.add_child(dart)
+	

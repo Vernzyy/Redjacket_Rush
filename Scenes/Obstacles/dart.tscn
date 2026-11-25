@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b3kmk1d0vgris"]
+
+[ext_resource type="Script" uid="uid://dp1qo6oo3luhi" path="res://Scripts/dart.gd" id="1_dtti5"]
+[ext_resource type="Texture2D" uid="uid://ctp8e1glrty5h" path="res://Art/arrow.png" id="1_shlc3"]
+[ext_resource type="Script" uid="uid://oa68n1asd7m4" path="res://Scripts/dart_damage.gd" id="2_321nv"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_anh8w"]
+radius = 4.0
+height = 22.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u4n4h"]
+radius = 2.0
+height = 8.0
+
+[node name="dart" type="StaticBody2D" unique_id=1685295812]
+z_index = 5
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("1_dtti5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1586558367]
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_shlc3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=12543919]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_anh8w")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=367246785]
+collision_layer = 48
+collision_mask = 2
+script = ExtResource("2_321nv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1057233856]
+shape = SubResource("CapsuleShape2D_u4n4h")

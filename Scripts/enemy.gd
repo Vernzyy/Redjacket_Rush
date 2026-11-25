@@ -7,6 +7,7 @@ extends CharacterBody2D
 
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var hitbox: Area2D = $Hitbox
+@onready var hurt_sound = $HurtSound
 
 var facing := -1
 var health: int
@@ -24,6 +25,7 @@ func _ready() -> void:
 	health = max_health
 	hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 	hitbox.body_entered.connect(_on_hitbox_body_entered)
+	$JumpCooldown.timeout.connect(_on_jump_cooldown_timeout)
 	$ShooterTimer.timeout.connect(_on_shoot_timer_timeout)
 	$ShooterTimer.start()
 
@@ -35,10 +37,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	if can_jump and is_on_floor() and hitbox.has_overlapping_bodies():
-		velocity.y = JUMP_VELOCITY
-		can_jump = false
-		get_tree().create_timer(JUMP_COOLDOWN).timeout.connect(func(): can_jump = true)
+	_try_jump()
 
 func _process(_delta: float) -> void:
 	var cam := get_viewport().get_camera_2d()
@@ -48,12 +47,19 @@ func _process(_delta: float) -> void:
 func take_damage(amount: int) -> void:
 	health = max(health - amount, 0)
 	health_changed.emit(health)
+	if hurt_sound:
+		hurt_sound.play()
 	if health == 0:
 		enemy_die()
+		
 
 func enemy_die() -> void:
 	enemy_died.emit()
 	print("Enemy dead")
+	hide()
+	set_physics_process(false)
+	if hurt_sound and hurt_sound.playing:
+		await hurt_sound.finished
 	queue_free()
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
@@ -64,6 +70,17 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if other.has_signal("died"):
 		other.take_damage(contact_damage)
 		
+
+func _try_jump() -> void:
+	if can_jump and is_on_floor() and hitbox.has_overlapping_bodies():
+		velocity.y = JUMP_VELOCITY
+		can_jump = false
+		$JumpCooldown.start()
+		
+func _on_jump_cooldown_timeout() -> void:
+	can_jump = true
+	_try_jump()
+
 func _on_shoot_timer_timeout() -> void:
 	if bullet_scene == null:
 		return

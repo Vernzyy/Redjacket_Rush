@@ -7,9 +7,10 @@
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="5_74enq"]
 [ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/cactus(3).png" id="6_mv2u3"]
 [ext_resource type="Texture2D" uid="uid://4v2g7hqrpe26" path="res://Art/[3] Pyramid Level/pyramid_path1.png" id="7_twjw2"]
-[ext_resource type="AudioStream" uid="uid://dkqgb7uqrhhta" path="res://Audio/Music/pyramiidi (mp3cut.net).mp3" id="9_cvsgq"]
+[ext_resource type="PackedScene" uid="uid://bb8sq7iv46wa3" path="res://Scenes/Obstacles/dart_button.tscn" id="9_h4s16"]
 [ext_resource type="PackedScene" uid="uid://y6mugqkqu4j8" path="res://Scenes/Obstacles/quicksand.tscn" id="9_kln6n"]
 [ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="10_222f6"]
+[ext_resource type="AudioStream" uid="uid://c8wccbhighrvi" path="res://Audio/Music/pyramiidi (mp3cut.net) (1).mp3" id="10_h4s16"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r40yp"]
 shader = ExtResource("5_74enq")
@@ -107,8 +108,12 @@ centered = false
 [node name="Quicksand" parent="Obstacles" unique_id=1782793681 instance=ExtResource("9_kln6n")]
 position = Vector2(1600, 658)
 
+[node name="DartButton" parent="Obstacles" unique_id=1534221858 instance=ExtResource("9_h4s16")]
+z_index = 5
+position = Vector2(2296, 501)
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636571441]
-stream = ExtResource("9_cvsgq")
+stream = ExtResource("10_h4s16")
 volume_db = 10.0
 autoplay = true
 

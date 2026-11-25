@@ -20,14 +20,10 @@ func _process(_delta: float) -> void:
 	if not watching:
 		return
 	var cam := get_viewport().get_camera_2d()
-	print("door distance: ", door.global_position.x - cam.global_position.x)
 	if door.global_position.x <= cam.global_position.x + stop_offset:
 		watching = false
 		pyramid_arrived.emit()
-	var p := get_tree().get_first_node_in_group("player")
-	if p:
-		print("player x: ", p.global_position.x, "  load point x: ", load_point.global_position.x)
-		
+
 func show_pyramid () -> void:
 	print("show_pyramid called")
 	var cam := get_viewport().get_camera_2d()
