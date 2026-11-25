@@ -17,17 +17,20 @@ const ForestLevel = preload("res://Scenes/Levels/forest_level.tscn")
 const DesertLevel = preload("res://Scenes/Levels/desert_level.tscn")
 const CityLevel = preload("res://Scenes/Levels/city_level.tscn")
 const PyramidLevel = preload("res://Scenes/Levels/pyramid_level.tscn")
+const ForestDesertCutscene = preload("res://Scenes/forest_desert_cutscene.tscn")
 const LEVELS := {
-	"desert_debug": DesertLevel,
-	"forest_debug": ForestLevel,
-	"pyramid_debug": PyramidLevel,
-	"city_debug": CityLevel,
+	"desert_debug"		: DesertLevel,
+	"forest_debug"		: ForestLevel,
+	"pyramid_debug"		: PyramidLevel,
+	"city_debug"		: CityLevel,
+	"fd_cutscene_debug"	: ForestDesertCutscene,
 }
 const LEVEL_NAMES := {
-	ForestLevel: "forest",
-	DesertLevel: "desert",
-	CityLevel: "city",
-	PyramidLevel: "pyramid",
+	ForestLevel			: "forest",
+	DesertLevel			: "desert",
+	CityLevel			: "city",
+	PyramidLevel		: "pyramid",
+	ForestDesertCutscene: "fd_cutscene"
 }
 
 signal level_changed(level_name: String)
@@ -62,6 +65,9 @@ func switch_to(level: PackedScene) -> void:
 	if current_scene.has_signal("load_point_reached"):
 		current_scene.load_point_reached.connect(_on_load_point_reached)
 	
+	if current_scene.has_signal("fd_cutscene_trigger"):
+		current_scene.fd_cutscene_trigger.connect(_on_fd_cutscene_trigger)
+	
 	level_changed.emit(LEVEL_NAMES[level])
 
 func _on_scrolling_started() -> void:
@@ -82,6 +88,9 @@ func _on_pyramid_arrived() -> void:
 
 func _on_load_point_reached() -> void:
 	switch_to.call_deferred(PyramidLevel)
+
+func _on_fd_cutscene_trigger() -> void:
+	switch_to.call_deferred(ForestDesertCutscene)
 
 func _on_player_died() -> void:
 	$Camera/GameOverText.visible = true
