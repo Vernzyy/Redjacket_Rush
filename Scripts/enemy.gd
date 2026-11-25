@@ -12,6 +12,7 @@ extends CharacterBody2D
 var facing := -1
 var health: int
 var can_jump := true
+var dead := false
 
 const SPEED = 160
 const JUMP_VELOCITY = -600
@@ -54,10 +55,18 @@ func take_damage(amount: int) -> void:
 		
 
 func enemy_die() -> void:
+	if dead:
+		return
+	dead = true
 	enemy_died.emit()
 	print("Enemy dead")
 	hide()
 	set_physics_process(false)
+	$ShooterTimer.stop()
+	$JumpCooldown.stop()
+	$CollisionShape2D.set_deferred("disabled", true)
+	$Hitbox/CollisionShape2D.set_deferred("disabled", true)
+	$Hurtbox/CollisionShape2D.set_deferred("disabled", true)
 	if hurt_sound and hurt_sound.playing:
 		await hurt_sound.finished
 	queue_free()
@@ -82,7 +91,7 @@ func _on_jump_cooldown_timeout() -> void:
 	_try_jump()
 
 func _on_shoot_timer_timeout() -> void:
-	if bullet_scene == null:
+	if dead or bullet_scene == null:
 		return
 	var bullet_instance = bullet_scene.instantiate()
 	bullet_instance.global_position = $Muzzle.global_position
