@@ -42,6 +42,7 @@ size = Vector2(9, 8)
 size = Vector2(9, 8)
 
 [node name="DartButton" type="StaticBody2D" unique_id=1534221858]
+z_index = 5
 scale = Vector2(4, 4)
 collision_layer = 0
 collision_mask = 0

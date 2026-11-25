@@ -61,6 +61,7 @@ func _physics_process(delta: float) -> void:
 			$CollisionStanding.set_deferred("disabled", true)
 			$CollisionCrouching.set_deferred("disabled", false)
 			$HurtboxStanding.monitoring = false
+			$HurtboxStanding.set_collision_layer_value(2, false)
 			$HurtboxCrouching.monitoring = true
 			if velocity.x != 0:
 				$AnimatedSprite2D.play("crouch")
@@ -70,12 +71,14 @@ func _physics_process(delta: float) -> void:
 			$CollisionStanding.set_deferred("disabled", false)
 			$CollisionCrouching.set_deferred("disabled", true)
 			$HurtboxStanding.monitoring = true
+			$HurtboxStanding.set_collision_layer_value(2, true)
 			$HurtboxCrouching.monitoring = false
 			$AnimatedSprite2D.play("walk")
 		else:
 			$CollisionStanding.set_deferred("disabled", false)
 			$CollisionCrouching.set_deferred("disabled", true)
 			$HurtboxStanding.monitoring = true
+			$HurtboxStanding.set_collision_layer_value(2, true)
 			$HurtboxCrouching.monitoring = false
 			$AnimatedSprite2D.play("idle")
 	var crouching := Input.is_action_pressed("crouch") and not jumping
