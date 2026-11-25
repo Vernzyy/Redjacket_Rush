@@ -174,7 +174,7 @@ scale = Vector2(0.95, 0.95)
 shape = SubResource("CapsuleShape2D_cvnsp")
 disabled = true
 
-[node name="HurtboxStanding" type="Area2D" parent="." unique_id=170184606]
+[node name="HurtboxStanding" type="Area2D" parent="." unique_id=170184606 groups=["player"]]
 collision_layer = 2
 collision_mask = 24
 
@@ -183,7 +183,7 @@ position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_sfgjk")
 debug_color = Color(0.97939974, 0, 0.39222088, 0.41960785)
 
-[node name="HurtboxCrouching" type="Area2D" parent="." unique_id=1013395072]
+[node name="HurtboxCrouching" type="Area2D" parent="." unique_id=1013395072 groups=["player"]]
 collision_layer = 2
 collision_mask = 24
 

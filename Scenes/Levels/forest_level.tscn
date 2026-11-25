@@ -183,11 +183,15 @@ scale = Vector2(0.11999947, 0.11999947)
 texture = ExtResource("12_ee54y")
 
 [node name="CutsceneTrigger" type="Area2D" parent="." unique_id=424900364]
+z_index = 11
 position = Vector2(2364, 487)
+collision_layer = 3
+collision_mask = 17
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CutsceneTrigger" unique_id=583648414]
 position = Vector2(92.5, 92)
 shape = SubResource("RectangleShape2D_gtif3")
 
 [connection signal="timeout" from="Backgroud/Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="CutsceneTrigger" to="." method="_on_cutscene_trigger_area_entered"]
 [connection signal="body_entered" from="CutsceneTrigger" to="." method="_on_cutscene_trigger_body_entered"]
