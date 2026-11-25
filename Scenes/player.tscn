@@ -175,20 +175,20 @@ scale = Vector2(0.95, 0.95)
 shape = SubResource("CapsuleShape2D_cvnsp")
 disabled = true
 
-[node name="HurtboxStanding" type="Area2D" parent="." unique_id=170184606]
+[node name="HurtboxStanding" type="Area2D" parent="." unique_id=170184606 groups=["player"]]
 collision_layer = 2
 collision_mask = 24
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxStanding" unique_id=1902874299]
+[node name="HurtboxShape" type="CollisionShape2D" parent="HurtboxStanding" unique_id=1902874299]
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_sfgjk")
 debug_color = Color(0.97939974, 0, 0.39222088, 0.41960785)
 
-[node name="HurtboxCrouching" type="Area2D" parent="." unique_id=1013395072]
+[node name="HurtboxCrouching" type="Area2D" parent="." unique_id=1013395072 groups=["player"]]
 collision_layer = 2
 collision_mask = 24
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxCrouching" unique_id=677976201]
+[node name="HurtboxShape" type="CollisionShape2D" parent="HurtboxCrouching" unique_id=677976201]
 position = Vector2(0, 17)
 shape = SubResource("CapsuleShape2D_ivv4a")
 debug_color = Color(0.96104735, 0, 0.5153212, 0.41960785)
@@ -221,8 +221,8 @@ position = Vector2(987, 65)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("4_vgqql")
 
-[node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=315154134]
+[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=394258454]
 stream = ExtResource("5_fkybt")
-volume_db = 18.168
+volume_db = 24.0
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

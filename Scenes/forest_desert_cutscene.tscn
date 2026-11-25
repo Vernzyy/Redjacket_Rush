@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://dohsj0v612554"]
+
+[ext_resource type="Script" uid="uid://c4sfeibxqd80c" path="res://Scripts/forest_desert_cutscene.gd" id="1_f0iyt"]
+[ext_resource type="Texture2D" uid="uid://qka6r3yg78bm" path="res://Art/pixil-frame-0 (14).png" id="1_qiom8"]
+[ext_resource type="SpriteFrames" uid="uid://be5211mgxj3hk" path="res://Art/playerframes.tres" id="2_6enmg"]
+[ext_resource type="Texture2D" uid="uid://chk1iqdfkjte3" path="res://Art/[2] Desert Level/DesertBack.png" id="4_f0iyt"]
+[ext_resource type="Texture2D" uid="uid://dx3jof8ewn67r" path="res://Art/[2] Desert Level/DesertBackSky.png" id="5_t4h7x"]
+[ext_resource type="Texture2D" uid="uid://4kwprab3os5s" path="res://Art/[2] Desert Level/DesertMid.png" id="6_fvgl8"]
+[ext_resource type="Texture2D" uid="uid://c7sdwafh6dqjr" path="res://Art/[2] Desert Level/DesertFront.png" id="7_122e8"]
+[ext_resource type="Texture2D" uid="uid://eniw152742xt" path="res://Art/[2] Desert Level/DesertPath.png" id="8_u7nj6"]
+
+[sub_resource type="Animation" id="Animation_7i66t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StaticBody2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StaticBody2D/Camera2D:zoom")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3.875, 3.875)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StaticBody2D/Camera2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(166, 589)]
+}
+
+[sub_resource type="Animation" id="Animation_dbx78"]
+resource_name = "cutscene_animation"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StaticBody2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0009999999, 5.57),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1312, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StaticBody2D/Camera2D:zoom")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5.57),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3.875, 3.875), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StaticBody2D/Camera2D:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.83, 5.58),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(166, 589), Vector2(187.51622, 519), Vector2(630, 360)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f0iyt"]
+_data = {
+&"RESET": SubResource("Animation_7i66t"),
+&"cutscene_animation": SubResource("Animation_dbx78")
+}
+
+[node name="ForestDesertCutscene" type="Node2D" unique_id=311584826]
+script = ExtResource("1_f0iyt")
+
+[node name="PixilFrame0(14)" type="Sprite2D" parent="." unique_id=229180151]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("1_qiom8")
+centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2068460606]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=1859656464]
+position = Vector2(24, 599)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("2_6enmg")
+animation = &"walk"
+
+[node name="Camera2D" type="Camera2D" parent="StaticBody2D" unique_id=461629274]
+position = Vector2(166, 589)
+zoom = Vector2(3.875, 3.875)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2006246961]
+libraries/ = SubResource("AnimationLibrary_f0iyt")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1928384304]
+position = Vector2(2160, 0)
+scale = Vector2(7.2, 7.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1715343124]
+texture = ExtResource("4_f0iyt")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="Node2D" unique_id=541476905]
+texture = ExtResource("5_t4h7x")
+centered = false
+
+[node name="Sprite2D4" type="Sprite2D" parent="Node2D" unique_id=971402631]
+texture = ExtResource("6_fvgl8")
+centered = false
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D" unique_id=1912274808]
+texture = ExtResource("7_122e8")
+centered = false
+
+[node name="Sprite2D5" type="Sprite2D" parent="Node2D" unique_id=146964457]
+texture = ExtResource("8_u7nj6")
+centered = false
