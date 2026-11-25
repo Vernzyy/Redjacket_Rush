@@ -4,8 +4,7 @@ extends Node2D
 @onready var camera: Camera2D =$Camera
 
 @export var dart_spawn_ahead := 1400.0
-@export var dart_min_y := 540.0
-@export var dart_max_y := 600.0
+@export var dart_heights: Array[float] = [560.0, 580.0, 600.0]
 
 var current_scene: Node = null
 var current_level: PackedScene = null
@@ -107,6 +106,6 @@ func _spawn_dart() -> void:
 	print("dart spawned")
 	var cam := get_viewport().get_camera_2d()
 	var dart := Dart.instantiate()
-	dart.global_position = Vector2(cam.global_position.x + dart_spawn_ahead, randf_range(dart_min_y, dart_max_y))
+	dart.global_position = Vector2(cam.global_position.x + dart_spawn_ahead, dart_heights.pick_random())
 	current_scene.add_child(dart)
 	

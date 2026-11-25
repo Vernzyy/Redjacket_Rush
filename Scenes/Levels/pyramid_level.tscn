@@ -109,8 +109,45 @@ centered = false
 position = Vector2(1600, 658)
 
 [node name="DartButton" parent="Obstacles" unique_id=1534221858 instance=ExtResource("9_h4s16")]
-z_index = 5
 position = Vector2(2296, 501)
+
+[node name="DartButton2" parent="Obstacles" unique_id=932099644 instance=ExtResource("9_h4s16")]
+position = Vector2(2750, 501)
+scale = Vector2(8, 4)
+
+[node name="DartButton3" parent="Obstacles" unique_id=99529557 instance=ExtResource("9_h4s16")]
+position = Vector2(4000, 510)
+
+[node name="DartButton4" parent="Obstacles" unique_id=1765184535 instance=ExtResource("9_h4s16")]
+position = Vector2(3400, 510)
+scale = Vector2(10, 4)
+
+[node name="DartButton5" parent="Obstacles" unique_id=176249845 instance=ExtResource("9_h4s16")]
+position = Vector2(5000, 510)
+scale = Vector2(6, 4)
+
+[node name="DartButton8" parent="Obstacles" unique_id=683444628 instance=ExtResource("9_h4s16")]
+position = Vector2(3400, 510)
+scale = Vector2(10, 4)
+
+[node name="DartButton6" parent="Obstacles" unique_id=1635652555 instance=ExtResource("9_h4s16")]
+position = Vector2(2750, 510)
+scale = Vector2(8, 4)
+
+[node name="DartButton7" parent="Obstacles" unique_id=1697897812 instance=ExtResource("9_h4s16")]
+position = Vector2(4100, 510)
+
+[node name="DartButton9" parent="Obstacles" unique_id=1438783281 instance=ExtResource("9_h4s16")]
+position = Vector2(3400, 510)
+scale = Vector2(10, 4)
+
+[node name="DartButton10" parent="Obstacles" unique_id=1514848147 instance=ExtResource("9_h4s16")]
+position = Vector2(5000, 510)
+scale = Vector2(6, 4)
+
+[node name="DartButton11" parent="Obstacles" unique_id=1406665177 instance=ExtResource("9_h4s16")]
+position = Vector2(5000, 510)
+scale = Vector2(6, 4)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636571441]
 stream = ExtResource("10_h4s16")
