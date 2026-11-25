@@ -221,8 +221,8 @@ position = Vector2(987, 65)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("4_vgqql")
 
-[node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=315154134]
+[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=394258454]
 stream = ExtResource("5_fkybt")
-volume_db = 18.168
+volume_db = 24.0
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

@@ -62,8 +62,6 @@ func _physics_process(delta: float) -> void:
 			$CollisionCrouching.set_deferred("disabled", false)
 			$HurtboxStanding/HurtboxShape.set_deferred("disabled", true)
 			$HurtboxCrouching/HurtboxShape.set_deferred("disabled", false)
-			#$HurtboxStanding.monitoring = false
-			#$HurtboxCrouching.monitoring = true
 			if velocity.x != 0:
 				$AnimatedSprite2D.play("crouch")
 			else:
@@ -73,16 +71,12 @@ func _physics_process(delta: float) -> void:
 			$CollisionCrouching.set_deferred("disabled", true)
 			$HurtboxStanding/HurtboxShape.set_deferred("disabled", false)
 			$HurtboxCrouching/HurtboxShape.set_deferred("disabled", true)
-			#$HurtboxStanding.monitoring = true
-			#$HurtboxCrouching.monitoring = false
 			$AnimatedSprite2D.play("walk")
 		else:
 			$CollisionStanding.set_deferred("disabled", false)
 			$CollisionCrouching.set_deferred("disabled", true)
 			$HurtboxStanding/HurtboxShape.set_deferred("disabled", false)
 			$HurtboxCrouching/HurtboxShape.set_deferred("disabled", true)
-			#$HurtboxStanding.monitoring = true
-			#$HurtboxCrouching.monitoring = false
 			$AnimatedSprite2D.play("idle")
 	var crouching := Input.is_action_pressed("crouch") and not jumping
 	muzzle.position.y = muzzle_standing_y + (muzzle_crouch_offset if crouching else -1.0)
