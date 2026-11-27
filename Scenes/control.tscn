@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bbmslxk4dha57"]
+
+[ext_resource type="Script" uid="uid://sj32uhht0ou7" path="res://Scenes/control.gd" id="1_1tcje"]
+[ext_resource type="Texture2D" uid="uid://37ymf3akk4j6" path="res://Art/start_button_depressed-removebg-preview.png" id="1_vh8u0"]
+[ext_resource type="Texture2D" uid="uid://4tbavh4oywuy" path="res://Art/quit_button_depressed-removebg-preview.png" id="2_wpaqk"]
+[ext_resource type="Texture2D" uid="uid://b7ly1j673ml1o" path="res://Art/help_button_depressed-removebg-preview.png" id="3_btyrf"]
+[ext_resource type="Texture2D" uid="uid://tl3am04iewbh" path="res://Art/[1] Forest Level/ForestMid.png" id="4_wpaqk"]
+[ext_resource type="Texture2D" uid="uid://detvnvt87k6b7" path="res://Art/[1] Forest Level/ForestBack.png" id="5_btyrf"]
+[ext_resource type="Texture2D" uid="uid://c83y8aisgvjgd" path="res://Art/[1] Forest Level/ForestSun.png" id="6_dqysy"]
+
+[node name="MainMenu" type="Control" unique_id=1287113578]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1tcje")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1066577544]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 722.0
+texture = ExtResource("4_wpaqk")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=635975164]
+z_index = -2
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 721.0
+texture = ExtResource("5_btyrf")
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=934706750]
+layout_mode = 0
+offset_right = 243.0
+offset_bottom = 225.0
+texture = ExtResource("6_dqysy")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=30957498]
+z_index = 5
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 0.73194444
+offset_right = 1280.0
+offset_bottom = 158.0
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=968432528]
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="StartButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=755370835]
+custom_minimum_size = Vector2(700, 150)
+layout_mode = 2
+texture_normal = ExtResource("1_vh8u0")
+texture_pressed = ExtResource("1_vh8u0")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="QuitButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1705697309]
+custom_minimum_size = Vector2(500, 150)
+layout_mode = 2
+texture_normal = ExtResource("2_wpaqk")
+texture_pressed = ExtResource("2_wpaqk")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HelpButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1291920960]
+custom_minimum_size = Vector2(500, 150)
+layout_mode = 2
+texture_normal = ExtResource("3_btyrf")
+texture_pressed = ExtResource("3_btyrf")
+ignore_texture_size = true
+stretch_mode = 5

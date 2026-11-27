@@ -38,7 +38,6 @@ func _ready() -> void:
 	camera.scrolling_started.connect(_on_scrolling_started)
 	camera.level_timer_finished.connect(_on_level_timer_finished)
 	switch_to(ForestLevel)
-	get_tree().paused = true
 	Events.dart_requested.connect(_on_dart_requested)
 
 func _process(_delta):
@@ -94,9 +93,6 @@ func _on_fd_cutscene_trigger() -> void:
 func _on_player_died() -> void:
 	$Camera/GameOverText.visible = true
 
-func _on_button_pressed() -> void:
-	get_tree().paused = false
-	$HUD/Button.visible = false
 
 func _on_dart_requested() -> void:
 	_spawn_dart.call_deferred()
