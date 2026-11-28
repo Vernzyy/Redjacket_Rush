@@ -58,18 +58,18 @@ texture_pressed = ExtResource("1_vh8u0")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="QuitButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1705697309]
-custom_minimum_size = Vector2(500, 150)
-layout_mode = 2
-texture_normal = ExtResource("2_wpaqk")
-texture_pressed = ExtResource("2_wpaqk")
-ignore_texture_size = true
-stretch_mode = 5
-
 [node name="HelpButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1291920960]
 custom_minimum_size = Vector2(500, 150)
 layout_mode = 2
 texture_normal = ExtResource("3_btyrf")
 texture_pressed = ExtResource("3_btyrf")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="QuitButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1705697309]
+custom_minimum_size = Vector2(500, 150)
+layout_mode = 2
+texture_normal = ExtResource("2_wpaqk")
+texture_pressed = ExtResource("2_wpaqk")
 ignore_texture_size = true
 stretch_mode = 5
