@@ -99,13 +99,10 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 func take_damage(amount: int) -> void:
 	if invincible:
 		return
-
 	health -= amount
 	update_health_ui()
-
 	if hurt_sound:
 		hurt_sound.play()
-
 	if health <= 0:
 		die()
 	else:
