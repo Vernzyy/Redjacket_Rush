@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bbmslxk4dha57"]
 
-[ext_resource type="Script" uid="uid://sj32uhht0ou7" path="res://Scenes/control.gd" id="1_1tcje"]
+[ext_resource type="Script" uid="uid://sj32uhht0ou7" path="res://Scripts/control.gd" id="1_1tcje"]
 [ext_resource type="Texture2D" uid="uid://37ymf3akk4j6" path="res://Art/start_button_depressed-removebg-preview.png" id="1_vh8u0"]
 [ext_resource type="Texture2D" uid="uid://4tbavh4oywuy" path="res://Art/quit_button_depressed-removebg-preview.png" id="2_wpaqk"]
 [ext_resource type="Texture2D" uid="uid://b7ly1j673ml1o" path="res://Art/help_button_depressed-removebg-preview.png" id="3_btyrf"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://detvnvt87k6b7" path="res://Art/[1] Forest Level/ForestBack.png" id="5_btyrf"]
 [ext_resource type="Texture2D" uid="uid://c83y8aisgvjgd" path="res://Art/[1] Forest Level/ForestSun.png" id="6_dqysy"]
 [ext_resource type="Texture2D" uid="uid://c0eroejf6wqcb" path="res://Art/settings_button-removebg-preview.png" id="6_vxodi"]
+
 
 [node name="MainMenu" type="Control" unique_id=1287113578]
 layout_mode = 3
