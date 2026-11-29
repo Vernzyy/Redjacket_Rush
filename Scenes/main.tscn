@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://dni6178hpjabt" path="res://Scenes/player.tscn" id="1_bo1nx"]
 [ext_resource type="Script" uid="uid://cemdqx36vs1su" path="res://Scripts/main.gd" id="1_hptm8"]
 [ext_resource type="PackedScene" uid="uid://cvavmd63w7nrk" path="res://Scenes/floor.tscn" id="2_8gbba"]
+[ext_resource type="Texture2D" uid="uid://b7ly1j673ml1o" path="res://Art/help_button_depressed-removebg-preview.png" id="3_hptm8"]
 [ext_resource type="Script" uid="uid://bnr5gyyec5u4o" path="res://Scripts/camera.gd" id="3_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://4tbavh4oywuy" path="res://Art/quit_button_depressed-removebg-preview.png" id="4_d1ilt"]
 [ext_resource type="Script" uid="uid://c25r8t1njr1eq" path="res://Scripts/enemyspawn.gd" id="5_6bp64"]
 [ext_resource type="PackedScene" uid="uid://h3e5skwpl1jg" path="res://Scenes/hud.tscn" id="8_344ge"]
 [ext_resource type="PackedScene" uid="uid://dof34an74x401" path="res://Scenes/enemy.tscn" id="13_fdnlq"]
@@ -16,6 +18,24 @@ size = Vector2(408, 735)
 script = ExtResource("1_hptm8")
 
 [node name="HUD" parent="." unique_id=994270069 instance=ExtResource("8_344ge")]
+
+[node name="HelpButton" type="TextureButton" parent="HUD" unique_id=834088276]
+offset_left = -3.0
+offset_top = -27.0
+offset_right = 99.0
+offset_bottom = 61.0
+texture_normal = ExtResource("3_hptm8")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="QuitButton" type="TextureButton" parent="HUD" unique_id=367404425]
+offset_left = 114.0
+offset_top = -26.0
+offset_right = 234.0
+offset_bottom = 61.0
+texture_normal = ExtResource("4_d1ilt")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Floor" parent="." unique_id=487131987 instance=ExtResource("2_8gbba")]
 
@@ -78,6 +98,7 @@ shape = SubResource("RectangleShape2D_fk1p3")
 [connection signal="level_changed" from="." to="Camera" method="_on_main_level_changed"]
 [connection signal="level_changed" from="." to="Camera/EnemySpawn" method="_on_main_level_changed"]
 [connection signal="level_changed" from="." to="StartCamera" method="_on_main_level_changed"]
+[connection signal="pressed" from="HUD/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="died" from="Player" to="." method="_on_player_died"]
 [connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_enemy_timer_timeout"]
 [connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_timer_2_timeout"]

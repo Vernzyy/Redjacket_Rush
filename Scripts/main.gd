@@ -105,3 +105,7 @@ func _spawn_dart() -> void:
 	dart.global_position = Vector2(cam.global_position.x + dart_spawn_ahead, dart_heights.pick_random())
 	current_scene.add_child(dart)
 	
+
+
+func _on_quit_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/control.tscn")
