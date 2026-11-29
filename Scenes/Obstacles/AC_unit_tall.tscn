@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://by4h1uares3v8"]
 
-[ext_resource type="Script" uid="uid://bqfye6g7xgnvl" path="res://Scripts/ac_unit_tall.gd" id="1_bjs83"]
+[ext_resource type="Script" uid="uid://bqfye6g7xgnvl" path="res://Scripts/Obstacles/ac_unit_tall.gd" id="1_bjs83"]
 [ext_resource type="Texture2D" uid="uid://y0od3rte1b2j" path="res://Art/[4] City Level/AC-unit.png" id="2_x3mck"]
 [ext_resource type="Texture2D" uid="uid://iyxkfksm5ar4" path="res://Art/[4] City Level/fan.png" id="3_w3mmd"]
 [ext_resource type="Texture2D" uid="uid://ddfev4x3o3s7v" path="res://Art/[4] City Level/fan-2.png" id="4_aosyq"]
 [ext_resource type="Texture2D" uid="uid://1mlorqhop1cp" path="res://Art/[4] City Level/fan_3.png" id="5_lrqtm"]
-[ext_resource type="Script" uid="uid://dqb8gs42f2rk2" path="res://Scripts/ac_unit_tall_damage.gd" id="6_q08tr"]
+[ext_resource type="Script" uid="uid://dqb8gs42f2rk2" path="res://Scripts/Obstacles/ac_unit_tall_damage.gd" id="6_q08tr"]
+
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u4n4h"]
 animations = [{

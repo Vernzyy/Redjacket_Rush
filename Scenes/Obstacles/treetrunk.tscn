@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://cxlprllfssbd6"]
 
-[ext_resource type="Script" uid="uid://ccksgnn44niul" path="res://Scripts/treetrunk.gd" id="1_d2nno"]
+[ext_resource type="Script" uid="uid://ccksgnn44niul" path="res://Scripts/Obstacles/treetrunk.gd" id="1_d2nno"]
 [ext_resource type="Texture2D" uid="uid://hbi2mu35sq7v" path="res://Art/tree trunk.png" id="2_avsd1"]
-[ext_resource type="Script" uid="uid://yvk3536rjjq1" path="res://Scripts/Treetrunk_damage.gd" id="3_ot6tt"]
+[ext_resource type="Script" uid="uid://yvk3536rjjq1" path="res://Scripts/Obstacles/Treetrunk_damage.gd" id="3_ot6tt"]
+
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_x7k7i"]
 a = Vector2(-2.333332, -1.666666)

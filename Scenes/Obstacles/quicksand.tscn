@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://y6mugqkqu4j8"]
 
-[ext_resource type="Script" uid="uid://coam156hyhw5v" path="res://Scripts/quicksand.gd" id="1_u0af3"]
+[ext_resource type="Script" uid="uid://coam156hyhw5v" path="res://Scripts/Obstacles/quicksand.gd" id="1_u0af3"]
 [ext_resource type="Texture2D" uid="uid://b4pcr7k1ateik" path="res://Art/quicksand(1).png" id="2_x161y"]
 [ext_resource type="Texture2D" uid="uid://bknn6cxyhntfm" path="res://Art/quicksand(2).png" id="3_uqlgy"]
 [ext_resource type="Texture2D" uid="uid://cr74x1rwi7gjl" path="res://Art/quicksand(3).png" id="4_fehc0"]
-[ext_resource type="Script" uid="uid://deramwruoj5kf" path="res://Scripts/quicksand_damage.gd" id="5_xrl0d"]
+[ext_resource type="Script" uid="uid://deramwruoj5kf" path="res://Scripts/Obstacles/quicksand_damage.gd" id="5_xrl0d"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u4n4h"]
 animations = [{

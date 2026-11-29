@@ -1,4 +1,6 @@
 extends Control
+
+
 @onready var start_button = $CenterContainer/VBoxContainer/StartButton
 @onready var quit_button = $CenterContainer/VBoxContainer/QuitButton
 @onready var help_button = $CenterContainer/VBoxContainer/HelpButton
