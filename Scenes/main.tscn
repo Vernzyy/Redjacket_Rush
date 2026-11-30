@@ -27,6 +27,7 @@ offset_bottom = 61.0
 texture_normal = ExtResource("3_hptm8")
 ignore_texture_size = true
 stretch_mode = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="QuitButton" type="TextureButton" parent="HUD" unique_id=367404425]
 offset_left = 114.0
@@ -36,6 +37,7 @@ offset_bottom = 61.0
 texture_normal = ExtResource("4_d1ilt")
 ignore_texture_size = true
 stretch_mode = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="Floor" parent="." unique_id=487131987 instance=ExtResource("2_8gbba")]
 

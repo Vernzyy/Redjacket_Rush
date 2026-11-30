@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://bh1qj6cungssd" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open9.png" id="20_tyj12"]
 [ext_resource type="Texture2D" uid="uid://brq8mhrtywrlw" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open10.png" id="21_r511r"]
 [ext_resource type="Texture2D" uid="uid://bmyw4mxurujrx" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open11.png" id="22_56o7y"]
+[ext_resource type="PackedScene" uid="uid://bh1lpixhd7krv" path="res://Scenes/coin.tscn" id="25_4kisa"]
 [ext_resource type="AudioStream" uid="uid://5bsok3ifidai" path="res://Audio/Music/Autiomaa (1) (mp3cut.net).mp3" id="25_tudma"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r40yp"]
@@ -233,6 +234,38 @@ position = Vector2(2910, 658)
 
 [node name="Quicksand4" parent="Obstacles" unique_id=839826115 instance=ExtResource("12_daq8t")]
 position = Vector2(3666, 658)
+
+[node name="Coins" type="Node2D" parent="." unique_id=1860945184]
+
+[node name="Coin" parent="Coins" unique_id=859298587 instance=ExtResource("25_4kisa")]
+position = Vector2(5794, 510)
+
+[node name="Coin2" parent="Coins" unique_id=1649028121 instance=ExtResource("25_4kisa")]
+position = Vector2(5365, 637)
+
+[node name="Coin3" parent="Coins" unique_id=178955953 instance=ExtResource("25_4kisa")]
+position = Vector2(3484, 445)
+
+[node name="Coin4" parent="Coins" unique_id=1442466251 instance=ExtResource("25_4kisa")]
+position = Vector2(4746, 572)
+
+[node name="Coin5" parent="Coins" unique_id=2099636324 instance=ExtResource("25_4kisa")]
+position = Vector2(4569, 601)
+
+[node name="Coin6" parent="Coins" unique_id=527758765 instance=ExtResource("25_4kisa")]
+position = Vector2(3855, 445)
+
+[node name="Coin7" parent="Coins" unique_id=1793489218 instance=ExtResource("25_4kisa")]
+position = Vector2(3574, 445)
+
+[node name="Coin8" parent="Coins" unique_id=133200471 instance=ExtResource("25_4kisa")]
+position = Vector2(2488, 633)
+
+[node name="Coin9" parent="Coins" unique_id=905033392 instance=ExtResource("25_4kisa")]
+position = Vector2(3008, 654)
+
+[node name="Coin10" parent="Coins" unique_id=454108542 instance=ExtResource("25_4kisa")]
+position = Vector2(1991, 445)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636571441]
 stream = ExtResource("25_tudma")

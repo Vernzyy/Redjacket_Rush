@@ -8,10 +8,8 @@ extends Node2D
 
 var current_scene: Node = null
 var current_level: PackedScene = null
-var spawner: Node = null
 
 const Dart = preload("res://Scenes/Obstacles/dart.tscn")
-const CoinSpawner = preload("res://Scenes/coin_spawner.tscn")
 const ForestLevel = preload("res://Scenes/Levels/forest_level.tscn")
 const DesertLevel = preload("res://Scenes/Levels/desert_level.tscn")
 const CityLevel = preload("res://Scenes/Levels/city_level.tscn")
@@ -32,10 +30,11 @@ const LEVEL_NAMES := {
 	ForestDesertCutscene: "fd_cutscene"
 }
 
+const PauseMenu = preload("res://Scenes/PauseMenu.tscn")
+
 signal level_changed(level_name: String)
 
 func _ready() -> void:
-	camera.scrolling_started.connect(_on_scrolling_started)
 	camera.level_timer_finished.connect(_on_level_timer_finished)
 	switch_to(ForestLevel)
 	Events.dart_requested.connect(_on_dart_requested)
@@ -55,9 +54,6 @@ func switch_to(level: PackedScene) -> void:
 	current_level = level
 	add_child(current_scene)
 	
-	spawner = CoinSpawner.instantiate()
-	current_scene.add_child(spawner)
-	
 	if current_scene.has_signal("pyramid_arrived"):
 		current_scene.pyramid_arrived.connect(_on_pyramid_arrived)
 	if current_scene.has_signal("load_point_reached"):
@@ -68,13 +64,8 @@ func switch_to(level: PackedScene) -> void:
 	
 	level_changed.emit(LEVEL_NAMES[level])
 
-func _on_scrolling_started() -> void:
-	if spawner:
-		spawner.start()
 
 func _on_level_timer_finished() -> void:
-	if spawner:
-		spawner.stop()
 	if current_scene.has_method("on_level_timer_finished"):
 		current_scene.on_level_timer_finished()
 	else:
@@ -107,5 +98,7 @@ func _spawn_dart() -> void:
 	
 
 
+
 func _on_quit_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/control.tscn")
+	get_tree().paused = true
+	add_child(PauseMenu.instantiate())

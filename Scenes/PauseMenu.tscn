@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://xkwp87om616o"]
+
+[ext_resource type="Texture2D" uid="uid://ctpervg1ghsth" path="res://Art/resume_button-removebg-preview.png" id="1_5w4ur"]
+[ext_resource type="Script" uid="uid://dhmogi0028sri" path="res://Scenes/pause_menu.gd" id="1_ey1tb"]
+[ext_resource type="Texture2D" uid="uid://c0eroejf6wqcb" path="res://Art/settings_button-removebg-preview.png" id="2_ey1tb"]
+[ext_resource type="Texture2D" uid="uid://dygxh5l6n3pdd" path="res://Art/quit_button_pressed-removebg-preview.png" id="3_siy43"]
+
+[node name="Control" type="CanvasLayer" unique_id=1059074821]
+process_mode = 3
+layer = 10
+script = ExtResource("1_ey1tb")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=555146208]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.003921569)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1217190884]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1401426079]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ResumeButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=478224044]
+custom_minimum_size = Vector2(500, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_scale = Vector2(2, 2)
+texture_normal = ExtResource("1_5w4ur")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=766381399]
+custom_minimum_size = Vector2(500, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_scale = Vector2(2, 2)
+texture_normal = ExtResource("2_ey1tb")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="QuitButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1039804248]
+custom_minimum_size = Vector2(500, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_scale = Vector2(2, 2)
+texture_normal = ExtResource("3_siy43")
+ignore_texture_size = true
+stretch_mode = 5
