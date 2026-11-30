@@ -171,6 +171,8 @@ position = Vector2(8784, 645)
 [node name="Rocks9" parent="Obstacles" unique_id=1088548394 instance=ExtResource("11_ee54y")]
 position = Vector2(10386, 645)
 
+[node name="Coins" type="Node2D" parent="." unique_id=632614484]
+
 [node name="ForestLevelMusic" type="AudioStreamPlayer" parent="." unique_id=799501944]
 stream = ExtResource("11_yqfqw")
 volume_db = 10.0
