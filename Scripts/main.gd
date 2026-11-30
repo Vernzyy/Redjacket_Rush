@@ -30,6 +30,8 @@ const LEVEL_NAMES := {
 	ForestDesertCutscene: "fd_cutscene"
 }
 
+const PauseMenu = preload("res://Scenes/PauseMenu.tscn")
+
 signal level_changed(level_name: String)
 
 func _ready() -> void:
@@ -96,5 +98,7 @@ func _spawn_dart() -> void:
 	
 
 
+
 func _on_quit_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/control.tscn")
+	get_tree().paused = true
+	add_child(PauseMenu.instantiate())
