@@ -149,6 +149,9 @@ scale = Vector2(6, 4)
 position = Vector2(5000, 510)
 scale = Vector2(6, 4)
 
+[node name="DartButton12" parent="Obstacles" unique_id=414719683 instance=ExtResource("9_h4s16")]
+position = Vector2(1298, 510)
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636571441]
 stream = ExtResource("10_h4s16")
 volume_db = 10.0
