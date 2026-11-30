@@ -4,11 +4,17 @@
 [ext_resource type="Texture2D" uid="uid://37ymf3akk4j6" path="res://Art/start_button_depressed-removebg-preview.png" id="1_vh8u0"]
 [ext_resource type="Texture2D" uid="uid://4tbavh4oywuy" path="res://Art/quit_button_depressed-removebg-preview.png" id="2_wpaqk"]
 [ext_resource type="Texture2D" uid="uid://b7ly1j673ml1o" path="res://Art/help_button_depressed-removebg-preview.png" id="3_btyrf"]
+[ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/[1] Forest Level/ForestCloud.png" id="4_0yuog"]
 [ext_resource type="Texture2D" uid="uid://tl3am04iewbh" path="res://Art/[1] Forest Level/ForestMid.png" id="4_wpaqk"]
 [ext_resource type="Texture2D" uid="uid://detvnvt87k6b7" path="res://Art/[1] Forest Level/ForestBack.png" id="5_btyrf"]
+[ext_resource type="PackedScene" uid="uid://covvneytgu11d" path="res://Scenes/clouds.tscn" id="5_mwcvj"]
 [ext_resource type="Texture2D" uid="uid://c83y8aisgvjgd" path="res://Art/[1] Forest Level/ForestSun.png" id="6_dqysy"]
+[ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="6_vphrd"]
 [ext_resource type="Texture2D" uid="uid://c0eroejf6wqcb" path="res://Art/settings_button-removebg-preview.png" id="6_vxodi"]
+[ext_resource type="Texture2D" uid="uid://bu36lsm5apis4" path="res://Art/[1] Forest Level/ForestPath.png" id="8_gi5fq"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s5sn0"]
+shader = ExtResource("6_vphrd")
 
 [node name="MainMenu" type="Control" unique_id=1287113578]
 layout_mode = 3
@@ -20,24 +26,82 @@ grow_vertical = 2
 script = ExtResource("1_1tcje")
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1066577544]
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 722.0
-texture = ExtResource("4_wpaqk")
+[node name="Backgroud" type="Node2D" parent="." unique_id=512442021]
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=635975164]
-z_index = -2
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 721.0
+[node name="BackgroundBack" type="Parallax2D" parent="Backgroud" unique_id=1077352158]
+texture_filter = 1
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgroud/BackgroundBack" unique_id=2141438993]
+position = Vector2(360, 360)
+scale = Vector2(7.2, 7.2)
 texture = ExtResource("5_btyrf")
 
-[node name="TextureRect3" type="TextureRect" parent="." unique_id=934706750]
-layout_mode = 0
-offset_right = 243.0
-offset_bottom = 225.0
+[node name="Sun" type="Parallax2D" parent="Backgroud" unique_id=301899717]
+scroll_scale = Vector2(-0.12, -0.12)
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgroud/Sun" unique_id=424816462]
+texture_filter = 1
+position = Vector2(10, 90)
+scale = Vector2(4.8125, 4.8125)
 texture = ExtResource("6_dqysy")
+
+[node name="Cloud" type="Parallax2D" parent="Backgroud" unique_id=154452833]
+visible = false
+z_index = 1
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgroud/Cloud" unique_id=1478665852]
+visible = false
+position = Vector2(360, 360)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("4_0yuog")
+
+[node name="clouds" parent="Backgroud" unique_id=937341791 instance=ExtResource("5_mwcvj")]
+
+[node name="Timer" type="Timer" parent="Backgroud" unique_id=1530739708]
+wait_time = 2.0
+autostart = true
+
+[node name="BackgroundMid" type="Parallax2D" parent="Backgroud" unique_id=2031844960]
+z_index = 2
+scroll_scale = Vector2(0.6, 0.6)
+scroll_offset = Vector2(-181, -29)
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgroud/BackgroundMid" unique_id=480164202]
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_s5sn0")
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("4_wpaqk")
+centered = false
+
+[node name="BackgroundFront" type="Parallax2D" parent="Backgroud" unique_id=1934184449]
+z_index = 3
+texture_filter = 1
+scroll_scale = Vector2(0.75, 0.75)
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgroud/BackgroundFront" unique_id=1999181599]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("4_wpaqk")
+centered = false
+
+[node name="Path" type="Parallax2D" parent="Backgroud" unique_id=1402425544]
+z_index = 4
+texture_filter = 1
+repeat_size = Vector2(720, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgroud/Path" unique_id=12043968]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("8_gi5fq")
+centered = false
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=30957498]
 z_index = 5
@@ -46,7 +110,8 @@ anchors_preset = -1
 anchor_bottom = 0.73194444
 offset_right = 1280.0
 offset_bottom = 158.0
-metadata/_edit_use_anchors_ = true
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=968432528]
 layout_mode = 2

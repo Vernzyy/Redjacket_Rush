@@ -1,0 +1,51 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d28wjopxp2nmb"]
+
+[ext_resource type="Texture2D" uid="uid://gdh0oj2sk3ws" path="res://Art/EnemyDesertSprite-Sheet.png" id="1_2fnx8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7p2a1"]
+atlas = ExtResource("1_2fnx8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yuxlm"]
+atlas = ExtResource("1_2fnx8")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3fht"]
+atlas = ExtResource("1_2fnx8")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lwbv"]
+atlas = ExtResource("1_2fnx8")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ti2mx"]
+atlas = ExtResource("1_2fnx8")
+region = Rect2(96, 32, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7p2a1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yuxlm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3fht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7lwbv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ti2mx")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]

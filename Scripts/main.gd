@@ -53,17 +53,39 @@ func switch_to(level: PackedScene) -> void:
 	current_scene = level.instantiate()
 	current_level = level
 	add_child(current_scene)
-	
+
 	if current_scene.has_signal("pyramid_arrived"):
 		current_scene.pyramid_arrived.connect(_on_pyramid_arrived)
 	if current_scene.has_signal("load_point_reached"):
 		current_scene.load_point_reached.connect(_on_load_point_reached)
-	
 	if current_scene.has_signal("fd_cutscene_trigger"):
 		current_scene.fd_cutscene_trigger.connect(_on_fd_cutscene_trigger)
-	
+	if current_scene.has_signal("cutscene_finished"):
+		current_scene.cutscene_finished.connect(_on_cutscene_finished)
+		_enter_cutscene()
+		
 	level_changed.emit(LEVEL_NAMES[level])
 
+func _enter_cutscene() -> void:
+	camera.stop_scrolling()
+
+	var player := get_tree().get_first_node_in_group("player")
+	if player:
+		player.visible = false
+		player.process_mode = Node.PROCESS_MODE_DISABLED  # stops _process, _physics_process and _input
+
+	# the cutscene scene owns its own camera
+	var cut_cam := current_scene.get_node_or_null("%CutsceneCamera") as Camera2D
+	if cut_cam:
+		cut_cam.make_current()
+		
+func _on_cutscene_finished() -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	if player:
+		player.visible = true
+		player.process_mode = Node.PROCESS_MODE_INHERIT
+	camera.make_current()
+	switch_to.call_deferred(DesertLevel)
 
 func _on_level_timer_finished() -> void:
 	if current_scene.has_method("on_level_timer_finished"):

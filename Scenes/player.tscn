@@ -201,6 +201,7 @@ stream = ExtResource("3_6t5aa")
 volume_db = 1.825
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=938752828]
+visible = false
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1463931400]
 offset_right = 40.0

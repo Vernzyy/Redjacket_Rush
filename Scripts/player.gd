@@ -26,6 +26,10 @@ var _saved_mask := 0
 
 signal health_changed(new_health: int)
 signal died
+signal health_1
+signal health_2
+signal health_3
+
 
 func _ready() -> void:
 	_saved_mask = collision_mask
@@ -118,9 +122,7 @@ func start_invincibility() -> void:
 	$AnimatedSprite2D.modulate.a = 1.0
 	
 func update_health_ui() -> void:
-	$CanvasLayer/HBoxContainer/Heart1.visible = health >= 1
-	$CanvasLayer/HBoxContainer/Heart2.visible = health >= 2
-	$CanvasLayer/HBoxContainer/Heart3.visible = health >= 3
+	Events.health_changed.emit(health)
 	
 func die() -> void:
 	died.emit()
