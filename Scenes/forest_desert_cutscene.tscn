@@ -26,7 +26,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("StaticBody2D/Camera2D:zoom")
+tracks/1/path = NodePath("StaticBody2D/CutsceneCamera:zoom")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -38,7 +38,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("StaticBody2D/Camera2D:position")
+tracks/2/path = NodePath("StaticBody2D/CutsceneCamera:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -66,7 +66,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("StaticBody2D/Camera2D:zoom")
+tracks/1/path = NodePath("StaticBody2D/CutsceneCamera:zoom")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -78,7 +78,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("StaticBody2D/Camera2D:position")
+tracks/2/path = NodePath("StaticBody2D/CutsceneCamera:position")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -110,7 +110,8 @@ scale = Vector2(4, 4)
 sprite_frames = ExtResource("2_6enmg")
 animation = &"walk"
 
-[node name="Camera2D" type="Camera2D" parent="StaticBody2D" unique_id=461629274]
+[node name="CutsceneCamera" type="Camera2D" parent="StaticBody2D" unique_id=461629274]
+unique_name_in_owner = true
 position = Vector2(166, 589)
 zoom = Vector2(3.875, 3.875)
 
@@ -140,3 +141,5 @@ centered = false
 [node name="Sprite2D5" type="Sprite2D" parent="Node2D" unique_id=146964457]
 texture = ExtResource("8_u7nj6")
 centered = false
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

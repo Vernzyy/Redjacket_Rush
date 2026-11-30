@@ -27,19 +27,16 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Heart1" type="Sprite2D" parent="." unique_id=520213258]
-visible = false
-position = Vector2(86.00006, 648)
+position = Vector2(70, 129.99994)
 scale = Vector2(0.2, 0.195)
 texture = ExtResource("2_fccik")
 
 [node name="Heart2" type="Sprite2D" parent="." unique_id=513042650]
-visible = false
-position = Vector2(186, 648)
+position = Vector2(169.99994, 130)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_fccik")
 
 [node name="Heart3" type="Sprite2D" parent="." unique_id=1243269490]
-visible = false
-position = Vector2(286, 648)
+position = Vector2(269.99994, 130)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_fccik")

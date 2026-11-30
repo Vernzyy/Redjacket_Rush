@@ -6,6 +6,8 @@ extends Node2D
 const CLOUD_DX := 31.0
 const CLOUD_DY := -42.0
 
+signal fd_cutscene_trigger
+
 func _ready():
 	for i in 2:
 		spawn_cloud(true)
@@ -35,17 +37,9 @@ func spawn_cloud(on_screen: bool):
 	cloud.position.y = target_y - s * CLOUD_DY
 	cloud.speed = randf_range(30.0, 40.0) / (factor * factor)
 	add_child(cloud)
-
+	
 
 func _on_cutscene_trigger_body_entered(body: Node2D) -> void:
-	print("trigger entered")
+	print("entered: ", body.name, " groups: ", body.get_groups())
 	if body.is_in_group("player"):
-		emit_signal("fd_cutscene_trigger")
-		print("player entered trigger")
-
-
-func _on_cutscene_trigger_area_entered(area: Area2D) -> void:
-	print("trigger entered")
-	if area.is_in_group("player"):
-		emit_signal("fd_cutscene_trigger")
-		print("player entered trigger")
+		fd_cutscene_trigger.emit()
