@@ -7,8 +7,8 @@
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="5_74enq"]
 [ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/cactus(3).png" id="6_mv2u3"]
 [ext_resource type="Texture2D" uid="uid://4v2g7hqrpe26" path="res://Art/[3] Pyramid Level/pyramid_path1.png" id="7_twjw2"]
+[ext_resource type="PackedScene" uid="uid://80t2xl5imbt7" path="res://Scenes/Obstacles/pyramid_hole.tscn" id="9_dp3hq"]
 [ext_resource type="PackedScene" uid="uid://bb8sq7iv46wa3" path="res://Scenes/Obstacles/dart_button.tscn" id="9_h4s16"]
-[ext_resource type="PackedScene" uid="uid://y6mugqkqu4j8" path="res://Scenes/Obstacles/quicksand.tscn" id="9_kln6n"]
 [ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="10_222f6"]
 [ext_resource type="AudioStream" uid="uid://c8wccbhighrvi" path="res://Audio/Music/pyramiidi (mp3cut.net) (1).mp3" id="10_h4s16"]
 
@@ -44,6 +44,7 @@ repeat_size = Vector2(720, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/BackgroundMid" unique_id=336782322]
+visible = false
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("3_31mgg")
 centered = false
@@ -57,6 +58,7 @@ repeat_size = Vector2(720, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/BackgroundFront" unique_id=1762221829]
+visible = false
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("4_a1bbn")
 centered = false
@@ -92,21 +94,79 @@ flip_h = true
 wait_time = 2.0
 autostart = true
 
-[node name="Path" type="Parallax2D" parent="Background" unique_id=1968308634]
+[node name="Path" type="Node2D" parent="Background" unique_id=1466426164]
+
+[node name="Path" type="StaticBody2D" parent="Background/Path" unique_id=573025352]
 z_index = 1
 texture_filter = 1
-repeat_size = Vector2(720, 0)
-repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="Background/Path" unique_id=858089539]
+[node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path" unique_id=858089539]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("7_twjw2")
+centered = false
+
+[node name="Path2" type="StaticBody2D" parent="Background/Path" unique_id=1117510319]
+z_index = 1
+texture_filter = 1
+position = Vector2(1500, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path2" unique_id=1204043189]
+position = Vector2(125, 0)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("7_twjw2")
+centered = false
+
+[node name="Path3" type="StaticBody2D" parent="Background/Path" unique_id=22811698]
+z_index = 1
+texture_filter = 1
+position = Vector2(3248, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path3" unique_id=1309866033]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("7_twjw2")
+centered = false
+
+[node name="Path4" type="StaticBody2D" parent="Background/Path" unique_id=873384026]
+z_index = 1
+texture_filter = 1
+position = Vector2(4899, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path4" unique_id=1791996009]
+position = Vector2(-23, 0)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("7_twjw2")
+centered = false
+
+[node name="Path5" type="StaticBody2D" parent="Background/Path" unique_id=1968670258]
+z_index = 1
+texture_filter = 1
+position = Vector2(6000, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path5" unique_id=1983118056]
+position = Vector2(316, 0)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("7_twjw2")
+centered = false
+
+[node name="Path6" type="StaticBody2D" parent="Background/Path" unique_id=118129358]
+z_index = 1
+texture_filter = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path6" unique_id=1010142520]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("7_twjw2")
+centered = false
+
+[node name="Path7" type="StaticBody2D" parent="Background/Path" unique_id=1339328052]
+z_index = 1
+texture_filter = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path7" unique_id=1548052078]
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("7_twjw2")
 centered = false
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1548953621]
-
-[node name="Quicksand" parent="Obstacles" unique_id=1782793681 instance=ExtResource("9_kln6n")]
-position = Vector2(1600, 658)
 
 [node name="DartButton" parent="Obstacles" unique_id=1534221858 instance=ExtResource("9_h4s16")]
 position = Vector2(2296, 501)
@@ -151,6 +211,15 @@ scale = Vector2(6, 4)
 
 [node name="DartButton12" parent="Obstacles" unique_id=414719683 instance=ExtResource("9_h4s16")]
 position = Vector2(1298, 510)
+
+[node name="PyramidHole" parent="Obstacles" unique_id=1164214366 instance=ExtResource("9_dp3hq")]
+position = Vector2(731, -5)
+
+[node name="PyramidHole2" parent="Obstacles" unique_id=1231273500 instance=ExtResource("9_dp3hq")]
+position = Vector2(2357, -5)
+
+[node name="PyramidHole3" parent="Obstacles" unique_id=269467203 instance=ExtResource("9_dp3hq")]
+position = Vector2(3979, -5)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636571441]
 stream = ExtResource("10_h4s16")

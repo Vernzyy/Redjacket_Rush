@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://tl3am04iewbh" path="res://Art/[1] Forest Level/ForestMid.png" id="7_ioy6f"]
 [ext_resource type="Texture2D" uid="uid://bu36lsm5apis4" path="res://Art/[1] Forest Level/ForestPath.png" id="8_b6sij"]
 [ext_resource type="PackedScene" uid="uid://cxlprllfssbd6" path="res://Scenes/Obstacles/treetrunk.tscn" id="10_jus2x"]
+[ext_resource type="PackedScene" uid="uid://bh1lpixhd7krv" path="res://Scenes/coin.tscn" id="11_3lava"]
 [ext_resource type="PackedScene" uid="uid://31jqybcq6sou" path="res://Scenes/Obstacles/rocks.tscn" id="11_ee54y"]
 [ext_resource type="AudioStream" uid="uid://dl6vgdkr2yf7d" path="res://Audio/Music/metsäsound (2) (mp3cut.net).mp3" id="11_yqfqw"]
 [ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="12_ee54y"]
@@ -172,6 +173,36 @@ position = Vector2(8784, 645)
 position = Vector2(10386, 645)
 
 [node name="Coins" type="Node2D" parent="." unique_id=632614484]
+
+[node name="Coin" parent="Coins" unique_id=859298587 instance=ExtResource("11_3lava")]
+position = Vector2(1488, 540)
+
+[node name="Coin2" parent="Coins" unique_id=1178409292 instance=ExtResource("11_3lava")]
+position = Vector2(5642, 624)
+
+[node name="Coin3" parent="Coins" unique_id=448639849 instance=ExtResource("11_3lava")]
+position = Vector2(4958, 450)
+
+[node name="Coin4" parent="Coins" unique_id=2012488539 instance=ExtResource("11_3lava")]
+position = Vector2(5036, 450)
+
+[node name="Coin5" parent="Coins" unique_id=1093398887 instance=ExtResource("11_3lava")]
+position = Vector2(4598, 634)
+
+[node name="Coin6" parent="Coins" unique_id=284438632 instance=ExtResource("11_3lava")]
+position = Vector2(3738, 394)
+
+[node name="Coin7" parent="Coins" unique_id=1087484809 instance=ExtResource("11_3lava")]
+position = Vector2(2612, 492)
+
+[node name="Coin8" parent="Coins" unique_id=707160523 instance=ExtResource("11_3lava")]
+position = Vector2(2002, 612)
+
+[node name="Coin9" parent="Coins" unique_id=1207176392 instance=ExtResource("11_3lava")]
+position = Vector2(6376, 600)
+
+[node name="Coin10" parent="Coins" unique_id=2058544989 instance=ExtResource("11_3lava")]
+position = Vector2(6696, 394)
 
 [node name="ForestLevelMusic" type="AudioStreamPlayer" parent="." unique_id=799501944]
 stream = ExtResource("11_yqfqw")
