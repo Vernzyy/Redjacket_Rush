@@ -1,60 +1,12 @@
 [gd_scene format=4 uid="uid://dof34an74x401"]
 
 [ext_resource type="Script" uid="uid://bs1am4pvy4404" path="res://Scripts/enemy.gd" id="1_1f0kj"]
-[ext_resource type="Texture2D" uid="uid://wrhpas3km2w6" path="res://Art/EnemySpriteSheet.png" id="1_hghv2"]
 [ext_resource type="PackedScene" uid="uid://dv6vpgwlaukw8" path="res://Scenes/bullet.tscn" id="2_0830c"]
+[ext_resource type="SpriteFrames" uid="uid://d28wjopxp2nmb" path="res://enemydesertframes.tres" id="3_1dp5w"]
 [ext_resource type="Script" uid="uid://cuojqwup3jh3h" path="res://Scripts/enemy_hit_damage.gd" id="3_afpow"]
 [ext_resource type="Script" uid="uid://djk1laudutl30" path="res://Scripts/enemy_hitbox.gd" id="4_287tu"]
 [ext_resource type="AudioStream" uid="uid://dpfcs0ohfugq6" path="res://Audio/SFX/Ampumisääni.wav" id="6_ghaa6"]
 [ext_resource type="AudioStream" uid="uid://dqnrgkapcehs5" path="res://Audio/SFX/Osamu2.mp3" id="7_1dp5w"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1f0kj"]
-atlas = ExtResource("1_hghv2")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_afpow"]
-atlas = ExtResource("1_hghv2")
-region = Rect2(0, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_287tu"]
-atlas = ExtResource("1_hghv2")
-region = Rect2(32, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0830c"]
-atlas = ExtResource("1_hghv2")
-region = Rect2(64, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ghaa6"]
-atlas = ExtResource("1_hghv2")
-region = Rect2(96, 32, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_gtif3"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1f0kj")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_afpow")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_287tu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0830c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ghaa6")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 5.0
-}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gtif3"]
 radius = 19.0
@@ -78,7 +30,7 @@ bullet_scene = ExtResource("2_0830c")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1918776961]
 texture_filter = 1
 scale = Vector2(4, 4)
-sprite_frames = SubResource("SpriteFrames_gtif3")
+sprite_frames = ExtResource("3_1dp5w")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008522226]
