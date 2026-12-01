@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bbmslxk4dha57"]
 
 [ext_resource type="Script" uid="uid://sj32uhht0ou7" path="res://Scripts/control.gd" id="1_1tcje"]
-[ext_resource type="Texture2D" uid="uid://37ymf3akk4j6" path="res://Art/start_button_depressed-removebg-preview.png" id="1_vh8u0"]
-[ext_resource type="Texture2D" uid="uid://4tbavh4oywuy" path="res://Art/quit_button_depressed-removebg-preview.png" id="2_wpaqk"]
+[ext_resource type="Texture2D" uid="uid://bboqlgfjiuynn" path="res://Art/start_button_depressed-removebg-preview.png" id="1_vh8u0"]
+[ext_resource type="Texture2D" uid="uid://dsuiswrkchvf6" path="res://Art/quit_button_depressed-removebg-preview.png" id="2_wpaqk"]
 [ext_resource type="Texture2D" uid="uid://b7ly1j673ml1o" path="res://Art/help_button_depressed-removebg-preview.png" id="3_btyrf"]
 [ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/[1] Forest Level/ForestCloud.png" id="4_0yuog"]
 [ext_resource type="Texture2D" uid="uid://tl3am04iewbh" path="res://Art/[1] Forest Level/ForestMid.png" id="4_wpaqk"]
@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://covvneytgu11d" path="res://Scenes/clouds.tscn" id="5_mwcvj"]
 [ext_resource type="Texture2D" uid="uid://c83y8aisgvjgd" path="res://Art/[1] Forest Level/ForestSun.png" id="6_dqysy"]
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="6_vphrd"]
-[ext_resource type="Texture2D" uid="uid://c0eroejf6wqcb" path="res://Art/settings_button-removebg-preview.png" id="6_vxodi"]
+[ext_resource type="Texture2D" uid="uid://dfyc0e0tejl8l" path="res://Art/settings_button-removebg-preview.png" id="6_vxodi"]
 [ext_resource type="Texture2D" uid="uid://bu36lsm5apis4" path="res://Art/[1] Forest Level/ForestPath.png" id="8_gi5fq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s5sn0"]
@@ -106,18 +106,18 @@ centered = false
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=30957498]
 z_index = 5
 layout_mode = 1
-anchors_preset = -1
-anchor_bottom = 0.73194444
-offset_right = 1280.0
-offset_bottom = 158.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = 269.0
+offset_top = 186.0
+offset_right = 1549.0
+offset_bottom = 798.0
+scale = Vector2(0.60000026, 0.60000026)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=968432528]
 layout_mode = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="StartButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=755370835]
+z_index = 3
 custom_minimum_size = Vector2(700, 150)
 layout_mode = 2
 texture_normal = ExtResource("1_vh8u0")
@@ -126,6 +126,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="SettingButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=439923460]
+z_index = 3
 custom_minimum_size = Vector2(700, 150)
 layout_mode = 2
 texture_normal = ExtResource("6_vxodi")
@@ -133,6 +134,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="HelpButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1291920960]
+z_index = 3
 custom_minimum_size = Vector2(700, 150)
 layout_mode = 2
 texture_normal = ExtResource("3_btyrf")
@@ -141,6 +143,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="QuitButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1705697309]
+z_index = 3
 custom_minimum_size = Vector2(500, 150)
 layout_mode = 2
 texture_normal = ExtResource("2_wpaqk")

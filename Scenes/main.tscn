@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cvavmd63w7nrk" path="res://Scenes/floor.tscn" id="2_8gbba"]
 [ext_resource type="Texture2D" uid="uid://b7ly1j673ml1o" path="res://Art/help_button_depressed-removebg-preview.png" id="3_hptm8"]
 [ext_resource type="Script" uid="uid://bnr5gyyec5u4o" path="res://Scripts/camera.gd" id="3_jjvhh"]
-[ext_resource type="Texture2D" uid="uid://4tbavh4oywuy" path="res://Art/quit_button_depressed-removebg-preview.png" id="4_d1ilt"]
+[ext_resource type="Texture2D" uid="uid://dsuiswrkchvf6" path="res://Art/quit_button_depressed-removebg-preview.png" id="4_d1ilt"]
 [ext_resource type="Script" uid="uid://c25r8t1njr1eq" path="res://Scripts/enemyspawn.gd" id="5_6bp64"]
 [ext_resource type="PackedScene" uid="uid://h3e5skwpl1jg" path="res://Scenes/hud.tscn" id="8_344ge"]
 [ext_resource type="PackedScene" uid="uid://dof34an74x401" path="res://Scenes/enemy.tscn" id="13_fdnlq"]
@@ -20,23 +20,21 @@ script = ExtResource("1_hptm8")
 [node name="HUD" parent="." unique_id=994270069 instance=ExtResource("8_344ge")]
 
 [node name="HelpButton" type="TextureButton" parent="HUD" unique_id=834088276]
-offset_left = -3.0
-offset_top = -27.0
-offset_right = 99.0
-offset_bottom = 61.0
+offset_left = 10.999999
+offset_top = 12.999999
+offset_right = 57.0
+offset_bottom = 23.0
+scale = Vector2(2.5, 2.5)
 texture_normal = ExtResource("3_hptm8")
-ignore_texture_size = true
-stretch_mode = 0
 metadata/_edit_use_anchors_ = true
 
 [node name="QuitButton" type="TextureButton" parent="HUD" unique_id=367404425]
-offset_left = 114.0
-offset_top = -26.0
-offset_right = 234.0
-offset_bottom = 61.0
+offset_left = 148.00002
+offset_top = 14.0
+offset_right = 194.00002
+offset_bottom = 24.0
+scale = Vector2(2.5, 2.5)
 texture_normal = ExtResource("4_d1ilt")
-ignore_texture_size = true
-stretch_mode = 0
 metadata/_edit_use_anchors_ = true
 
 [node name="Floor" parent="." unique_id=487131987 instance=ExtResource("2_8gbba")]
