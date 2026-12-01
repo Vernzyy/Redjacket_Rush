@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://80t2xl5imbt7" path="res://Scenes/Obstacles/pyramid_hole.tscn" id="9_dp3hq"]
 [ext_resource type="PackedScene" uid="uid://bb8sq7iv46wa3" path="res://Scenes/Obstacles/dart_button.tscn" id="9_h4s16"]
 [ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="10_222f6"]
+[ext_resource type="PackedScene" uid="uid://bh1lpixhd7krv" path="res://Scenes/coin.tscn" id="10_dp3hq"]
 [ext_resource type="AudioStream" uid="uid://c8wccbhighrvi" path="res://Audio/Music/pyramiidi (mp3cut.net) (1).mp3" id="10_h4s16"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r40yp"]
@@ -220,6 +221,38 @@ position = Vector2(2357, -5)
 
 [node name="PyramidHole3" parent="Obstacles" unique_id=269467203 instance=ExtResource("9_dp3hq")]
 position = Vector2(3979, -5)
+
+[node name="Coins" type="Node2D" parent="." unique_id=900941052]
+
+[node name="Coin" parent="Coins" unique_id=859298587 instance=ExtResource("10_dp3hq")]
+position = Vector2(4163, 625)
+
+[node name="Coin2" parent="Coins" unique_id=541155133 instance=ExtResource("10_dp3hq")]
+position = Vector2(4163, 497)
+
+[node name="Coin3" parent="Coins" unique_id=1932053382 instance=ExtResource("10_dp3hq")]
+position = Vector2(4808, 503)
+
+[node name="Coin4" parent="Coins" unique_id=1405300900 instance=ExtResource("10_dp3hq")]
+position = Vector2(3095, 628)
+
+[node name="Coin5" parent="Coins" unique_id=1702771331 instance=ExtResource("10_dp3hq")]
+position = Vector2(5149, 618)
+
+[node name="Coin6" parent="Coins" unique_id=1561113025 instance=ExtResource("10_dp3hq")]
+position = Vector2(3660, 620)
+
+[node name="Coin7" parent="Coins" unique_id=1433956678 instance=ExtResource("10_dp3hq")]
+position = Vector2(3611, 620)
+
+[node name="Coin8" parent="Coins" unique_id=312062353 instance=ExtResource("10_dp3hq")]
+position = Vector2(3298, 634)
+
+[node name="Coin9" parent="Coins" unique_id=723626530 instance=ExtResource("10_dp3hq")]
+position = Vector2(2410, 612)
+
+[node name="Coin10" parent="Coins" unique_id=293465904 instance=ExtResource("10_dp3hq")]
+position = Vector2(1569, 454)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636571441]
 stream = ExtResource("10_h4s16")

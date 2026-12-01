@@ -78,6 +78,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u4n4h"]
 size = Vector2(284.5, 713)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x7k7i"]
+size = Vector2(177, 351)
+
 [node name="DesertLevel" type="Node2D" unique_id=25526181]
 script = ExtResource("1_vprrx")
 
@@ -205,6 +208,14 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Transition/Loadpoint" unique_id=1262116628]
 position = Vector2(1855, 364)
 shape = SubResource("RectangleShape2D_u4n4h")
+
+[node name="Blocker" type="StaticBody2D" parent="Background/Transition" unique_id=744664706]
+collision_layer = 5
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Transition/Blocker" unique_id=1731384767]
+position = Vector2(1804.5, 490.5)
+shape = SubResource("RectangleShape2D_x7k7i")
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1937884258]
 

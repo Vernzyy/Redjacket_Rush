@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://h3e5skwpl1jg"]
 
 [ext_resource type="Script" uid="uid://chbkw7dspeyum" path="res://Scripts/hudscript.gd" id="1_isxhc"]
+[ext_resource type="Texture2D" uid="uid://cukdxg8ko6jca" path="res://Art/coin.png" id="2_bjfho"]
 [ext_resource type="Texture2D" uid="uid://dxyun7b0l7so1" path="res://Art/tsydän.png" id="2_fccik"]
 
 [node name="HUD" type="CanvasLayer" unique_id=20014815]
 script = ExtResource("1_isxhc")
 
 [node name="CoinsText" type="Label" parent="." unique_id=812338367]
+visible = false
 offset_left = -13.0
 offset_top = 41.0
 offset_right = 134.0
@@ -16,11 +18,15 @@ text = "Coins"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="CoinsIcon" type="Sprite2D" parent="." unique_id=1780395714]
+position = Vector2(149, 61)
+texture = ExtResource("2_bjfho")
+
 [node name="CoinsNumber" type="Label" parent="." unique_id=2147252154]
-offset_left = 102.0
+offset_left = -2.0
 offset_top = 41.0
-offset_right = 195.0
-offset_bottom = 94.0
+offset_right = 95.0
+offset_bottom = 95.0
 theme_override_font_sizes/font_size = 38
 text = "0"
 horizontal_alignment = 1

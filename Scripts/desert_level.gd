@@ -11,10 +11,13 @@ var watching := false
 @onready var pyramid: Node2D = $Background/Transition
 @onready var door: AnimatedSprite2D = $Background/Transition/AnimatedSprite2D
 @onready var load_point: Area2D = $Background/Transition/Loadpoint
+@onready var blocker: StaticBody2D = $Background/Transition/Blocker
+@onready var blocker_shape: CollisionShape2D = $Background/Transition/Blocker/CollisionShape2D
 
 func _ready() -> void:
 	load_point.monitoring = false
 	load_point.body_entered.connect(_on_load_point_body_entered)
+	blocker_shape.set_deferred("disabled", true)
 
 func _process(_delta: float) -> void:
 	if not watching:
@@ -31,11 +34,12 @@ func show_pyramid () -> void:
 	pyramid.position.x += pyramid_spawn_distance - current_distance
 	pyramid.visible = true
 	watching = true
+	blocker_shape.set_deferred("disabled", false)
 	
 func open_door() -> void:
 	door.play("default")
 	await door.animation_finished
-	print("door finished, enabling load point at x: ", load_point.global_position.x)
+	blocker_shape.set_deferred("disabled", true)
 	load_point.monitoring = true
 	
 func _on_load_point_body_entered(body: Node2D) -> void:
