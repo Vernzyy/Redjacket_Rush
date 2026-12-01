@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://c0bo2a12t5fcs" path="res://Scenes/Obstacles/AC_unit.tscn" id="10_0o2yr"]
 [ext_resource type="PackedScene" uid="uid://e86255ncuqg6" path="res://Scenes/Obstacles/city_gap.tscn" id="11_fprmd"]
 [ext_resource type="PackedScene" uid="uid://by4h1uares3v8" path="res://Scenes/Obstacles/AC_unit_tall.tscn" id="12_fprmd"]
+[ext_resource type="PackedScene" uid="uid://bh1lpixhd7krv" path="res://Scenes/coin.tscn" id="13_nelw1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_go45r"]
 shader = ExtResource("5_xsias")
@@ -229,3 +230,35 @@ position = Vector2(5256, -7)
 
 [node name="AcUnitTall4" parent="Obstacles" unique_id=1138016319 instance=ExtResource("12_fprmd")]
 position = Vector2(9266, -7)
+
+[node name="Coins" type="Node2D" parent="." unique_id=334699629]
+
+[node name="Coin" parent="Coins" unique_id=859298587 instance=ExtResource("13_nelw1")]
+position = Vector2(3757, 621)
+
+[node name="Coin2" parent="Coins" unique_id=2134207543 instance=ExtResource("13_nelw1")]
+position = Vector2(5161, 619)
+
+[node name="Coin3" parent="Coins" unique_id=1325655353 instance=ExtResource("13_nelw1")]
+position = Vector2(3204, 621)
+
+[node name="Coin4" parent="Coins" unique_id=213974059 instance=ExtResource("13_nelw1")]
+position = Vector2(5907, 409)
+
+[node name="Coin5" parent="Coins" unique_id=1998615790 instance=ExtResource("13_nelw1")]
+position = Vector2(2907, 340)
+
+[node name="Coin6" parent="Coins" unique_id=1535532437 instance=ExtResource("13_nelw1")]
+position = Vector2(4625, 615)
+
+[node name="Coin7" parent="Coins" unique_id=47952884 instance=ExtResource("13_nelw1")]
+position = Vector2(2826, 568)
+
+[node name="Coin8" parent="Coins" unique_id=783470373 instance=ExtResource("13_nelw1")]
+position = Vector2(5161, 445)
+
+[node name="Coin9" parent="Coins" unique_id=260253626 instance=ExtResource("13_nelw1")]
+position = Vector2(1827, 507)
+
+[node name="Coin10" parent="Coins" unique_id=831007234 instance=ExtResource("13_nelw1")]
+position = Vector2(1603, 394)

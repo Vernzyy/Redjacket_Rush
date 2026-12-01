@@ -60,6 +60,10 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	if not is_on_floor():
 		$AnimatedSprite2D.play("jump")
+		$CollisionStanding.set_deferred("disabled", false)
+		$CollisionCrouching.set_deferred("disabled", true)
+		$HurtboxStanding/HurtboxShape.set_deferred("disabled", false)
+		$HurtboxCrouching/HurtboxShape.set_deferred("disabled", true)
 	if jumping != true:
 		if Input.is_action_pressed("crouch"):
 			$CollisionStanding.set_deferred("disabled", true)
