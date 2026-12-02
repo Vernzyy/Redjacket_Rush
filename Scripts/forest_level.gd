@@ -1,6 +1,6 @@
 extends Node2D
 
-
+@export var enemy_frames: SpriteFrames
 @export var clouds_scene: PackedScene
 
 const CLOUD_DX := 31.0

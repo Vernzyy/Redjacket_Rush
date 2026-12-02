@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bs1am4pvy4404" path="res://Scripts/enemy.gd" id="1_1f0kj"]
 [ext_resource type="PackedScene" uid="uid://dv6vpgwlaukw8" path="res://Scenes/bullet.tscn" id="2_0830c"]
-[ext_resource type="SpriteFrames" uid="uid://d28wjopxp2nmb" path="res://enemydesertframes.tres" id="3_1dp5w"]
+[ext_resource type="SpriteFrames" uid="uid://d28wjopxp2nmb" path="res://Art/enemydesertframes.tres" id="3_1dp5w"]
 [ext_resource type="Script" uid="uid://cuojqwup3jh3h" path="res://Scripts/enemy_hit_damage.gd" id="3_afpow"]
 [ext_resource type="Script" uid="uid://djk1laudutl30" path="res://Scripts/enemy_hitbox.gd" id="4_287tu"]
 [ext_resource type="AudioStream" uid="uid://dpfcs0ohfugq6" path="res://Audio/SFX/Ampumisääni.wav" id="6_ghaa6"]

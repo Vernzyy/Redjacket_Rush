@@ -11,6 +11,8 @@ var watching := false
 @onready var exit: Node2D = $Background/Transition
 @onready var load_point: Area2D = $Background/Transition/Loadpoint
 
+@export var enemy_frames: SpriteFrames
+# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	load_point.monitoring = false
 	load_point.body_entered.connect(_on_load_point_body_entered)

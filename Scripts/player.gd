@@ -179,3 +179,9 @@ func restore_collision() -> void:
 	velocity = Vector2.ZERO
 	set_deferred("collision_mask", _saved_mask)
 	set_physics_process(true)
+	collision_mask = _saved_mask
+
+
+func _on_main_restart() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	show()

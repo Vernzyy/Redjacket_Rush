@@ -45,16 +45,20 @@ func _process(_delta):
 			switch_to(LEVELS[action])
 			break
 
-func switch_to(level: PackedScene) -> void:
-	if level == current_level:
+var current_level_name := ""
+
+func switch_to(level: PackedScene, force := false) -> void:
+	if level == current_level and not force:
 		return
 	var player := get_tree().get_first_node_in_group("player")
 	if player:
 		player.can_fall = false
 	if current_scene:
+		remove_child(current_scene)
 		current_scene.queue_free()
-	current_scene = level.instantiate()
 	current_level = level
+	current_level_name = LEVEL_NAMES[level]
+	current_scene = level.instantiate()
 	add_child(current_scene)
 
 	if current_scene.has_signal("pyramid_arrived"):
@@ -84,6 +88,7 @@ func switch_to(level: PackedScene) -> void:
 		await get_tree().physics_frame
 		await get_tree().physics_frame
 		player.can_fall = true
+	level_changed.emit(current_level_name)
 
 func _enter_cutscene() -> void:
 	camera.stop_scrolling()
@@ -132,7 +137,6 @@ func _on_fd_cutscene_trigger() -> void:
 func _on_player_died() -> void:
 	$Camera/GameOverText.visible = true
 
-
 func _on_dart_requested() -> void:
 	_spawn_dart.call_deferred()
 
@@ -141,9 +145,6 @@ func _spawn_dart() -> void:
 	var dart := Dart.instantiate()
 	dart.global_position = Vector2(cam.global_position.x + dart_spawn_ahead, dart_heights.pick_random())
 	current_scene.add_child(dart)
-	
-
-
 
 func _on_quit_button_pressed() -> void:
 	get_tree().paused = true
