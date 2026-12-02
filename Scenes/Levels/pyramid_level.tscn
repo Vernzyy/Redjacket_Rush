@@ -7,8 +7,10 @@
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="5_74enq"]
 [ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/cactus(3).png" id="6_mv2u3"]
 [ext_resource type="Texture2D" uid="uid://4v2g7hqrpe26" path="res://Art/[3] Pyramid Level/pyramid_path1.png" id="7_twjw2"]
+[ext_resource type="Texture2D" uid="uid://h7bml86oqr68" path="res://Art/[3] Pyramid Level/desert_pyramid_entrance_interior.png" id="8_ejiiv"]
 [ext_resource type="PackedScene" uid="uid://80t2xl5imbt7" path="res://Scenes/Obstacles/pyramid_hole.tscn" id="9_dp3hq"]
 [ext_resource type="PackedScene" uid="uid://bb8sq7iv46wa3" path="res://Scenes/Obstacles/dart_button.tscn" id="9_h4s16"]
+[ext_resource type="Texture2D" uid="uid://dmjte0og5u454" path="res://Art/[3] Pyramid Level/desert_pyramid_exit2_interior.png" id="9_np74y"]
 [ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="10_222f6"]
 [ext_resource type="PackedScene" uid="uid://bh1lpixhd7krv" path="res://Scenes/coin.tscn" id="10_dp3hq"]
 [ext_resource type="AudioStream" uid="uid://c8wccbhighrvi" path="res://Audio/Music/pyramiidi (mp3cut.net) (1).mp3" id="10_h4s16"]
@@ -18,6 +20,9 @@ shader = ExtResource("5_74enq")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jkejb"]
 shader = ExtResource("5_74enq")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dga1k"]
+size = Vector2(353, 338)
 
 [node name="PyramidLevel" type="Node2D" unique_id=25526181]
 script = ExtResource("1_222f6")
@@ -98,7 +103,7 @@ autostart = true
 [node name="Path" type="Node2D" parent="Background" unique_id=1466426164]
 
 [node name="Path" type="StaticBody2D" parent="Background/Path" unique_id=573025352]
-z_index = 1
+z_index = 2
 texture_filter = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path" unique_id=858089539]
@@ -107,7 +112,7 @@ texture = ExtResource("7_twjw2")
 centered = false
 
 [node name="Path2" type="StaticBody2D" parent="Background/Path" unique_id=1117510319]
-z_index = 1
+z_index = 2
 texture_filter = 1
 position = Vector2(1500, 0)
 
@@ -118,7 +123,7 @@ texture = ExtResource("7_twjw2")
 centered = false
 
 [node name="Path3" type="StaticBody2D" parent="Background/Path" unique_id=22811698]
-z_index = 1
+z_index = 2
 texture_filter = 1
 position = Vector2(3248, 0)
 
@@ -128,7 +133,7 @@ texture = ExtResource("7_twjw2")
 centered = false
 
 [node name="Path4" type="StaticBody2D" parent="Background/Path" unique_id=873384026]
-z_index = 1
+z_index = 2
 texture_filter = 1
 position = Vector2(4899, 0)
 
@@ -139,7 +144,7 @@ texture = ExtResource("7_twjw2")
 centered = false
 
 [node name="Path5" type="StaticBody2D" parent="Background/Path" unique_id=1968670258]
-z_index = 1
+z_index = 2
 texture_filter = 1
 position = Vector2(6000, 0)
 
@@ -150,7 +155,7 @@ texture = ExtResource("7_twjw2")
 centered = false
 
 [node name="Path6" type="StaticBody2D" parent="Background/Path" unique_id=118129358]
-z_index = 1
+z_index = 2
 texture_filter = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path6" unique_id=1010142520]
@@ -159,13 +164,36 @@ texture = ExtResource("7_twjw2")
 centered = false
 
 [node name="Path7" type="StaticBody2D" parent="Background/Path" unique_id=1339328052]
-z_index = 1
+z_index = 2
 texture_filter = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path7" unique_id=1548052078]
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("7_twjw2")
 centered = false
+
+[node name="Entrance" type="Sprite2D" parent="Background" unique_id=411779323]
+z_index = 3
+position = Vector2(720, 250)
+scale = Vector2(7.1999993, 7.1999993)
+texture = ExtResource("8_ejiiv")
+
+[node name="Transition" type="Node2D" parent="Background" unique_id=1265263310]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Transition" unique_id=32643086]
+z_index = 1
+position = Vector2(0, 300)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("9_np74y")
+
+[node name="Loadpoint" type="Area2D" parent="Background/Transition" unique_id=1962211923]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Transition/Loadpoint" unique_id=623692578]
+position = Vector2(780, 480)
+shape = SubResource("RectangleShape2D_dga1k")
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1548953621]
 

@@ -150,13 +150,14 @@ radius = 19.0
 height = 126.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ivv4a"]
-radius = 18.0
+radius = 19.0
 height = 94.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1347578906 groups=["player"]]
 collision_layer = 3
 collision_mask = 17
 script = ExtResource("1_fkybt")
+max_health = 99
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1767237859]
 texture_filter = 1

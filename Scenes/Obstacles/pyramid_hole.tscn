@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://c25e5prde0siu" path="res://Scripts/pyramid_hole.gd" id="1_k6k1j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u4n4h"]
-size = Vector2(178, 23.5)
+size = Vector2(135, 13.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sfgjk"]
 size = Vector2(35, 29)
@@ -21,7 +21,7 @@ scale = Vector2(6.405, 7.3)
 texture = ExtResource("1_6davm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=953984860]
-position = Vector2(795, 667)
+position = Vector2(799.5, 671.875)
 shape = SubResource("RectangleShape2D_u4n4h")
 
 [node name="EnemyJumpMarker" type="StaticBody2D" parent="." unique_id=948122353]
@@ -29,5 +29,5 @@ collision_layer = 64
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyJumpMarker" unique_id=1322079303]
-position = Vector2(896, 648)
+position = Vector2(868, 654)
 shape = SubResource("RectangleShape2D_sfgjk")
