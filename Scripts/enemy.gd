@@ -22,6 +22,7 @@ signal health_changed(new_health: int)
 signal enemy_died
 
 func _ready() -> void:
+	_apply_skin()
 	$AnimatedSprite2D.play("walk")
 	health = max_health
 	hurtbox.area_entered.connect(_on_hurtbox_area_entered)
@@ -29,6 +30,14 @@ func _ready() -> void:
 	$JumpCooldown.timeout.connect(_on_jump_cooldown_timeout)
 	$ShooterTimer.timeout.connect(_on_shoot_timer_timeout)
 	$ShooterTimer.start()
+
+func _apply_skin() -> void:
+	var node := get_parent()
+	while node:
+		if "enemy_frames" in node and node.enemy_frames:
+			$AnimatedSprite2D.sprite_frames = node.enemy_frames
+			return
+		node = node.get_parent()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

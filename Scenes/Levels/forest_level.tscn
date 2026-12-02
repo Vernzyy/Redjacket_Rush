@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bjp66x13k6rx6"]
 
 [ext_resource type="Script" uid="uid://dy6xy4peupoy8" path="res://Scripts/forest_level.gd" id="1_m7b07"]
+[ext_resource type="SpriteFrames" uid="uid://gk13dilebiom" path="res://Art/enemyforestframes.tres" id="2_3lava"]
 [ext_resource type="PackedScene" uid="uid://covvneytgu11d" path="res://Scenes/clouds.tscn" id="2_dsyyn"]
 [ext_resource type="Texture2D" uid="uid://detvnvt87k6b7" path="res://Art/[1] Forest Level/ForestBack.png" id="3_n8oid"]
 [ext_resource type="Texture2D" uid="uid://c83y8aisgvjgd" path="res://Art/[1] Forest Level/ForestSun.png" id="4_df873"]
@@ -22,6 +23,7 @@ size = Vector2(205, 204)
 
 [node name="ForestLevel" type="Node2D" unique_id=1820214457 groups=["player"]]
 script = ExtResource("1_m7b07")
+enemy_frames = ExtResource("2_3lava")
 clouds_scene = ExtResource("2_dsyyn")
 
 [node name="Backgroud" type="Node2D" parent="." unique_id=368701031]

@@ -45,13 +45,16 @@ func _process(_delta):
 			switch_to(LEVELS[action])
 			break
 
+var current_level_name := ""
+
 func switch_to(level: PackedScene) -> void:
 	if level == current_level:
 		return
 	if current_scene:
 		current_scene.queue_free()
-	current_scene = level.instantiate()
 	current_level = level
+	current_level_name = LEVEL_NAMES[level]
+	current_scene = level.instantiate()
 	add_child(current_scene)
 
 	if current_scene.has_signal("pyramid_arrived"):
@@ -64,7 +67,7 @@ func switch_to(level: PackedScene) -> void:
 		current_scene.cutscene_finished.connect(_on_cutscene_finished)
 		_enter_cutscene()
 		
-	level_changed.emit(LEVEL_NAMES[level])
+	level_changed.emit(current_level_name)
 
 func _enter_cutscene() -> void:
 	camera.stop_scrolling()

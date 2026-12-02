@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dsuiswrkchvf6" path="res://Art/quit_button_depressed-removebg-preview.png" id="4_d1ilt"]
 [ext_resource type="Script" uid="uid://c25r8t1njr1eq" path="res://Scripts/enemyspawn.gd" id="5_6bp64"]
 [ext_resource type="PackedScene" uid="uid://h3e5skwpl1jg" path="res://Scenes/hud.tscn" id="8_344ge"]
+[ext_resource type="SpriteFrames" uid="uid://gk13dilebiom" path="res://Art/enemyforestframes.tres" id="10_6iyac"]
+[ext_resource type="SpriteFrames" uid="uid://d28wjopxp2nmb" path="res://Art/enemydesertframes.tres" id="11_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://dof34an74x401" path="res://Scenes/enemy.tscn" id="13_fdnlq"]
 [ext_resource type="Script" uid="uid://dx6j4ruuncqik" path="res://Scripts/start_camera.gd" id="16_k12tt"]
 
@@ -56,20 +58,14 @@ z_index = 10
 position = Vector2(1483, 656)
 script = ExtResource("5_6bp64")
 enemy_scene = ExtResource("13_fdnlq")
+forest_frames = ExtResource("10_6iyac")
+desert_frames = ExtResource("11_fdnlq")
+pyramid_frames = ExtResource("11_fdnlq")
+city_frames = ExtResource("10_6iyac")
 
 [node name="EnemyTimer" type="Timer" parent="Camera/EnemySpawn" unique_id=1371986282]
 wait_time = 4.0
 autostart = true
-
-[node name="Label" type="Label" parent="Camera" unique_id=1294309906]
-z_index = 10
-offset_left = 512.0
-offset_top = 656.0
-offset_right = 786.0
-offset_bottom = 707.0
-text = "DEBUG: 1 = forest, 2 = desert, 3 = pyramid, 4 = city"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="LevelTimer" type="Timer" parent="Camera" unique_id=331007297]
 wait_time = 30.0
