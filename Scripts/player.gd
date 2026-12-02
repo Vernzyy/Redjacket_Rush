@@ -23,6 +23,8 @@ var crouch_height = 10
 var facing := 1
 var falling := false
 var _saved_mask := 0
+var _debug_frames := 0
+var can_fall := true
 
 signal health_changed(new_health: int)
 signal died
@@ -39,6 +41,9 @@ func _ready() -> void:
 	muzzle_standing_y = muzzle.position.y
 
 func _physics_process(delta: float) -> void:
+	if _debug_frames < 120:
+		_debug_frames += 1
+		
 	if falling:
 		velocity.y += 980.0 * delta
 		velocity.x = 0.5 * SPEED
@@ -157,7 +162,8 @@ func _on_main_level_changed(level_name: String) -> void:
 	update_health_ui()
 
 func fall_through() -> void:
-	if falling:
+	print_stack()
+	if falling or not can_fall:
 		return
 	falling = true
 	set_deferred("collision_mask", 0)
@@ -168,7 +174,11 @@ func _check_off_screen() -> void:
 		die()
 	
 func restore_collision() -> void:
+	_debug_frames = 0
 	falling = false
+	velocity = Vector2.ZERO
+	set_deferred("collision_mask", _saved_mask)
+	set_physics_process(true)
 	collision_mask = _saved_mask
 
 

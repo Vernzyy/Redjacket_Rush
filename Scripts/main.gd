@@ -50,6 +50,9 @@ var current_level_name := ""
 func switch_to(level: PackedScene, force := false) -> void:
 	if level == current_level and not force:
 		return
+	var player := get_tree().get_first_node_in_group("player")
+	if player:
+		player.can_fall = false
 	if current_scene:
 		remove_child(current_scene)
 		current_scene.queue_free()
@@ -60,14 +63,31 @@ func switch_to(level: PackedScene, force := false) -> void:
 
 	if current_scene.has_signal("pyramid_arrived"):
 		current_scene.pyramid_arrived.connect(_on_pyramid_arrived)
-	if current_scene.has_signal("load_point_reached"):
-		current_scene.load_point_reached.connect(_on_load_point_reached)
+	if current_scene.has_signal("exit_arrived"):
+		current_scene.exit_arrived.connect(_on_exit_arrived)
+	if current_scene.has_signal("load_point_reached_d"):
+		current_scene.load_point_reached_d.connect(_on_load_point_reached_d)
+	if current_scene.has_signal("load_point_reached_p"):
+		current_scene.load_point_reached_p.connect(_on_load_point_reached_p)
 	if current_scene.has_signal("fd_cutscene_trigger"):
 		current_scene.fd_cutscene_trigger.connect(_on_fd_cutscene_trigger)
 	if current_scene.has_signal("cutscene_finished"):
 		current_scene.cutscene_finished.connect(_on_cutscene_finished)
 		_enter_cutscene()
 		
+	if player:
+		player.restore_collision()
+		var spawn := current_scene.get_node_or_null("PlayerSpawn")
+		if spawn:
+			player.global_position = spawn.global_position
+			player.velocity = Vector2.ZERO
+
+	level_changed.emit(LEVEL_NAMES[level])
+	
+	if player:
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		player.can_fall = true
 	level_changed.emit(current_level_name)
 
 func _enter_cutscene() -> void:
@@ -101,8 +121,15 @@ func _on_pyramid_arrived() -> void:
 	camera.stop_scrolling()
 	current_scene.open_door()
 
-func _on_load_point_reached() -> void:
+func _on_exit_arrived() -> void:
+	camera.stop_scrolling()
+
+func _on_load_point_reached_d() -> void:
 	switch_to.call_deferred(PyramidLevel)
+
+func _on_load_point_reached_p() -> void:
+	switch_to.call_deferred(CityLevel)
+	$Player.global_position.y -= 40
 
 func _on_fd_cutscene_trigger() -> void:
 	switch_to.call_deferred(ForestDesertCutscene)
@@ -112,10 +139,8 @@ func _on_player_died() -> void:
 
 func _on_dart_requested() -> void:
 	_spawn_dart.call_deferred()
-	print("trying to spawn dart")
 
 func _spawn_dart() -> void:
-	print("dart spawned")
 	var cam := get_viewport().get_camera_2d()
 	var dart := Dart.instantiate()
 	dart.global_position = Vector2(cam.global_position.x + dart_spawn_ahead, dart_heights.pick_random())

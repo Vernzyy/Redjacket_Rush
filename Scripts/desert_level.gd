@@ -1,7 +1,7 @@
 extends Node2D
 
 signal pyramid_arrived
-signal load_point_reached
+signal load_point_reached_d
 
 @export var enemy_frames: SpriteFrames
 @export var stop_offset := 560.0
@@ -47,7 +47,7 @@ func _on_load_point_body_entered(body: Node2D) -> void:
 	print("load point touched by: ", body.name)
 	if body.is_in_group("player"):
 		load_point.set_deferred("monitoring", false)
-		load_point_reached.emit()
+		load_point_reached_d.emit()
 
 func on_level_timer_finished() -> void:
 	show_pyramid()

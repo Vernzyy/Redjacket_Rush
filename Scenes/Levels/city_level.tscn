@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://4t2g07ypl865"]
 
+[ext_resource type="Script" uid="uid://bsnpf8psehxab" path="res://Scripts/city_level.gd" id="1_o85i7"]
 [ext_resource type="Texture2D" uid="uid://btvt4n68ojrl0" path="res://Art/[4] City Level/CityMoon.png" id="2_ucha5"]
 [ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/[1] Forest Level/ForestCloud.png" id="4_5gt1v"]
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="5_xsias"]
@@ -18,6 +19,7 @@
 shader = ExtResource("5_xsias")
 
 [node name="city_level" type="Node2D" unique_id=852161387]
+script = ExtResource("1_o85i7")
 
 [node name="Moon" type="Parallax2D" parent="." unique_id=1958646275]
 z_index = 1
@@ -172,6 +174,16 @@ scale = Vector2(7.2, 7.2)
 texture = ExtResource("8_qic1k")
 centered = false
 
+[node name="Path10" type="StaticBody2D" parent="Path" unique_id=1982558833]
+z_index = 1
+texture_filter = 1
+position = Vector2(-715, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Path/Path10" unique_id=601965070]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("8_qic1k")
+centered = false
+
 [node name="clouds" parent="." unique_id=937341791 instance=ExtResource("8_b3k43")]
 scale = Vector2(7.2, 7.2)
 centered = false
@@ -262,3 +274,6 @@ position = Vector2(1827, 507)
 
 [node name="Coin10" parent="Coins" unique_id=831007234 instance=ExtResource("13_nelw1")]
 position = Vector2(1603, 394)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=2011362311]
+position = Vector2(50, 590)
