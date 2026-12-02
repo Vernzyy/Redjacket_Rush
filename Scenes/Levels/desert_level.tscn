@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://df13d4msfooap"]
 
 [ext_resource type="Script" uid="uid://mpkbutnmuuhs" path="res://Scripts/desert_level.gd" id="1_vprrx"]
+[ext_resource type="SpriteFrames" uid="uid://d28wjopxp2nmb" path="res://Art/enemydesertframes.tres" id="2_00ghw"]
 [ext_resource type="Texture2D" uid="uid://dx3jof8ewn67r" path="res://Art/[2] Desert Level/DesertBackSky.png" id="2_dnv5l"]
 [ext_resource type="Texture2D" uid="uid://bucaf08ust31q" path="res://Art/[2] Desert Level/DesertSun.png" id="2_e3hjw"]
 [ext_resource type="Texture2D" uid="uid://chk1iqdfkjte3" path="res://Art/[2] Desert Level/DesertBack.png" id="2_r40yp"]
@@ -83,6 +84,7 @@ size = Vector2(177, 351)
 
 [node name="DesertLevel" type="Node2D" unique_id=25526181]
 script = ExtResource("1_vprrx")
+enemy_frames = ExtResource("2_00ghw")
 
 [node name="Background" type="Node2D" parent="." unique_id=2039674838]
 

@@ -3,6 +3,7 @@ extends Node2D
 signal pyramid_arrived
 signal load_point_reached
 
+@export var enemy_frames: SpriteFrames
 @export var stop_offset := 560.0
 @export var pyramid_spawn_distance := 1500.0
 
