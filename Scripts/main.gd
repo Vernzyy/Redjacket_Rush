@@ -47,10 +47,11 @@ func _process(_delta):
 
 var current_level_name := ""
 
-func switch_to(level: PackedScene) -> void:
-	if level == current_level:
+func switch_to(level: PackedScene, force := false) -> void:
+	if level == current_level and not force:
 		return
 	if current_scene:
+		remove_child(current_scene)
 		current_scene.queue_free()
 	current_level = level
 	current_level_name = LEVEL_NAMES[level]
@@ -109,7 +110,6 @@ func _on_fd_cutscene_trigger() -> void:
 func _on_player_died() -> void:
 	$Camera/GameOverText.visible = true
 
-
 func _on_dart_requested() -> void:
 	_spawn_dart.call_deferred()
 	print("trying to spawn dart")
@@ -120,9 +120,6 @@ func _spawn_dart() -> void:
 	var dart := Dart.instantiate()
 	dart.global_position = Vector2(cam.global_position.x + dart_spawn_ahead, dart_heights.pick_random())
 	current_scene.add_child(dart)
-	
-
-
 
 func _on_quit_button_pressed() -> void:
 	get_tree().paused = true

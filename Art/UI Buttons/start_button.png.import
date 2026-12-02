@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctpervg1ghsth"
-path="res://.godot/imported/resume_button-removebg-preview.png-2a0633bd52c8ff795fce0053a3893d09.ctex"
+uid="uid://dfc07yfrblaul"
+path="res://.godot/imported/start_button.png-ea8df202b53de4ba4d97632cc7f66f9d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/resume_button-removebg-preview.png"
-dest_files=["res://.godot/imported/resume_button-removebg-preview.png-2a0633bd52c8ff795fce0053a3893d09.ctex"]
+source_file="res://Art/UI Buttons/start_button.png"
+dest_files=["res://.godot/imported/start_button.png-ea8df202b53de4ba4d97632cc7f66f9d.ctex"]
 
 [params]
 
