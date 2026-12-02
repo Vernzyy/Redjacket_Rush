@@ -7,6 +7,7 @@ const CLOUD_DX := 31.0
 const CLOUD_DY := -42.0
 
 signal fd_cutscene_trigger
+signal shop_range_changed(in_range: bool)
 
 func _ready():
 	for i in 2:
@@ -43,3 +44,14 @@ func _on_cutscene_trigger_body_entered(body: Node2D) -> void:
 	print("entered: ", body.name, " groups: ", body.get_groups())
 	if body.is_in_group("player"):
 		fd_cutscene_trigger.emit()
+
+
+
+func _on_shop_area_body_entered(body: Node2D) -> void:
+	print("OSUI KAUPPAAN: ", body.name, " | ryhmät: ", body.get_groups())
+	if body.is_in_group("player") or body.name == "Player":
+		shop_range_changed.emit(true)
+
+func _on_shop_area_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player") or body.name == "Player":
+		shop_range_changed.emit(false)

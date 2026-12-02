@@ -34,16 +34,32 @@ const PauseMenu = preload("res://Scenes/PauseMenu.tscn")
 
 signal level_changed(level_name: String)
 
+var player_in_shop_range: bool = false
+@onready var shop_window = $HUD/ShopUI/ShopWindow
+
+
 func _ready() -> void:
 	camera.level_timer_finished.connect(_on_level_timer_finished)
 	switch_to(ForestLevel)
 	Events.dart_requested.connect(_on_dart_requested)
+	if shop_window:
+		shop_window.visible = false
+
+
+
+	
+	
 
 func _process(_delta):
 	for action in LEVELS:
 		if Input.is_action_just_pressed(action):
 			switch_to(LEVELS[action])
 			break
+			
+	if Input.is_action_just_pressed("interact"):
+		print("E painettu | alueella: ", player_in_shop_range, " | window: ", shop_window)
+	if player_in_shop_range and Input.is_action_just_pressed("interact") and shop_window:
+		shop_window.visible = not shop_window.visible
 
 var current_level_name := ""
 
@@ -74,6 +90,9 @@ func switch_to(level: PackedScene, force := false) -> void:
 	if current_scene.has_signal("cutscene_finished"):
 		current_scene.cutscene_finished.connect(_on_cutscene_finished)
 		_enter_cutscene()
+	if current_scene.has_signal("shop_range_changed"):
+		current_scene.shop_range_changed.connect(_on_shop_range_changed)
+	
 		
 	if player:
 		player.restore_collision()
@@ -149,3 +168,20 @@ func _spawn_dart() -> void:
 func _on_quit_button_pressed() -> void:
 	get_tree().paused = true
 	add_child(PauseMenu.instantiate())
+
+func _on_shop_range_changed(in_range: bool) -> void:
+	player_in_shop_range = in_range
+	if not in_range and shop_window:
+		shop_window.visible = false
+
+
+func _on_shop_area_body_entered(body: Node2D) -> void:
+	print("ShopArea body_entered: ", body.name)
+	if body.name == "Player" or body.is_in_group("player"):
+		player_in_shop_range = true
+
+func _on_shop_area_body_exited(body: Node2D) -> void:
+	if body.name == "Player" or body.is_in_group("player"):
+		player_in_shop_range = false
+		if shop_window:
+			shop_window.visible = false

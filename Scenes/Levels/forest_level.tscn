@@ -18,6 +18,9 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h1bgf"]
 shader = ExtResource("6_lx4yj")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_op1xx"]
+size = Vector2(2316.6772, 1791.6761)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtif3"]
 size = Vector2(205, 204)
 
@@ -217,6 +220,13 @@ position = Vector2(640, 583)
 scale = Vector2(0.11999947, 0.11999947)
 texture = ExtResource("12_ee54y")
 
+[node name="ShopArea" type="Area2D" parent="Sprite2D" unique_id=2100048929]
+collision_mask = 17
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/ShopArea" unique_id=1977141364]
+position = Vector2(-50, -270.83643)
+shape = SubResource("RectangleShape2D_op1xx")
+
 [node name="CutsceneTrigger" type="Area2D" parent="." unique_id=424900364]
 z_index = 11
 position = Vector2(2364, 487)
@@ -229,4 +239,6 @@ position = Vector2(3712, 75)
 shape = SubResource("RectangleShape2D_gtif3")
 
 [connection signal="timeout" from="Backgroud/Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Sprite2D/ShopArea" to="." method="_on_shop_area_body_entered"]
+[connection signal="body_exited" from="Sprite2D/ShopArea" to="." method="_on_shop_area_body_exited"]
 [connection signal="body_entered" from="CutsceneTrigger" to="." method="_on_cutscene_trigger_body_entered"]
