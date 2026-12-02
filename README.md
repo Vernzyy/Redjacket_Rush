@@ -1,4 +1,4 @@
-# SRO
+# Redjacket Rush
 ![logo](https://github.com/Vernzyy/gd-test/blob/joninbranch/Art/sro.png)
 
 This game is still WIP so expect bugs or unfinished features.
