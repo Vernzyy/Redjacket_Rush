@@ -30,7 +30,7 @@ offset_right = 57.0
 offset_bottom = 23.0
 scale = Vector2(2.5, 2.5)
 texture_normal = ExtResource("3_jkdf5")
-texture_pressed = ExtResource("4_wsu2k")
+texture_hover = ExtResource("4_wsu2k")
 metadata/_edit_use_anchors_ = true
 
 [node name="QuitButton" type="TextureButton" parent="HUD" unique_id=367404425]
@@ -40,7 +40,7 @@ offset_right = 194.00002
 offset_bottom = 24.0
 scale = Vector2(2.5, 2.5)
 texture_normal = ExtResource("5_k12tt")
-texture_pressed = ExtResource("6_h1bgf")
+texture_hover = ExtResource("6_h1bgf")
 metadata/_edit_use_anchors_ = true
 
 [node name="Floor" parent="." unique_id=487131987 instance=ExtResource("2_8gbba")]
@@ -100,8 +100,8 @@ shape = SubResource("RectangleShape2D_fk1p3")
 [connection signal="level_changed" from="." to="StartCamera" method="_on_main_level_changed"]
 [connection signal="pressed" from="HUD/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="died" from="Player" to="." method="_on_player_died"]
-[connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_enemy_timer_timeout"]
 [connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_timer_2_timeout"]
+[connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_enemy_timer_timeout"]
 [connection signal="timeout" from="Camera/LevelTimer" to="Camera" method="_on_timer_2_timeout"]
 [connection signal="body_entered" from="StartCamera" to="Camera" method="_on_start_camera_body_entered"]
 [connection signal="body_entered" from="StartCamera" to="Camera/EnemySpawn" method="_on_start_camera_body_entered"]
