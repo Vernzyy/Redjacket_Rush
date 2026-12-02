@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfyc0e0tejl8l"
-path="res://.godot/imported/settings_button-removebg-preview.png-50ede6794a24a4fb2d366c87195eee5a.ctex"
+uid="uid://cdjxxteoiu2yd"
+path="res://.godot/imported/start_button_pressed.png-12d7a6b5cbe65db95cef948af1094520.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/settings_button-removebg-preview.png"
-dest_files=["res://.godot/imported/settings_button-removebg-preview.png-50ede6794a24a4fb2d366c87195eee5a.ctex"]
+source_file="res://Art/UI Buttons/start_button_pressed.png"
+dest_files=["res://.godot/imported/start_button_pressed.png-12d7a6b5cbe65db95cef948af1094520.ctex"]
 
 [params]
 

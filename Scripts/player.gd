@@ -170,3 +170,8 @@ func _check_off_screen() -> void:
 func restore_collision() -> void:
 	falling = false
 	collision_mask = _saved_mask
+
+
+func _on_main_restart() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	show()

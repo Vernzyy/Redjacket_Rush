@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsuiswrkchvf6"
-path="res://.godot/imported/quit_button_depressed-removebg-preview.png-ec357ac62b040aef3c6b3f4db2cd2c1d.ctex"
+uid="uid://bwwtekmy4xpl4"
+path="res://.godot/imported/help_button.png-e1967df581df3493c1a88e25a4e32289.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/quit_button_depressed-removebg-preview.png"
-dest_files=["res://.godot/imported/quit_button_depressed-removebg-preview.png-ec357ac62b040aef3c6b3f4db2cd2c1d.ctex"]
+source_file="res://Art/UI Buttons/help_button.png"
+dest_files=["res://.godot/imported/help_button.png-e1967df581df3493c1a88e25a4e32289.ctex"]
 
 [params]
 
