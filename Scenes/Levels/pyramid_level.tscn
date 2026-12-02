@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="10_222f6"]
 [ext_resource type="PackedScene" uid="uid://bh1lpixhd7krv" path="res://Scenes/coin.tscn" id="10_dp3hq"]
 [ext_resource type="AudioStream" uid="uid://c8wccbhighrvi" path="res://Audio/Music/pyramiidi (mp3cut.net) (1).mp3" id="10_h4s16"]
+[ext_resource type="Texture2D" uid="uid://dta7hyr6dlbmx" path="res://Art/[3] Pyramid Level/pharaoh_painting.png" id="10_pqfdy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r40yp"]
 shader = ExtResource("5_74enq")
@@ -149,7 +150,7 @@ texture_filter = 1
 position = Vector2(6000, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path5" unique_id=1983118056]
-position = Vector2(316, 0)
+position = Vector2(500, 0)
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("7_twjw2")
 centered = false
@@ -194,6 +195,32 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Transition/Loadpoint" unique_id=623692578]
 position = Vector2(780, 480)
 shape = SubResource("RectangleShape2D_dga1k")
+
+[node name="Pharaoh" type="Node2D" parent="Background" unique_id=1667888728]
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Pharaoh" unique_id=810663919]
+z_index = 1
+position = Vector2(2000, 560)
+scale = Vector2(3, 3)
+texture = ExtResource("10_pqfdy")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background/Pharaoh" unique_id=455102377]
+z_index = 1
+position = Vector2(3500, 560)
+scale = Vector2(3, 3)
+texture = ExtResource("10_pqfdy")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Background/Pharaoh" unique_id=1485051942]
+z_index = 1
+position = Vector2(5000, 560)
+scale = Vector2(3, 3)
+texture = ExtResource("10_pqfdy")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Background/Pharaoh" unique_id=2023382269]
+z_index = 1
+position = Vector2(6700, 560)
+scale = Vector2(3, 3)
+texture = ExtResource("10_pqfdy")
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1548953621]
 
@@ -249,6 +276,9 @@ position = Vector2(2357, -5)
 
 [node name="PyramidHole3" parent="Obstacles" unique_id=269467203 instance=ExtResource("9_dp3hq")]
 position = Vector2(3979, -5)
+
+[node name="PyramidHole4" parent="Obstacles" unique_id=710268365 instance=ExtResource("9_dp3hq")]
+position = Vector2(5602, -5)
 
 [node name="Coins" type="Node2D" parent="." unique_id=900941052]
 
