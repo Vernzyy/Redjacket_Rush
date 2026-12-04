@@ -14,6 +14,7 @@
 [ext_resource type="SpriteFrames" uid="uid://gk13dilebiom" path="res://Art/enemyforestframes.tres" id="10_6iyac"]
 [ext_resource type="SpriteFrames" uid="uid://d28wjopxp2nmb" path="res://Art/enemydesertframes.tres" id="11_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://dof34an74x401" path="res://Scenes/enemy.tscn" id="13_fdnlq"]
+[ext_resource type="Texture2D" uid="uid://vmy6hjk72kdq" path="res://Art/UI Buttons/restart_button.png" id="15_k12tt"]
 [ext_resource type="Script" uid="uid://dx6j4ruuncqik" path="res://Scripts/start_camera.gd" id="16_k12tt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fk1p3"]
@@ -104,6 +105,27 @@ offset_bottom = 555.0
 theme_override_font_sizes/font_size = 202
 text = "GAME OVER"
 
+[node name="RestartButton" type="TextureButton" parent="Camera" unique_id=1201739779]
+process_mode = 3
+z_index = 10
+offset_left = 371.00003
+offset_top = 479.99997
+offset_right = 416.00003
+offset_bottom = 489.99997
+scale = Vector2(10, 10)
+texture_normal = ExtResource("15_k12tt")
+ignore_texture_size = true
+
+[node name="QuitButton" type="TextureButton" parent="Camera" unique_id=1528072841]
+process_mode = 3
+z_index = 10
+offset_left = 368.0
+offset_top = 585.00006
+offset_right = 414.0
+offset_bottom = 595.00006
+scale = Vector2(10, 10)
+texture_normal = ExtResource("5_k12tt")
+
 [node name="StartCamera" type="Area2D" parent="." unique_id=180975420]
 collision_layer = 0
 collision_mask = 2
@@ -122,6 +144,8 @@ shape = SubResource("RectangleShape2D_fk1p3")
 [connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_enemy_timer_timeout"]
 [connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="Camera/LevelTimer" to="Camera" method="_on_timer_2_timeout"]
+[connection signal="pressed" from="Camera/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Camera/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="body_entered" from="StartCamera" to="Camera" method="_on_start_camera_body_entered"]
 [connection signal="body_entered" from="StartCamera" to="Camera/EnemySpawn" method="_on_start_camera_body_entered"]
 [connection signal="body_entered" from="StartCamera" to="StartCamera" method="_on_body_entered"]
