@@ -38,7 +38,7 @@ theme_override_constants/separation = 20
 alignment = 1
 
 [node name="ResumeButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=478224044]
-custom_minimum_size = Vector2(500, 200)
+custom_minimum_size = Vector2(500, 110)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -49,7 +49,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="SettingButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=766381399]
-custom_minimum_size = Vector2(500, 200)
+custom_minimum_size = Vector2(500, 110)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -60,7 +60,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="QuitButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1039804248]
-custom_minimum_size = Vector2(500, 200)
+custom_minimum_size = Vector2(500, 110)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
