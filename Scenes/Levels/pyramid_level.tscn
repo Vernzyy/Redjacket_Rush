@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://4kwprab3os5s" path="res://Art/[2] Desert Level/DesertMid.png" id="3_31mgg"]
 [ext_resource type="Texture2D" uid="uid://c7sdwafh6dqjr" path="res://Art/[2] Desert Level/DesertFront.png" id="4_a1bbn"]
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="5_74enq"]
-[ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/cactus(3).png" id="6_mv2u3"]
+[ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/Obstacles/cactus(3).png" id="6_mv2u3"]
 [ext_resource type="Texture2D" uid="uid://4v2g7hqrpe26" path="res://Art/[3] Pyramid Level/pyramid_path1.png" id="7_twjw2"]
 [ext_resource type="Texture2D" uid="uid://h7bml86oqr68" path="res://Art/[3] Pyramid Level/desert_pyramid_entrance_interior.png" id="8_ejiiv"]
 [ext_resource type="PackedScene" uid="uid://80t2xl5imbt7" path="res://Scenes/Obstacles/pyramid_hole.tscn" id="9_dp3hq"]

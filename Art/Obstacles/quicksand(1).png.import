@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hbi2mu35sq7v"
-path="res://.godot/imported/tree trunk.png-9b1f500dbd879c89b3923207b274c98d.ctex"
+uid="uid://b4pcr7k1ateik"
+path="res://.godot/imported/quicksand(1).png-49ce0a585caa6c6d34a1f1df5653b671.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/tree trunk.png"
-dest_files=["res://.godot/imported/tree trunk.png-9b1f500dbd879c89b3923207b274c98d.ctex"]
+source_file="res://Art/Obstacles/quicksand(1).png"
+dest_files=["res://.godot/imported/quicksand(1).png-49ce0a585caa6c6d34a1f1df5653b671.ctex"]
 
 [params]
 

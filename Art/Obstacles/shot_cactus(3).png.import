@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3ftdhqehjttf"
-path="res://.godot/imported/hole.png-6e408c68106616a123d60699700c3e31.ctex"
+uid="uid://bslv3uxvbu0xc"
+path="res://.godot/imported/shot_cactus(3).png-9cdf1e16f788f0fee1e35b6fdf9931a4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/hole.png"
-dest_files=["res://.godot/imported/hole.png-6e408c68106616a123d60699700c3e31.ctex"]
+source_file="res://Art/Obstacles/shot_cactus(3).png"
+dest_files=["res://.godot/imported/shot_cactus(3).png-9cdf1e16f788f0fee1e35b6fdf9931a4.ctex"]
 
 [params]
 

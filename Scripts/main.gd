@@ -2,18 +2,20 @@ extends Node2D
 
 
 @onready var camera: Camera2D =$Camera
+@onready var shop_window = $HUD/ShopUI/ShopWindow
 
 @export var dart_spawn_ahead := 1400.0
 @export var dart_heights: Array[float] = [560.0, 580.0, 600.0]
 
 var current_scene: Node = null
 var current_level: PackedScene = null
+var player_in_shop_range: bool = false
 
 const Dart = preload("res://Scenes/Obstacles/dart.tscn")
 const ForestLevel = preload("res://Scenes/Levels/forest_level.tscn")
 const DesertLevel = preload("res://Scenes/Levels/desert_level.tscn")
-const CityLevel = preload("res://Scenes/Levels/city_level.tscn")
 const PyramidLevel = preload("res://Scenes/Levels/pyramid_level.tscn")
+const CityLevel = preload("res://Scenes/Levels/city_level.tscn")
 const ForestDesertCutscene = preload("res://Scenes/forest_desert_cutscene.tscn")
 const LEVELS := {
 	"desert_debug"		: DesertLevel,
@@ -25,17 +27,13 @@ const LEVELS := {
 const LEVEL_NAMES := {
 	ForestLevel			: "forest",
 	DesertLevel			: "desert",
-	CityLevel			: "city",
 	PyramidLevel		: "pyramid",
+	CityLevel			: "city",
 	ForestDesertCutscene: "fd_cutscene"
 }
-
 const PauseMenu = preload("res://Scenes/PauseMenu.tscn")
 
 signal level_changed(level_name: String)
-
-var player_in_shop_range: bool = false
-@onready var shop_window = $HUD/ShopUI/ShopWindow
 
 
 func _ready() -> void:
@@ -48,16 +46,11 @@ func _ready() -> void:
 	$Camera/RestartButton.visible = false
 	$Camera/QuitButton.visible = false
 
-
-	
-	
-
 func _process(_delta):
 	for action in LEVELS:
 		if Input.is_action_just_pressed(action):
 			switch_to(LEVELS[action])
 			break
-			
 	if Input.is_action_just_pressed("interact"):
 		print("E painettu | alueella: ", player_in_shop_range, " | window: ", shop_window)
 	if player_in_shop_range and Input.is_action_just_pressed("interact") and shop_window:
@@ -95,7 +88,6 @@ func switch_to(level: PackedScene, force := false) -> void:
 	if current_scene.has_signal("shop_range_changed"):
 		current_scene.shop_range_changed.connect(_on_shop_range_changed)
 	
-		
 	if player:
 		player.restore_collision()
 		var spawn := current_scene.get_node_or_null("PlayerSpawn")
@@ -113,13 +105,10 @@ func switch_to(level: PackedScene, force := false) -> void:
 
 func _enter_cutscene() -> void:
 	camera.stop_scrolling()
-
 	var player := get_tree().get_first_node_in_group("player")
 	if player:
 		player.visible = false
-		player.process_mode = Node.PROCESS_MODE_DISABLED  # stops _process, _physics_process and _input
-
-	# the cutscene scene owns its own camera
+		player.process_mode = Node.PROCESS_MODE_DISABLED
 	var cut_cam := current_scene.get_node_or_null("%CutsceneCamera") as Camera2D
 	if cut_cam:
 		cut_cam.make_current()
@@ -179,7 +168,6 @@ func _on_shop_range_changed(in_range: bool) -> void:
 	if not in_range and shop_window:
 		shop_window.visible = false
 
-
 func _on_shop_area_body_entered(body: Node2D) -> void:
 	print("ShopArea body_entered: ", body.name)
 	if body.name == "Player" or body.is_in_group("player"):
@@ -190,7 +178,6 @@ func _on_shop_area_body_exited(body: Node2D) -> void:
 		player_in_shop_range = false
 		if shop_window:
 			shop_window.visible = false
-
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false

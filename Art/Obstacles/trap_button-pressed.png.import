@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dm7jxcl7pibr1"
-path="res://.godot/imported/cactus(3).png-6273a33c7f0362aa7dcba48669a68543.ctex"
+uid="uid://bqf138h5meunk"
+path="res://.godot/imported/trap_button-pressed.png-2d428a854d1a172b5c20045fb061aed2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/cactus(3).png"
-dest_files=["res://.godot/imported/cactus(3).png-6273a33c7f0362aa7dcba48669a68543.ctex"]
+source_file="res://Art/Obstacles/trap_button-pressed.png"
+dest_files=["res://.godot/imported/trap_button-pressed.png-2d428a854d1a172b5c20045fb061aed2.ctex"]
 
 [params]
 

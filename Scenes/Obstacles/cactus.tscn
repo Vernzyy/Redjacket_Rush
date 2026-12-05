@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cf1as3jbfro0l"]
 
 [ext_resource type="Script" uid="uid://bnvax3ww487pd" path="res://Scripts/Obstacles/cactus.gd" id="1_0akkt"]
-[ext_resource type="Texture2D" uid="uid://b4inwnqb28qfw" path="res://Art/cactus(2).png" id="2_x6vup"]
-[ext_resource type="Texture2D" uid="uid://qckr1bty1als" path="res://Art/shot_cactus(1).png" id="3_1xsmg"]
-[ext_resource type="Texture2D" uid="uid://b8thf08mo5v8m" path="res://Art/shot_cactus(2).png" id="4_756jn"]
-[ext_resource type="Texture2D" uid="uid://bslv3uxvbu0xc" path="res://Art/shot_cactus(3).png" id="5_joo8e"]
+[ext_resource type="Texture2D" uid="uid://b4inwnqb28qfw" path="res://Art/Obstacles/cactus(2).png" id="2_x6vup"]
+[ext_resource type="Texture2D" uid="uid://qckr1bty1als" path="res://Art/Obstacles/shot_cactus(1).png" id="3_1xsmg"]
+[ext_resource type="Texture2D" uid="uid://b8thf08mo5v8m" path="res://Art/Obstacles/shot_cactus(2).png" id="4_756jn"]
+[ext_resource type="Texture2D" uid="uid://bslv3uxvbu0xc" path="res://Art/Obstacles/shot_cactus(3).png" id="5_joo8e"]
 [ext_resource type="Script" uid="uid://c7g73wgutn8wx" path="res://Scripts/Obstacles/cactus_damage.gd" id="6_v675n"]
 
 

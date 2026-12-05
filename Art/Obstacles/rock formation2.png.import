@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bknn6cxyhntfm"
-path="res://.godot/imported/quicksand(2).png-5c29a5ac6c86d59ec3dc725d97ead8e9.ctex"
+uid="uid://du77uxwfjc6ls"
+path="res://.godot/imported/rock formation2.png-e13e67658e24697e60cb45ffa99087d9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/quicksand(2).png"
-dest_files=["res://.godot/imported/quicksand(2).png-5c29a5ac6c86d59ec3dc725d97ead8e9.ctex"]
+source_file="res://Art/Obstacles/rock formation2.png"
+dest_files=["res://.godot/imported/rock formation2.png-e13e67658e24697e60cb45ffa99087d9.ctex"]
 
 [params]
 

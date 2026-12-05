@@ -21,6 +21,10 @@ func _get_frames() -> SpriteFrames:
 			return forest_frames
 		"desert":
 			return desert_frames
+		"pyramid":
+			return pyramid_frames
+		"city":
+			return city_frames
 	return null
 
 func _on_enemy_timer_timeout() -> void:

@@ -32,7 +32,7 @@ offset_right = 57.0
 offset_bottom = 23.0
 scale = Vector2(2.5, 2.5)
 texture_normal = ExtResource("3_jkdf5")
-texture_pressed = ExtResource("4_wsu2k")
+texture_hover = ExtResource("4_wsu2k")
 metadata/_edit_use_anchors_ = true
 
 [node name="QuitButton" type="TextureButton" parent="HUD" unique_id=367404425]
@@ -42,7 +42,7 @@ offset_right = 194.00002
 offset_bottom = 24.0
 scale = Vector2(2.5, 2.5)
 texture_normal = ExtResource("5_k12tt")
-texture_pressed = ExtResource("6_h1bgf")
+texture_hover = ExtResource("6_h1bgf")
 metadata/_edit_use_anchors_ = true
 
 [node name="ShopUI" type="CanvasLayer" parent="HUD" unique_id=1792152079]
@@ -96,22 +96,22 @@ wait_time = 30.0
 one_shot = true
 
 [node name="GameOverText" type="Label" parent="Camera" unique_id=770061603]
-visible = false
 z_index = 10
-offset_left = 48.0
-offset_top = 235.0
-offset_right = 1206.0
-offset_bottom = 555.0
+offset_left = 60.0
+offset_top = 120.0
+offset_right = 1218.0
+offset_bottom = 440.0
 theme_override_font_sizes/font_size = 202
-text = "GAME OVER"
+text = "YOU DIED"
+horizontal_alignment = 1
 
 [node name="RestartButton" type="TextureButton" parent="Camera" unique_id=1201739779]
 process_mode = 3
 z_index = 10
-offset_left = 371.00003
-offset_top = 479.99997
-offset_right = 416.00003
-offset_bottom = 489.99997
+offset_left = 396.00003
+offset_top = 470.0
+offset_right = 441.00003
+offset_bottom = 480.0
 scale = Vector2(10, 10)
 texture_normal = ExtResource("15_k12tt")
 ignore_texture_size = true
@@ -119,10 +119,10 @@ ignore_texture_size = true
 [node name="QuitButton" type="TextureButton" parent="Camera" unique_id=1528072841]
 process_mode = 3
 z_index = 10
-offset_left = 368.0
-offset_top = 585.00006
-offset_right = 414.0
-offset_bottom = 595.00006
+offset_left = 393.0
+offset_top = 575.0001
+offset_right = 439.0
+offset_bottom = 585.0001
 scale = Vector2(10, 10)
 texture_normal = ExtResource("5_k12tt")
 

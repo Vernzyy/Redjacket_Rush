@@ -8,9 +8,9 @@
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="3_jkejb"]
 [ext_resource type="Texture2D" uid="uid://eniw152742xt" path="res://Art/[2] Desert Level/DesertPath.png" id="3_vprrx"]
 [ext_resource type="Texture2D" uid="uid://4kwprab3os5s" path="res://Art/[2] Desert Level/DesertMid.png" id="3_wk6ug"]
-[ext_resource type="Script" uid="uid://dmmcw5rsvw4aa" path="res://Scripts/sprite_2d.gd" id="4_di2sv"]
+[ext_resource type="Script" uid="uid://dmmcw5rsvw4aa" path="res://Scripts/desertsun.gd" id="4_di2sv"]
 [ext_resource type="Texture2D" uid="uid://c7sdwafh6dqjr" path="res://Art/[2] Desert Level/DesertFront.png" id="4_m8kry"]
-[ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/cactus(3).png" id="4_rvu3b"]
+[ext_resource type="Texture2D" uid="uid://dm7jxcl7pibr1" path="res://Art/Obstacles/cactus(3).png" id="4_rvu3b"]
 [ext_resource type="PackedScene" uid="uid://cf1as3jbfro0l" path="res://Scenes/Obstacles/cactus.tscn" id="11_q74ha"]
 [ext_resource type="Texture2D" uid="uid://bakprmw8fiqux" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid(1).png" id="11_tudma"]
 [ext_resource type="Texture2D" uid="uid://cjd65aav3ia1y" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open1.png" id="12_4kisa"]
@@ -104,7 +104,7 @@ centered = false
 z_index = 1
 scroll_scale = Vector2(0, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Background/Sun" unique_id=1156101169]
+[node name="DesertSun" type="Sprite2D" parent="Background/Sun" unique_id=1156101169]
 texture_filter = 1
 position = Vector2(641, -17.000008)
 scale = Vector2(4.8125, 4.8125)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://4t2g07ypl865"]
 
 [ext_resource type="Script" uid="uid://bsnpf8psehxab" path="res://Scripts/city_level.gd" id="1_o85i7"]
+[ext_resource type="SpriteFrames" uid="uid://gk13dilebiom" path="res://Art/enemyforestframes.tres" id="2_ieg7i"]
 [ext_resource type="Texture2D" uid="uid://btvt4n68ojrl0" path="res://Art/[4] City Level/CityMoon.png" id="2_ucha5"]
 [ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/[1] Forest Level/ForestCloud.png" id="4_5gt1v"]
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="5_xsias"]
@@ -20,6 +21,7 @@ shader = ExtResource("5_xsias")
 
 [node name="city_level" type="Node2D" unique_id=852161387]
 script = ExtResource("1_o85i7")
+enemy_frames = ExtResource("2_ieg7i")
 
 [node name="Moon" type="Parallax2D" parent="." unique_id=1958646275]
 z_index = 1

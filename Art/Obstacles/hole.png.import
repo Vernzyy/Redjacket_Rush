@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3ef1n1ir3tsx"
-path="res://.godot/imported/trap_button_mid.png-3595c4eb1e8ab745cd62480314e2841c.ctex"
+uid="uid://b3ftdhqehjttf"
+path="res://.godot/imported/hole.png-a356e82c4713f965abc4dee42e2e2182.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/trap_button_mid.png"
-dest_files=["res://.godot/imported/trap_button_mid.png-3595c4eb1e8ab745cd62480314e2841c.ctex"]
+source_file="res://Art/Obstacles/hole.png"
+dest_files=["res://.godot/imported/hole.png-a356e82c4713f965abc4dee42e2e2182.ctex"]
 
 [params]
 
