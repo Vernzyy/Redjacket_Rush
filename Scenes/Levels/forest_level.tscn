@@ -129,33 +129,6 @@ position = Vector2(3649, 658)
 [node name="Treetrunk5" parent="Obstacles" unique_id=786523520 instance=ExtResource("10_jus2x")]
 position = Vector2(3743, 658)
 
-[node name="Treetrunk6" parent="Obstacles" unique_id=985318222 instance=ExtResource("10_jus2x")]
-position = Vector2(6309, 658)
-
-[node name="Treetrunk7" parent="Obstacles" unique_id=132114874 instance=ExtResource("10_jus2x")]
-position = Vector2(6649, 658)
-
-[node name="Treetrunk8" parent="Obstacles" unique_id=299075142 instance=ExtResource("10_jus2x")]
-position = Vector2(6837.0005, 658)
-
-[node name="Treetrunk9" parent="Obstacles" unique_id=1452316182 instance=ExtResource("10_jus2x")]
-position = Vector2(7537.0005, 658)
-
-[node name="Treetrunk10" parent="Obstacles" unique_id=63235962 instance=ExtResource("10_jus2x")]
-position = Vector2(8103, 658)
-
-[node name="Treetrunk11" parent="Obstacles" unique_id=1697811026 instance=ExtResource("10_jus2x")]
-position = Vector2(8519, 658)
-
-[node name="Treetrunk12" parent="Obstacles" unique_id=923348702 instance=ExtResource("10_jus2x")]
-position = Vector2(9041, 658)
-
-[node name="Treetrunk13" parent="Obstacles" unique_id=441664784 instance=ExtResource("10_jus2x")]
-position = Vector2(9425, 658)
-
-[node name="Treetrunk14" parent="Obstacles" unique_id=2103207485 instance=ExtResource("10_jus2x")]
-position = Vector2(9987, 658)
-
 [node name="Rocks" parent="Obstacles" unique_id=13297725 instance=ExtResource("11_ee54y")]
 position = Vector2(2114, 645)
 
@@ -170,18 +143,6 @@ position = Vector2(5443, 645)
 
 [node name="Rocks5" parent="Obstacles" unique_id=1784792793 instance=ExtResource("11_ee54y")]
 position = Vector2(5786, 645)
-
-[node name="Rocks6" parent="Obstacles" unique_id=162407065 instance=ExtResource("11_ee54y")]
-position = Vector2(7215, 645)
-
-[node name="Rocks7" parent="Obstacles" unique_id=1989055490 instance=ExtResource("11_ee54y")]
-position = Vector2(7822, 645)
-
-[node name="Rocks8" parent="Obstacles" unique_id=960717846 instance=ExtResource("11_ee54y")]
-position = Vector2(8784, 645)
-
-[node name="Rocks9" parent="Obstacles" unique_id=1088548394 instance=ExtResource("11_ee54y")]
-position = Vector2(10386, 645)
 
 [node name="Coins" type="Node2D" parent="." unique_id=632614484]
 
@@ -212,9 +173,6 @@ position = Vector2(2002, 612)
 [node name="Coin9" parent="Coins" unique_id=1207176392 instance=ExtResource("11_3lava")]
 position = Vector2(6376, 600)
 
-[node name="Coin10" parent="Coins" unique_id=2058544989 instance=ExtResource("11_3lava")]
-position = Vector2(6696, 394)
-
 [node name="ForestLevelMusic" type="AudioStreamPlayer" parent="." unique_id=799501944]
 stream = ExtResource("11_yqfqw")
 volume_db = 10.0
@@ -227,6 +185,8 @@ scale = Vector2(0.11999947, 0.11999947)
 texture = ExtResource("12_ee54y")
 
 [node name="ShopArea" type="Area2D" parent="Sprite2D" unique_id=2100048929]
+position = Vector2(116.66718, -133.33392)
+scale = Vector2(1.0166492, 4.878774)
 collision_layer = 0
 collision_mask = 19
 
@@ -236,7 +196,7 @@ shape = SubResource("RectangleShape2D_op1xx")
 
 [node name="CutsceneTrigger" type="Area2D" parent="." unique_id=424900364]
 z_index = 11
-position = Vector2(2364, 487)
+position = Vector2(2653, 487)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
