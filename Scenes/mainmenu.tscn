@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dfc07yfrblaul" path="res://Art/UI Buttons/start_button.png" id="9_l1owj"]
 [ext_resource type="Texture2D" uid="uid://cdjxxteoiu2yd" path="res://Art/UI Buttons/start_button_pressed.png" id="10_220hi"]
 [ext_resource type="Texture2D" uid="uid://den7g60udkdwc" path="res://Art/UI Buttons/settings_button.png" id="11_qacki"]
+[ext_resource type="Texture2D" uid="uid://7jtmqp521nq8" path="res://Art/UI Buttons/settings_button_pressed.png" id="12_72gy5"]
 [ext_resource type="Texture2D" uid="uid://bwwtekmy4xpl4" path="res://Art/UI Buttons/help_button.png" id="12_npf8s"]
 [ext_resource type="Texture2D" uid="uid://dypw4l326mr1a" path="res://Art/UI Buttons/help-button_pressed.png" id="13_8apyq"]
 [ext_resource type="Texture2D" uid="uid://dtjpgnm3u4jcn" path="res://Art/UI Buttons/quit_button.png" id="14_jnwcx"]
@@ -133,6 +134,7 @@ z_index = 3
 custom_minimum_size = Vector2(700, 150)
 layout_mode = 2
 texture_normal = ExtResource("11_qacki")
+texture_hover = ExtResource("12_72gy5")
 ignore_texture_size = true
 stretch_mode = 5
 
