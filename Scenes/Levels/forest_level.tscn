@@ -9,6 +9,7 @@
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="6_lx4yj"]
 [ext_resource type="Texture2D" uid="uid://tl3am04iewbh" path="res://Art/[1] Forest Level/ForestMid.png" id="7_ioy6f"]
 [ext_resource type="Texture2D" uid="uid://bu36lsm5apis4" path="res://Art/[1] Forest Level/ForestPath.png" id="8_b6sij"]
+[ext_resource type="Texture2D" uid="uid://clv5eyc8yt3vp" path="res://Art/direction_sign.png" id="10_j63jm"]
 [ext_resource type="PackedScene" uid="uid://cxlprllfssbd6" path="res://Scenes/Obstacles/treetrunk.tscn" id="10_jus2x"]
 [ext_resource type="PackedScene" uid="uid://bh1lpixhd7krv" path="res://Scenes/coin.tscn" id="11_3lava"]
 [ext_resource type="PackedScene" uid="uid://31jqybcq6sou" path="res://Scenes/Obstacles/rocks.tscn" id="11_ee54y"]
@@ -105,6 +106,11 @@ repeat_times = 3
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("8_b6sij")
 centered = false
+
+[node name="Sign" type="Sprite2D" parent="Backgroud" unique_id=817343514]
+z_index = 4
+position = Vector2(972, 618)
+texture = ExtResource("10_j63jm")
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=2101487768]
 
