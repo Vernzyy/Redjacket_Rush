@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b3kmk1d0vgris"]
 
 [ext_resource type="Script" uid="uid://dp1qo6oo3luhi" path="res://Scripts/Obstacles/dart.gd" id="1_dtti5"]
-[ext_resource type="Texture2D" uid="uid://ctp8e1glrty5h" path="res://Art/arrow.png" id="1_shlc3"]
+[ext_resource type="Texture2D" uid="uid://ctp8e1glrty5h" path="res://Art/Obstacles/arrow.png" id="1_shlc3"]
 [ext_resource type="Script" uid="uid://oa68n1asd7m4" path="res://Scripts/Obstacles/dart_damage.gd" id="2_321nv"]
 
 

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bb8sq7iv46wa3"]
 
 [ext_resource type="Script" uid="uid://s2kh0njruyu2" path="res://Scripts/Obstacles/dart_button.gd" id="1_anh8w"]
-[ext_resource type="Texture2D" uid="uid://4xh6e8j373kc" path="res://Art/trap_button(1).png" id="1_b8nec"]
-[ext_resource type="Texture2D" uid="uid://b3ef1n1ir3tsx" path="res://Art/trap_button_mid.png" id="2_anh8w"]
-[ext_resource type="Texture2D" uid="uid://bqf138h5meunk" path="res://Art/trap_button-pressed.png" id="3_8k0jx"]
+[ext_resource type="Texture2D" uid="uid://4xh6e8j373kc" path="res://Art/Obstacles/trap_button(1).png" id="1_b8nec"]
+[ext_resource type="Texture2D" uid="uid://b3ef1n1ir3tsx" path="res://Art/Obstacles/trap_button_mid.png" id="2_anh8w"]
+[ext_resource type="Texture2D" uid="uid://bqf138h5meunk" path="res://Art/Obstacles/trap_button-pressed.png" id="3_8k0jx"]
 
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u4n4h"]

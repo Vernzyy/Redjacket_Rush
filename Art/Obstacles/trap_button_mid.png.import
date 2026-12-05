@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cr74x1rwi7gjl"
-path="res://.godot/imported/quicksand(3).png-58bc359e9a8a71c2fd434f6686eeecb6.ctex"
+uid="uid://b3ef1n1ir3tsx"
+path="res://.godot/imported/trap_button_mid.png-56e2135095f9de280d5f4a4702dd0a44.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/quicksand(3).png"
-dest_files=["res://.godot/imported/quicksand(3).png-58bc359e9a8a71c2fd434f6686eeecb6.ctex"]
+source_file="res://Art/Obstacles/trap_button_mid.png"
+dest_files=["res://.godot/imported/trap_button_mid.png-56e2135095f9de280d5f4a4702dd0a44.ctex"]
 
 [params]
 

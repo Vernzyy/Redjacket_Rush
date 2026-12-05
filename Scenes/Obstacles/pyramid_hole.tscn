@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://80t2xl5imbt7"]
 
-[ext_resource type="Texture2D" uid="uid://cwpeafc1xofax" path="res://Art/hole (2).png" id="1_6davm"]
-[ext_resource type="Script" uid="uid://c25e5prde0siu" path="res://Scripts/pyramid_hole.gd" id="1_k6k1j"]
+[ext_resource type="Texture2D" uid="uid://cwpeafc1xofax" path="res://Art/Obstacles/hole (2).png" id="1_6davm"]
+[ext_resource type="Script" uid="uid://c25e5prde0siu" path="res://Scripts/Obstacles/pyramid_hole.gd" id="1_k6k1j"]
+
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u4n4h"]
 size = Vector2(135, 13.75)

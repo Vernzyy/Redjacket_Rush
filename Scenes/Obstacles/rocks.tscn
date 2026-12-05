@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://31jqybcq6sou"]
 
 [ext_resource type="Script" uid="uid://cwo3rml1g4j5y" path="res://Scripts/Obstacles/rocks.gd" id="1_rupba"]
-[ext_resource type="Texture2D" uid="uid://du77uxwfjc6ls" path="res://Art/rock formation2.png" id="2_bnx0d"]
+[ext_resource type="Texture2D" uid="uid://du77uxwfjc6ls" path="res://Art/Obstacles/rock formation2.png" id="2_bnx0d"]
 [ext_resource type="Script" uid="uid://bfuih3pouqaq5" path="res://Scripts/Obstacles/rocks_damage.gd" id="3_o33tv"]
 
 
