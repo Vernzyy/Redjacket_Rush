@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bvjwsj57m365s"]
+
+[ext_resource type="Texture2D" uid="uid://b5qqsar0isr8s" path="res://Art/help.png" id="1_u0vht"]
+[ext_resource type="Script" uid="uid://cbbk7me7fk5t2" path="res://Scripts/helpmenu.gd" id="1_yylqk"]
+[ext_resource type="Texture2D" uid="uid://b7glkg7no03du" path="res://Art/UI Buttons/resume_button.png" id="3_tmgqw"]
+[ext_resource type="Texture2D" uid="uid://b55642joog1v0" path="res://Art/UI Buttons/resume_button_pressed.png" id="4_p5s1o"]
+
+[node name="HelpMenu" type="CanvasLayer" unique_id=496791850]
+process_mode = 3
+script = ExtResource("1_yylqk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1223710732]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(32.592697, 18.534815)
+offset_transform_enabled = true
+color = Color(0, 0, 0, 0.80784315)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=462509764]
+scale = Vector2(8, 8)
+texture = ExtResource("1_u0vht")
+centered = false
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=141504916]
+offset_left = 716.0
+offset_top = 554.0
+offset_right = 1216.0
+offset_bottom = 664.0
+
+[node name="ResumeButton" type="TextureButton" parent="CenterContainer" unique_id=1419067887]
+custom_minimum_size = Vector2(500, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_scale = Vector2(2, 2)
+texture_normal = ExtResource("3_tmgqw")
+texture_hover = ExtResource("4_p5s1o")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="CenterContainer/ResumeButton" to="." method="_on_resume_button_pressed"]

@@ -1,24 +1,15 @@
 [gd_scene format=3 uid="uid://bbmslxk4dha57"]
 
 [ext_resource type="Script" uid="uid://sj32uhht0ou7" path="res://Scripts/mainmenu.gd" id="1_2jq6c"]
-[ext_resource type="Texture2D" uid="uid://detvnvt87k6b7" path="res://Art/[1] Forest Level/ForestBack.png" id="2_72gy5"]
-[ext_resource type="Texture2D" uid="uid://c83y8aisgvjgd" path="res://Art/[1] Forest Level/ForestSun.png" id="3_8wkh3"]
-[ext_resource type="Texture2D" uid="uid://7dh3cucne42a" path="res://Art/[1] Forest Level/ForestCloud.png" id="4_m56cs"]
-[ext_resource type="PackedScene" uid="uid://covvneytgu11d" path="res://Scenes/clouds.tscn" id="5_5kvh0"]
-[ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="6_l1qm6"]
-[ext_resource type="Texture2D" uid="uid://tl3am04iewbh" path="res://Art/[1] Forest Level/ForestMid.png" id="7_bktvt"]
-[ext_resource type="Texture2D" uid="uid://bu36lsm5apis4" path="res://Art/[1] Forest Level/ForestPath.png" id="8_1nkd0"]
-[ext_resource type="Texture2D" uid="uid://dy1o8l4vk86c0" path="res://Art/logo_updated.png" id="9_72gy5"]
+[ext_resource type="Texture2D" uid="uid://cctx03ea1ccxa" path="res://Art/main menu art.png" id="2_eybw1"]
 [ext_resource type="Texture2D" uid="uid://dfc07yfrblaul" path="res://Art/UI Buttons/start_button.png" id="9_l1owj"]
 [ext_resource type="Texture2D" uid="uid://cdjxxteoiu2yd" path="res://Art/UI Buttons/start_button_pressed.png" id="10_220hi"]
 [ext_resource type="Texture2D" uid="uid://den7g60udkdwc" path="res://Art/UI Buttons/settings_button.png" id="11_qacki"]
+[ext_resource type="Texture2D" uid="uid://7jtmqp521nq8" path="res://Art/UI Buttons/settings_button_pressed.png" id="12_72gy5"]
 [ext_resource type="Texture2D" uid="uid://bwwtekmy4xpl4" path="res://Art/UI Buttons/help_button.png" id="12_npf8s"]
 [ext_resource type="Texture2D" uid="uid://dypw4l326mr1a" path="res://Art/UI Buttons/help-button_pressed.png" id="13_8apyq"]
 [ext_resource type="Texture2D" uid="uid://dtjpgnm3u4jcn" path="res://Art/UI Buttons/quit_button.png" id="14_jnwcx"]
 [ext_resource type="Texture2D" uid="uid://k60hc5vadqw0" path="res://Art/UI Buttons/quit_button_pressed.png" id="15_1lg2m"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_s5sn0"]
-shader = ExtResource("6_l1qm6")
 
 [node name="MainMenu" type="Control" unique_id=1287113578]
 layout_mode = 3
@@ -30,81 +21,9 @@ grow_vertical = 2
 script = ExtResource("1_2jq6c")
 metadata/_edit_use_anchors_ = true
 
-[node name="Backgroud" type="Node2D" parent="." unique_id=512442021]
-
-[node name="BackgroundBack" type="Parallax2D" parent="Backgroud" unique_id=1077352158]
-texture_filter = 1
-repeat_size = Vector2(720, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Backgroud/BackgroundBack" unique_id=2141438993]
-position = Vector2(360, 360)
-scale = Vector2(7.2, 7.2)
-texture = ExtResource("2_72gy5")
-
-[node name="Sun" type="Parallax2D" parent="Backgroud" unique_id=301899717]
-scroll_scale = Vector2(-0.12, -0.12)
-
-[node name="Sprite2D" type="Sprite2D" parent="Backgroud/Sun" unique_id=424816462]
-texture_filter = 1
-position = Vector2(10, 90)
-scale = Vector2(4.8125, 4.8125)
-texture = ExtResource("3_8wkh3")
-
-[node name="Cloud" type="Parallax2D" parent="Backgroud" unique_id=154452833]
-visible = false
-z_index = 1
-repeat_size = Vector2(720, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Backgroud/Cloud" unique_id=1478665852]
-visible = false
-position = Vector2(360, 360)
-scale = Vector2(7.2, 7.2)
-texture = ExtResource("4_m56cs")
-
-[node name="clouds" parent="Backgroud" unique_id=937341791 instance=ExtResource("5_5kvh0")]
-
-[node name="Timer" type="Timer" parent="Backgroud" unique_id=1530739708]
-wait_time = 2.0
-autostart = true
-
-[node name="BackgroundMid" type="Parallax2D" parent="Backgroud" unique_id=2031844960]
-z_index = 2
-scroll_scale = Vector2(0.6, 0.6)
-scroll_offset = Vector2(-181, -29)
-repeat_size = Vector2(720, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Backgroud/BackgroundMid" unique_id=480164202]
-texture_filter = 1
-texture_repeat = 2
-material = SubResource("ShaderMaterial_s5sn0")
-scale = Vector2(7.2, 7.2)
-texture = ExtResource("7_bktvt")
-centered = false
-
-[node name="BackgroundFront" type="Parallax2D" parent="Backgroud" unique_id=1934184449]
-z_index = 3
-texture_filter = 1
-scroll_scale = Vector2(0.75, 0.75)
-repeat_size = Vector2(720, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Backgroud/BackgroundFront" unique_id=1999181599]
-scale = Vector2(7.2, 7.2)
-texture = ExtResource("7_bktvt")
-centered = false
-
-[node name="Path" type="Parallax2D" parent="Backgroud" unique_id=1402425544]
-z_index = 4
-texture_filter = 1
-repeat_size = Vector2(720, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Backgroud/Path" unique_id=12043968]
-scale = Vector2(7.2, 7.2)
-texture = ExtResource("8_1nkd0")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1202339831]
+scale = Vector2(6.4, 7.2)
+texture = ExtResource("2_eybw1")
 centered = false
 
 [node name="Logo" type="Sprite2D" parent="." unique_id=1288081938]
@@ -118,9 +37,9 @@ texture = ExtResource("9_72gy5")
 z_index = 5
 layout_mode = 1
 offset_left = 269.0
-offset_top = 186.0
+offset_top = 165.99998
 offset_right = 1549.0
-offset_bottom = 798.0
+offset_bottom = 858.0
 scale = Vector2(0.60000026, 0.60000026)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=968432528]
@@ -129,7 +48,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="StartButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=755370835]
 z_index = 3
-custom_minimum_size = Vector2(700, 150)
+custom_minimum_size = Vector2(700, 170)
 layout_mode = 2
 texture_normal = ExtResource("9_l1owj")
 texture_hover = ExtResource("10_220hi")
@@ -138,15 +57,16 @@ stretch_mode = 5
 
 [node name="SettingButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=439923460]
 z_index = 3
-custom_minimum_size = Vector2(700, 150)
+custom_minimum_size = Vector2(700, 170)
 layout_mode = 2
 texture_normal = ExtResource("11_qacki")
+texture_hover = ExtResource("12_72gy5")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="HelpButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1291920960]
 z_index = 3
-custom_minimum_size = Vector2(700, 150)
+custom_minimum_size = Vector2(700, 170)
 layout_mode = 2
 texture_normal = ExtResource("12_npf8s")
 texture_hover = ExtResource("13_8apyq")
@@ -155,7 +75,7 @@ stretch_mode = 5
 
 [node name="QuitButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1705697309]
 z_index = 3
-custom_minimum_size = Vector2(500, 150)
+custom_minimum_size = Vector2(500, 170)
 layout_mode = 2
 texture_normal = ExtResource("14_jnwcx")
 texture_hover = ExtResource("15_1lg2m")
