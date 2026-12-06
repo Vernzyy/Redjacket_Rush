@@ -14,7 +14,14 @@ func _ready() -> void:
 func _on_hurtbox_area_entered(area: Node2D) -> void:
 	if area.is_in_group("bullet"):
 		$Hurtbox.set_deferred("monitoring", false)
+		$CactusCollision.set_deferred("disabled", true)
+		$AudioStreamPlayer2D.play()
 		$AnimatedSprite2D.play("shot")
 		await $AnimatedSprite2D.animation_finished
-		$CactusCollision.set_deferred("disabled", true)
+		
+		# Jos ääni soi vielä animaation jälkeen, piilotetaan kaktus ja odotetaan loppuun
+		if $AudioStreamPlayer2D.playing:
+			$AnimatedSprite2D.hide()
+			await $AudioStreamPlayer2D.finished
+			
 		queue_free()

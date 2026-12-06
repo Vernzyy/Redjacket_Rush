@@ -25,6 +25,9 @@ shader = ExtResource("5_74enq")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dga1k"]
 size = Vector2(353, 338)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqfdy"]
+size = Vector2(2316.6772, 1791.6761)
+
 [node name="PyramidLevel" type="Node2D" unique_id=25526181]
 script = ExtResource("1_222f6")
 
@@ -323,4 +326,16 @@ position = Vector2(640, 583)
 scale = Vector2(0.11999947, 0.11999947)
 texture = ExtResource("10_222f6")
 
+[node name="ShopArea" type="Area2D" parent="Sprite2D" unique_id=1423841202]
+position = Vector2(116.66718, -133.33392)
+scale = Vector2(1.0166492, 4.878774)
+collision_layer = 0
+collision_mask = 19
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/ShopArea" unique_id=1390134334]
+position = Vector2(-50, -270.83643)
+shape = SubResource("RectangleShape2D_pqfdy")
+
 [connection signal="timeout" from="Background/Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Sprite2D/ShopArea" to="." method="_on_shop_area_body_entered"]
+[connection signal="body_exited" from="Sprite2D/ShopArea" to="." method="_on_shop_area_body_exited"]

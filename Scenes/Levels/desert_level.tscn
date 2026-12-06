@@ -82,6 +82,9 @@ size = Vector2(284.5, 713)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x7k7i"]
 size = Vector2(177, 351)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00ghw"]
+size = Vector2(2316.6772, 1791.6761)
+
 [node name="DesertLevel" type="Node2D" unique_id=25526181]
 script = ExtResource("1_vprrx")
 enemy_frames = ExtResource("2_00ghw")
@@ -291,4 +294,16 @@ position = Vector2(640, 583)
 scale = Vector2(0.11999947, 0.11999947)
 texture = ExtResource("14_3udfy")
 
+[node name="ShopArea" type="Area2D" parent="Sprite2D" unique_id=1287289662]
+position = Vector2(116.66718, -133.33392)
+scale = Vector2(1.0166492, 4.878774)
+collision_layer = 0
+collision_mask = 19
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/ShopArea" unique_id=2090763103]
+position = Vector2(-50, -270.83643)
+shape = SubResource("RectangleShape2D_00ghw")
+
 [connection signal="timeout" from="Background/Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Sprite2D/ShopArea" to="." method="_on_shop_area_body_entered"]
+[connection signal="body_exited" from="Sprite2D/ShopArea" to="." method="_on_shop_area_body_exited"]

@@ -148,7 +148,7 @@ shape = SubResource("RectangleShape2D_fk1p3")
 [connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="Camera/LevelTimer" to="Camera" method="_on_timer_2_timeout"]
 [connection signal="pressed" from="Camera/RestartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="Camera/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="Camera/QuitButton" to="." method="_on_game_over_quit_button_pressed"]
 [connection signal="body_entered" from="StartCamera" to="Camera" method="_on_start_camera_body_entered"]
 [connection signal="body_entered" from="StartCamera" to="Camera/EnemySpawn" method="_on_start_camera_body_entered"]
 [connection signal="body_entered" from="StartCamera" to="StartCamera" method="_on_body_entered"]
