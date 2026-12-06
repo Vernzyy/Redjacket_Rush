@@ -2,7 +2,7 @@ extends Node2D
 
 
 @onready var camera: Camera2D =$Camera
-@onready var shop_window = $HUD/ShopUI/ShopWindow
+@onready var shop_window = $HUD/ShopUI
 
 @export var dart_spawn_ahead := 1400.0
 @export var dart_heights: Array[float] = [560.0, 580.0, 600.0]
