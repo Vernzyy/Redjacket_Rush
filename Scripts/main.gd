@@ -31,7 +31,7 @@ const LEVEL_NAMES := {
 	CityLevel			: "city",
 	ForestDesertCutscene: "fd_cutscene"
 }
-const PauseMenu = preload("res://Scenes/pausemenu.tscn")
+const PauseMenu = preload("res://Scenes/PauseMenu.tscn")
 const HelpMenu = preload("res://Scenes/helpmenu.tscn")
 
 signal level_changed(level_name: String)
@@ -43,9 +43,9 @@ func _ready() -> void:
 	Events.dart_requested.connect(_on_dart_requested)
 	if shop_window:
 		shop_window.visible = false
-	$Camera/GameOverText.visible = false
-	$Camera/RestartButton.visible = false
-	$Camera/QuitButton.visible = false
+	$DeathScreen/GameOverText.visible = false
+	$DeathScreen/RestartButton.visible = false
+	$DeathScreen/QuitButton.visible = false
 
 func _process(_delta):
 	for action in LEVELS:
@@ -146,9 +146,9 @@ func _on_fd_cutscene_trigger() -> void:
 	switch_to.call_deferred(ForestDesertCutscene)
 
 func _on_player_died() -> void:
-	$Camera/GameOverText.visible = true
-	$Camera/RestartButton.visible = true
-	$Camera/QuitButton.visible = true
+	$DeathScreen/GameOverText.visible = true
+	$DeathScreen/RestartButton.visible = true
+	$DeathScreen/QuitButton.visible = true
 	get_tree().paused = true
 
 func _on_dart_requested() -> void:
@@ -181,7 +181,8 @@ func _on_restart_button_pressed() -> void:
 	get_tree().reload_current_scene()
 	
 func _on_game_over_quit_button_pressed() -> void:
-	get_tree().quit()
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://Scenes/mainmenu.tscn")
 	
 func _on_quit_button_pressed() -> void:
 	get_tree().paused = true
