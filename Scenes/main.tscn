@@ -15,6 +15,7 @@
 [ext_resource type="SpriteFrames" uid="uid://d28wjopxp2nmb" path="res://Art/enemydesertframes.tres" id="11_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://dof34an74x401" path="res://Scenes/enemy.tscn" id="13_fdnlq"]
 [ext_resource type="Texture2D" uid="uid://vmy6hjk72kdq" path="res://Art/UI Buttons/restart_button.png" id="15_k12tt"]
+[ext_resource type="Texture2D" uid="uid://de7e452fsggds" path="res://Art/UI Buttons/restart_button_pressed.png" id="16_h1bgf"]
 [ext_resource type="Script" uid="uid://dx6j4ruuncqik" path="res://Scripts/start_camera.gd" id="16_k12tt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fk1p3"]
@@ -84,6 +85,7 @@ offset_right = 441.00003
 offset_bottom = 480.0
 scale = Vector2(10, 10)
 texture_normal = ExtResource("15_k12tt")
+texture_hover = ExtResource("16_h1bgf")
 ignore_texture_size = true
 
 [node name="QuitButton" type="TextureButton" parent="DeathScreen" unique_id=1528072841]
@@ -95,6 +97,7 @@ offset_right = 439.0
 offset_bottom = 585.0001
 scale = Vector2(10, 10)
 texture_normal = ExtResource("5_k12tt")
+texture_hover = ExtResource("6_h1bgf")
 
 [node name="Floor" parent="." unique_id=487131987 instance=ExtResource("2_8gbba")]
 
