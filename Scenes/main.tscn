@@ -15,7 +15,6 @@
 [ext_resource type="SpriteFrames" uid="uid://d28wjopxp2nmb" path="res://Art/enemydesertframes.tres" id="11_fdnlq"]
 [ext_resource type="PackedScene" uid="uid://dof34an74x401" path="res://Scenes/enemy.tscn" id="13_fdnlq"]
 [ext_resource type="Texture2D" uid="uid://vmy6hjk72kdq" path="res://Art/UI Buttons/restart_button.png" id="15_k12tt"]
-[ext_resource type="Texture2D" uid="uid://de7e452fsggds" path="res://Art/UI Buttons/restart_button_pressed.png" id="16_h1bgf"]
 [ext_resource type="Script" uid="uid://dx6j4ruuncqik" path="res://Scripts/start_camera.gd" id="16_k12tt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fk1p3"]
@@ -128,39 +127,6 @@ autostart = true
 [node name="LevelTimer" type="Timer" parent="Camera" unique_id=331007297]
 wait_time = 30.0
 one_shot = true
-
-[node name="GameOverText" type="Label" parent="Camera" unique_id=770061603]
-z_index = 10
-offset_left = 60.0
-offset_top = 120.0
-offset_right = 1218.0
-offset_bottom = 440.0
-theme_override_font_sizes/font_size = 202
-text = "YOU DIED"
-horizontal_alignment = 1
-
-[node name="RestartButton" type="TextureButton" parent="Camera" unique_id=1201739779]
-process_mode = 3
-z_index = 10
-offset_left = 396.00003
-offset_top = 470.0
-offset_right = 441.00003
-offset_bottom = 480.0
-scale = Vector2(10, 10)
-texture_normal = ExtResource("15_k12tt")
-texture_hover = ExtResource("16_h1bgf")
-ignore_texture_size = true
-
-[node name="QuitButton" type="TextureButton" parent="Camera" unique_id=1528072841]
-process_mode = 3
-z_index = 10
-offset_left = 393.0
-offset_top = 575.0001
-offset_right = 439.0
-offset_bottom = 585.0001
-scale = Vector2(10, 10)
-texture_normal = ExtResource("5_k12tt")
-texture_hover = ExtResource("6_h1bgf")
 
 [node name="StartCamera" type="Area2D" parent="." unique_id=180975420]
 collision_layer = 0
