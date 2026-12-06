@@ -8,6 +8,7 @@
 [ext_resource type="Shader" uid="uid://wxvv3t8hrxc5" path="res://Art/blur.gdshader" id="6_l1qm6"]
 [ext_resource type="Texture2D" uid="uid://tl3am04iewbh" path="res://Art/[1] Forest Level/ForestMid.png" id="7_bktvt"]
 [ext_resource type="Texture2D" uid="uid://bu36lsm5apis4" path="res://Art/[1] Forest Level/ForestPath.png" id="8_1nkd0"]
+[ext_resource type="Texture2D" uid="uid://dy1o8l4vk86c0" path="res://Art/logo_updated.png" id="9_72gy5"]
 [ext_resource type="Texture2D" uid="uid://dfc07yfrblaul" path="res://Art/UI Buttons/start_button.png" id="9_l1owj"]
 [ext_resource type="Texture2D" uid="uid://cdjxxteoiu2yd" path="res://Art/UI Buttons/start_button_pressed.png" id="10_220hi"]
 [ext_resource type="Texture2D" uid="uid://den7g60udkdwc" path="res://Art/UI Buttons/settings_button.png" id="11_qacki"]
@@ -105,6 +106,13 @@ repeat_times = 3
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("8_1nkd0")
 centered = false
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1288081938]
+z_index = 9
+texture_filter = 1
+position = Vector2(710, 80)
+scale = Vector2(7, 7)
+texture = ExtResource("9_72gy5")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=30957498]
 z_index = 5
