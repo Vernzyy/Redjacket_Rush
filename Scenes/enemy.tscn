@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://cuojqwup3jh3h" path="res://Scripts/enemy_hit_damage.gd" id="3_afpow"]
 [ext_resource type="Script" uid="uid://djk1laudutl30" path="res://Scripts/enemy_hitbox.gd" id="4_287tu"]
 [ext_resource type="AudioStream" uid="uid://dpfcs0ohfugq6" path="res://Audio/SFX/Ampumisääni.wav" id="6_ghaa6"]
-[ext_resource type="AudioStream" uid="uid://dqnrgkapcehs5" path="res://Audio/SFX/Osamu2.mp3" id="7_1dp5w"]
+[ext_resource type="AudioStream" uid="uid://fkrawbmejcbd" path="res://Audio/SFX/Osamu2.wav" id="7_1dp5w"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gtif3"]
 radius = 19.0
@@ -74,4 +74,5 @@ one_shot = true
 
 [node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=192181196]
 stream = ExtResource("7_1dp5w")
-volume_db = 24.0
+volume_db = -10.0
+pitch_scale = 0.75

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b8thf08mo5v8m" path="res://Art/Obstacles/shot_cactus(2).png" id="4_756jn"]
 [ext_resource type="Texture2D" uid="uid://bslv3uxvbu0xc" path="res://Art/Obstacles/shot_cactus(3).png" id="5_joo8e"]
 [ext_resource type="Script" uid="uid://c7g73wgutn8wx" path="res://Scripts/Obstacles/cactus_damage.gd" id="6_v675n"]
-[ext_resource type="AudioStream" uid="uid://cxs702glaslgo" path="res://Audio/SFX/Recording (3) (mp3cut.net).mp3" id="7_i34tu"]
+[ext_resource type="AudioStream" uid="uid://bvwrprnpj8dba" path="res://Audio/SFX/kaktus.wav" id="7_i34tu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gtif3"]
 animations = [{
@@ -63,4 +63,4 @@ shape = SubResource("RectangleShape2D_gtif3")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2129586162]
 stream = ExtResource("7_i34tu")
-volume_db = 24.0
+volume_db = -5.0
