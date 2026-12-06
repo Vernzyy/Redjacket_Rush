@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://c25r8t1njr1eq" path="res://Scripts/enemyspawn.gd" id="5_6bp64"]
 [ext_resource type="Texture2D" uid="uid://dtjpgnm3u4jcn" path="res://Art/UI Buttons/quit_button.png" id="5_k12tt"]
 [ext_resource type="Texture2D" uid="uid://k60hc5vadqw0" path="res://Art/UI Buttons/quit_button_pressed.png" id="6_h1bgf"]
-[ext_resource type="Texture2D" uid="uid://dfuji3n4tawfr" path="res://Art/Shop_UI_front (1) (2).png" id="7_wsu2k"]
+[ext_resource type="Texture2D" uid="uid://dr3txfx28mb0j" path="res://Art/Shop_UI_front.png" id="7_h1bgf"]
 [ext_resource type="PackedScene" uid="uid://h3e5skwpl1jg" path="res://Scenes/hud.tscn" id="8_344ge"]
 [ext_resource type="SpriteFrames" uid="uid://gk13dilebiom" path="res://Art/enemyforestframes.tres" id="10_6iyac"]
 [ext_resource type="SpriteFrames" uid="uid://d28wjopxp2nmb" path="res://Art/enemydesertframes.tres" id="11_fdnlq"]
@@ -48,19 +48,26 @@ metadata/_edit_use_anchors_ = true
 
 [node name="ShopUI" type="CanvasLayer" parent="HUD" unique_id=1792152079]
 
+[node name="ColorRect" type="ColorRect" parent="HUD/ShopUI" unique_id=1074845982]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(32.592697, 18.534815)
+offset_transform_enabled = true
+color = Color(0, 0, 0, 0.80784315)
+
 [node name="ShopWindow" type="TextureRect" parent="HUD/ShopUI" unique_id=141805]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -177.0
-offset_top = 43.0
-offset_right = 172.0
-offset_bottom = 339.0
+offset_left = -420.0
+offset_top = -360.0
+offset_right = 440.70947
+offset_bottom = 373.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("7_wsu2k")
+texture = ExtResource("7_h1bgf")
 expand_mode = 1
 
 [node name="DeathScreen" type="CanvasLayer" parent="." unique_id=1807103611]
