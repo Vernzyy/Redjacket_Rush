@@ -31,7 +31,7 @@ const LEVEL_NAMES := {
 	CityLevel			: "city",
 	ForestDesertCutscene: "fd_cutscene"
 }
-const PauseMenu = preload("res://Scenes/pausemenu.tscn")
+const PauseMenu = preload("res://Scenes/PauseMenu.tscn")
 const HelpMenu = preload("res://Scenes/helpmenu.tscn")
 
 signal level_changed(level_name: String)
@@ -183,7 +183,6 @@ func _on_restart_button_pressed() -> void:
 func _on_game_over_quit_button_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/mainmenu.tscn")
-	get_tree().quit()
 	
 func _on_quit_button_pressed() -> void:
 	get_tree().paused = true
