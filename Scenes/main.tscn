@@ -63,6 +63,40 @@ grow_vertical = 2
 texture = ExtResource("7_wsu2k")
 expand_mode = 1
 
+[node name="DeathScreen" type="CanvasLayer" parent="." unique_id=1807103611]
+process_mode = 3
+
+[node name="GameOverText" type="Label" parent="DeathScreen" unique_id=770061603]
+z_index = 10
+offset_left = 60.0
+offset_top = 120.0
+offset_right = 1218.0
+offset_bottom = 440.0
+theme_override_font_sizes/font_size = 202
+text = "YOU DIED"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="TextureButton" parent="DeathScreen" unique_id=1201739779]
+process_mode = 3
+z_index = 10
+offset_left = 396.00003
+offset_top = 470.0
+offset_right = 441.00003
+offset_bottom = 480.0
+scale = Vector2(10, 10)
+texture_normal = ExtResource("15_k12tt")
+ignore_texture_size = true
+
+[node name="QuitButton" type="TextureButton" parent="DeathScreen" unique_id=1528072841]
+process_mode = 3
+z_index = 10
+offset_left = 393.0
+offset_top = 575.0001
+offset_right = 439.0
+offset_bottom = 585.0001
+scale = Vector2(10, 10)
+texture_normal = ExtResource("5_k12tt")
+
 [node name="Floor" parent="." unique_id=487131987 instance=ExtResource("2_8gbba")]
 
 [node name="Player" parent="." unique_id=1347578906 instance=ExtResource("1_bo1nx")]
@@ -143,12 +177,12 @@ shape = SubResource("RectangleShape2D_fk1p3")
 [connection signal="level_changed" from="." to="StartCamera" method="_on_main_level_changed"]
 [connection signal="pressed" from="HUD/HelpButton" to="." method="_on_help_button_pressed"]
 [connection signal="pressed" from="HUD/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="DeathScreen/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="DeathScreen/QuitButton" to="." method="_on_game_over_quit_button_pressed"]
 [connection signal="died" from="Player" to="." method="_on_player_died"]
 [connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_enemy_timer_timeout"]
 [connection signal="timeout" from="Camera/EnemySpawn/EnemyTimer" to="Camera/EnemySpawn" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="Camera/LevelTimer" to="Camera" method="_on_timer_2_timeout"]
-[connection signal="pressed" from="Camera/RestartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="Camera/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="body_entered" from="StartCamera" to="Camera" method="_on_start_camera_body_entered"]
 [connection signal="body_entered" from="StartCamera" to="Camera/EnemySpawn" method="_on_start_camera_body_entered"]
 [connection signal="body_entered" from="StartCamera" to="StartCamera" method="_on_body_entered"]
