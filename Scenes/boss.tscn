@@ -28,6 +28,8 @@ collision_layer = 129
 collision_mask = 129
 platform_floor_layers = 4294967041
 script = ExtResource("1_mh6p8")
+max_health = 10
+contact_damage = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1918776961]
 texture_filter = 1
@@ -82,6 +84,7 @@ pitch_scale = 0.75
 [node name="PlayerDetector" type="Area2D" parent="." unique_id=1846021742]
 process_mode = 3
 collision_mask = 3
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=1076869789]
 position = Vector2(-235.76875, -12.927832)
