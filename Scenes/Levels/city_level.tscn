@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://by4h1uares3v8" path="res://Scenes/Obstacles/AC_unit_tall.tscn" id="12_fprmd"]
 [ext_resource type="PackedScene" uid="uid://bh1lpixhd7krv" path="res://Scenes/coin.tscn" id="13_nelw1"]
 [ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="16_ek3yh"]
+[ext_resource type="PackedScene" uid="uid://btkun3pquo48d" path="res://Scenes/boss.tscn" id="17_r835x"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_go45r"]
 shader = ExtResource("5_xsias")
@@ -320,6 +321,9 @@ collision_mask = 19
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/ShopArea" unique_id=2090461622]
 position = Vector2(-50, -270.83643)
 shape = SubResource("RectangleShape2D_ek3yh")
+
+[node name="Boss" parent="." unique_id=773174708 instance=ExtResource("17_r835x")]
+position = Vector2(10695.001, 291)
 
 [connection signal="body_entered" from="Sprite2D/ShopArea" to="." method="_on_shop_area_body_entered"]
 [connection signal="body_exited" from="Sprite2D/ShopArea" to="." method="_on_shop_area_body_exited"]
