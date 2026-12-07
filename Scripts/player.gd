@@ -27,6 +27,7 @@ var _debug_frames := 0
 var can_fall := true
 var _prev_velocity_y := 0.0
 var _carry_speed := 0.0
+var _flash_tween: Tween
 
 signal health_changed(new_health: int)
 signal died
@@ -130,13 +131,19 @@ func take_damage(amount: int) -> void:
 
 func start_invincibility() -> void:
 	invincible = true
-	var flashing:= create_tween().set_loops(int(invincibility_time * 5))
-	flashing.tween_property($AnimatedSprite2D, "modulate:a", 0.6, 0.1)
-	flashing.tween_property($AnimatedSprite2D, "modulate:a", 1.0, 0.1)
+	flash_red()
 	await get_tree().create_timer(invincibility_time).timeout
 	invincible = false
-	$AnimatedSprite2D.modulate.a = 1.0
 	
+func flash_red() -> void:
+	if _flash_tween:
+		_flash_tween.kill()
+	var sprite := $AnimatedSprite2D
+	sprite.modulate = Color(1, 0.2, 0.2)
+	_flash_tween = create_tween()
+	_flash_tween.tween_interval(0.15)
+	_flash_tween.tween_property(sprite, "modulate", Color.WHITE, 0.0)
+
 func update_health_ui() -> void:
 	Events.health_changed.emit(health)
 	
