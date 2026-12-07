@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b6t41pqh44qb7" path="res://Art/[4] City Level/CityPlayerPath2.png" id="2_7py2t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u4n4h"]
-size = Vector2(107, 61)
+size = Vector2(106, 61)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x7k7i"]
 
@@ -20,7 +20,7 @@ scale = Vector2(7.2, 7.2)
 texture = ExtResource("2_7py2t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=566405935]
-position = Vector2(366.5, 677.5)
+position = Vector2(368, 677.5)
 shape = SubResource("RectangleShape2D_u4n4h")
 
 [node name="EnemyJumpMarker" type="StaticBody2D" parent="." unique_id=1821646379]
