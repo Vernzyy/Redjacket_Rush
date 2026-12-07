@@ -15,9 +15,24 @@
 [ext_resource type="PackedScene" uid="uid://e86255ncuqg6" path="res://Scenes/Obstacles/city_gap.tscn" id="11_fprmd"]
 [ext_resource type="PackedScene" uid="uid://by4h1uares3v8" path="res://Scenes/Obstacles/AC_unit_tall.tscn" id="12_fprmd"]
 [ext_resource type="PackedScene" uid="uid://bh1lpixhd7krv" path="res://Scenes/coin.tscn" id="13_nelw1"]
+[ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="16_ek3yh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_go45r"]
 shader = ExtResource("5_xsias")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ek3yh"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 2.0
+content_margin_bottom = 4.0
+bg_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ek3yh"]
+size = Vector2(2316.6772, 1791.6761)
 
 [node name="city_level" type="Node2D" unique_id=852161387]
 script = ExtResource("1_o85i7")
@@ -279,3 +294,32 @@ position = Vector2(1603, 394)
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=2011362311]
 position = Vector2(50, 590)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=258701688]
+z_index = 2
+position = Vector2(585.00006, 568)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("16_ek3yh")
+
+[node name="InteractHint" type="Label" parent="Sprite2D" unique_id=1683183531]
+visible = false
+offset_left = -316.66797
+offset_top = -200.00089
+offset_right = -125.00049
+offset_bottom = 84.999115
+theme_override_font_sizes/font_size = 200
+theme_override_styles/normal = SubResource("StyleBoxFlat_ek3yh")
+text = "E"
+
+[node name="ShopArea" type="Area2D" parent="Sprite2D" unique_id=1082824863]
+position = Vector2(116.66718, -133.33392)
+scale = Vector2(1.0166492, 4.878774)
+collision_layer = 0
+collision_mask = 19
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/ShopArea" unique_id=2090461622]
+position = Vector2(-50, -270.83643)
+shape = SubResource("RectangleShape2D_ek3yh")
+
+[connection signal="body_entered" from="Sprite2D/ShopArea" to="." method="_on_shop_area_body_entered"]
+[connection signal="body_exited" from="Sprite2D/ShopArea" to="." method="_on_shop_area_body_exited"]

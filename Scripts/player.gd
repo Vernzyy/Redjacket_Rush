@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export var max_health: int = 3
 @export var SPEED = 400
-@export var JUMP_VELOCITY = -400.0
+@export var JUMP_VELOCITY = -425.0
 @export var invincibility_time: float = 0.5
 @export var shoot_cooldown: float = 0.25
 @export var bullet_scene: PackedScene = preload("res://Scenes/bullet.tscn")

@@ -48,10 +48,11 @@ func _on_cutscene_trigger_body_entered(body: Node2D) -> void:
 
 
 func _on_shop_area_body_entered(body: Node2D) -> void:
-	print("OSUI KAUPPAAN: ", body.name, " | ryhmät: ", body.get_groups())
-	if body.is_in_group("player") or body.name == "Player":
+	if body.name == "Player" or body.is_in_group("player"):
 		shop_range_changed.emit(true)
+		$Sprite2D/InteractHint.visible = true
 
 func _on_shop_area_body_exited(body: Node2D) -> void:
-	if body.is_in_group("player") or body.name == "Player":
+	if body.name == "Player" or body.is_in_group("player"):
 		shop_range_changed.emit(false)
+		$Sprite2D/InteractHint.visible = false

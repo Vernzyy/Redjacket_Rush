@@ -25,6 +25,17 @@ shader = ExtResource("5_74enq")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dga1k"]
 size = Vector2(353, 338)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pqfdy"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 2.0
+content_margin_bottom = 4.0
+bg_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pqfdy"]
 size = Vector2(2316.6772, 1791.6761)
 
@@ -325,6 +336,16 @@ z_index = 3
 position = Vector2(640, 583)
 scale = Vector2(0.11999947, 0.11999947)
 texture = ExtResource("10_222f6")
+
+[node name="InteractHint" type="Label" parent="Sprite2D" unique_id=468377154]
+visible = false
+offset_left = -316.66797
+offset_top = -200.00089
+offset_right = -125.00049
+offset_bottom = 84.999115
+theme_override_font_sizes/font_size = 200
+theme_override_styles/normal = SubResource("StyleBoxFlat_pqfdy")
+text = "E"
 
 [node name="ShopArea" type="Area2D" parent="Sprite2D" unique_id=1423841202]
 position = Vector2(116.66718, -133.33392)
