@@ -25,6 +25,8 @@ var falling := false
 var _saved_mask := 0
 var _debug_frames := 0
 var can_fall := true
+var _prev_velocity_y := 0.0
+var _carry_speed := 0.0
 
 signal health_changed(new_health: int)
 signal died
@@ -45,6 +47,8 @@ func _physics_process(delta: float) -> void:
 		_debug_frames += 1
 		
 	if falling:
+		velocity.y = max(velocity.y, _carry_speed)
+		_carry_speed = 0.0
 		velocity.y += 980.0 * delta
 		velocity.x = 0.5 * SPEED
 		$AnimatedSprite2D.play("fall")
@@ -61,9 +65,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED
 		facing = sign(direction)
 		$AnimatedSprite2D.flip_h = facing < 0
+		$Muzzle/AnimatedSprite2D.flip_h = facing < 0
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	if not is_on_floor():
+		_prev_velocity_y = velocity.y
 		$AnimatedSprite2D.play("jump")
 		$CollisionStanding.set_deferred("disabled", false)
 		$CollisionCrouching.set_deferred("disabled", true)
@@ -96,6 +102,7 @@ func _physics_process(delta: float) -> void:
 	muzzle.position.x = abs(muzzle.position.x) * facing
 	if Input.is_action_just_pressed("shoot"):
 		shoot()
+	_prev_velocity_y = velocity.y
 	move_and_slide()
 	
 	const MARGIN := 16.0
@@ -148,12 +155,16 @@ func shoot() -> void:
 		return
 	can_shoot = false
 	$AudioStreamPlayer2D.play()
+	$Muzzle/AnimatedSprite2D.show()
+	$Muzzle/AnimatedSprite2D.play()
 	var bullet_instance = bullet_scene.instantiate()
 	bullet_instance.global_position = $Muzzle.global_position
 	bullet_instance.global_rotation = global_rotation
 	bullet_instance.direction = facing
 	get_tree().root.add_child(bullet_instance)
 	await get_tree().create_timer(shoot_cooldown).timeout
+	$Muzzle/AnimatedSprite2D.hide()
+	$Muzzle/AnimatedSprite2D.stop()
 	can_shoot = true
 
 func _on_main_level_changed(level_name: String) -> void:
@@ -166,7 +177,10 @@ func fall_through() -> void:
 	if falling or not can_fall:
 		return
 	falling = true
-	set_deferred("collision_mask", 0)
+	_carry_speed = velocity.y
+	floor_snap_length = 0.0
+	collision_mask = 0
+	print("saved: ", _prev_velocity_y, "  current: ", velocity.y, "  on_floor: ", is_on_floor())
 	
 func _check_off_screen() -> void:
 	if global_position.y > off_screen_death_y:
@@ -176,10 +190,11 @@ func _check_off_screen() -> void:
 func restore_collision() -> void:
 	_debug_frames = 0
 	falling = false
+	_carry_speed = 0.0
 	velocity = Vector2.ZERO
-	set_deferred("collision_mask", _saved_mask)
-	set_physics_process(true)
 	collision_mask = _saved_mask
+	floor_snap_length = 1.0
+	set_physics_process(true)
 
 
 func _on_main_restart() -> void:

@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://ctp8e1glrty5h" path="res://Art/Obstacles/arrow.png" id="1_shlc3"]
 [ext_resource type="Script" uid="uid://oa68n1asd7m4" path="res://Scripts/Obstacles/dart_damage.gd" id="2_321nv"]
 
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_anh8w"]
 radius = 4.0
 height = 22.0
@@ -30,7 +29,7 @@ shape = SubResource("CapsuleShape2D_anh8w")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=367246785]
 collision_layer = 48
-collision_mask = 2
+collision_mask = 128
 script = ExtResource("2_321nv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1057233856]
