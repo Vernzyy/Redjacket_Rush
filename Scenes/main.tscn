@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmjyfvvkqd0ce"]
 
+[ext_resource type="Script" uid="uid://cemdqx36vs1su" path="res://Scripts/main.gd" id="1_b3802"]
 [ext_resource type="PackedScene" uid="uid://dni6178hpjabt" path="res://Scenes/player.tscn" id="1_bo1nx"]
-[ext_resource type="Script" uid="uid://byivhmdqsb60g" path="res://Scenes/setting_menu.gd" id="1_h1bgf"]
 [ext_resource type="PackedScene" uid="uid://cvavmd63w7nrk" path="res://Scenes/floor.tscn" id="2_8gbba"]
 [ext_resource type="Script" uid="uid://bnr5gyyec5u4o" path="res://Scripts/camera.gd" id="3_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://bwwtekmy4xpl4" path="res://Art/UI Buttons/help_button.png" id="3_jkdf5"]
@@ -23,7 +23,7 @@
 size = Vector2(236, 291.5)
 
 [node name="main" type="Node2D" unique_id=1343443844]
-script = ExtResource("1_h1bgf")
+script = ExtResource("1_b3802")
 
 [node name="HUD" parent="." unique_id=994270069 instance=ExtResource("8_344ge")]
 

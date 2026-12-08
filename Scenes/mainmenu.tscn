@@ -110,6 +110,7 @@ texture = ExtResource("8_1nkd0")
 centered = false
 
 [node name="Logo" type="Sprite2D" parent="." unique_id=1288081938]
+visible = false
 z_index = 9
 texture_filter = 1
 position = Vector2(710, 80)
