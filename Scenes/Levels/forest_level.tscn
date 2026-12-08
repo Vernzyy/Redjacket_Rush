@@ -173,6 +173,7 @@ position = Vector2(6376, 600)
 stream = ExtResource("11_yqfqw")
 volume_db = 10.0
 autoplay = true
+bus = &"Music"
 
 [node name="CutsceneTrigger" type="Area2D" parent="." unique_id=424900364]
 z_index = 11

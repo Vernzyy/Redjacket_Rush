@@ -23,6 +23,8 @@ const DesertLevel = preload("res://Scenes/Levels/desert_level.tscn")
 const PyramidLevel = preload("res://Scenes/Levels/pyramid_level.tscn")
 const CityLevel = preload("res://Scenes/Levels/city_level.tscn")
 const ForestDesertCutscene = preload("res://Scenes/forest_desert_cutscene.tscn")
+const PauseMenu = preload("res://Scenes/PauseMenu.tscn")
+const HelpMenu = preload("res://Scenes/helpmenu.tscn")
 const LEVELS := {
 	"desert_debug"		: DesertLevel,
 	"forest_debug"		: ForestLevel,
@@ -37,8 +39,6 @@ const LEVEL_NAMES := {
 	CityLevel			: "city",
 	ForestDesertCutscene: "fd_cutscene"
 }
-const PauseMenu = preload("res://Scenes/PauseMenu.tscn")
-const HelpMenu = preload("res://Scenes/helpmenu.tscn")
 
 signal level_changed(level_name: String)
 signal gun_buffed
@@ -49,7 +49,7 @@ signal hp_buffed(increase: int)
 func _ready() -> void:
 	Events.coin_collected.connect(_on_coin_collected)
 	camera.level_timer_finished.connect(_on_level_timer_finished)
-	switch_to(ForestLevel)
+	switch_to(GameState.checkpoint_level if GameState.checkpoint_level else ForestLevel)
 	Events.dart_requested.connect(_on_dart_requested)
 	if shop_window:
 		shop_window.visible = false
@@ -89,9 +89,10 @@ func switch_to(level: PackedScene, force := false) -> void:
 		current_scene.queue_free()
 	current_level = level
 	current_level_name = LEVEL_NAMES[level]
+	if level != ForestDesertCutscene:  # cutscene isn't a place you can die in
+		GameState.set_checkpoint(level)
 	current_scene = level.instantiate()
 	add_child(current_scene)
-
 	if current_scene.has_signal("pyramid_arrived"):
 		current_scene.pyramid_arrived.connect(_on_pyramid_arrived)
 	if current_scene.has_signal("exit_arrived"):
@@ -107,7 +108,6 @@ func switch_to(level: PackedScene, force := false) -> void:
 		_enter_cutscene()
 	if current_scene.has_signal("shop_range_changed"):
 		current_scene.shop_range_changed.connect(_on_shop_range_changed)
-	
 	if player:
 		player.restore_collision()
 		var spawn := current_scene.get_node_or_null("PlayerSpawn")
@@ -116,7 +116,6 @@ func switch_to(level: PackedScene, force := false) -> void:
 			player.velocity = Vector2.ZERO
 
 	level_changed.emit(LEVEL_NAMES[level])
-	
 	if player:
 		await get_tree().physics_frame
 		await get_tree().physics_frame
@@ -200,12 +199,14 @@ func _on_shop_area_body_exited(body: Node2D) -> void:
 			shop_functioning = false
 
 func _on_restart_button_pressed() -> void:
+	GameState.restore_checkpoint()
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 	
 func _on_game_over_quit_button_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/mainmenu.tscn")
+	GameState.reset()
 	
 func _on_quit_button_pressed() -> void:
 	get_tree().paused = true
