@@ -169,6 +169,39 @@ scale = Vector2(7.2, 7.2)
 texture = ExtResource("7_twjw2")
 centered = false
 
+[node name="Path8" type="StaticBody2D" parent="Background/Path" unique_id=1284258801]
+z_index = 2
+texture_filter = 1
+position = Vector2(7440, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path8" unique_id=934251790]
+position = Vector2(500, 0)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("7_twjw2")
+centered = false
+
+[node name="Path9" type="StaticBody2D" parent="Background/Path" unique_id=555800115]
+z_index = 2
+texture_filter = 1
+position = Vector2(8880, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path9" unique_id=313582813]
+position = Vector2(500, 0)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("7_twjw2")
+centered = false
+
+[node name="Path10" type="StaticBody2D" parent="Background/Path" unique_id=1860539774]
+z_index = 2
+texture_filter = 1
+position = Vector2(10320, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path10" unique_id=1366729913]
+position = Vector2(500, 0)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("7_twjw2")
+centered = false
+
 [node name="Path6" type="StaticBody2D" parent="Background/Path" unique_id=118129358]
 z_index = 2
 texture_filter = 1
