@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://xkwp87om616o"]
+[gd_scene format=3 uid="uid://d0b44mt6o7n05"]
 
 [ext_resource type="Script" uid="uid://dhmogi0028sri" path="res://Scripts/pause_menu.gd" id="1_ey1tb"]
 [ext_resource type="Texture2D" uid="uid://b7glkg7no03du" path="res://Art/UI Buttons/resume_button.png" id="2_ey1tb"]

@@ -20,6 +20,7 @@ config/icon="uid://ciqb02i4ltc1d"
 
 Events="*uid://bypoyvvytv0f1"
 UiSound="*uid://gsm0tdmce8y1"
+GameState="*uid://csoknahmpxtsl"
 
 [display]
 
