@@ -31,6 +31,16 @@ animations = [{
 "loop": 0,
 "name": &"shot",
 "speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"shot2",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"shot3",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtif3"]
@@ -46,7 +56,7 @@ z_index = 4
 position = Vector2(8.000015, -68)
 scale = Vector2(3.828125, 3.828125)
 sprite_frames = SubResource("SpriteFrames_gtif3")
-animation = &"shot"
+animation = &"shot2"
 
 [node name="CactusCollision" type="CollisionPolygon2D" parent="." unique_id=129342067]
 position = Vector2(-45, -40)

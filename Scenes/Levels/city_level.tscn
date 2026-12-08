@@ -252,12 +252,6 @@ position = Vector2(8229, 160)
 [node name="AcUnitTall" parent="Obstacles" unique_id=1450152774 instance=ExtResource("12_fprmd")]
 position = Vector2(1966, -7)
 
-[node name="AcUnitTall2" parent="Obstacles" unique_id=157763856 instance=ExtResource("12_fprmd")]
-position = Vector2(2836, -7)
-
-[node name="AcUnitTall3" parent="Obstacles" unique_id=1683110869 instance=ExtResource("12_fprmd")]
-position = Vector2(5256, -7)
-
 [node name="AcUnitTall4" parent="Obstacles" unique_id=1138016319 instance=ExtResource("12_fprmd")]
 position = Vector2(9266, -7)
 

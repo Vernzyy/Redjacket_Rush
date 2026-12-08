@@ -1,5 +1,6 @@
 extends StaticBody2D
 
+@export var health: int = 3
 @export var damage: int = 1
 
 func _process(_delta: float) -> void:

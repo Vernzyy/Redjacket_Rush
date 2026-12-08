@@ -3,6 +3,10 @@ extends Node2D
 
 @onready var camera: Camera2D =$Camera
 @onready var shop_window = $HUD/ShopUI
+@onready var items = $HUD/ShopUI/Items
+@onready var gunbuff = $HUD/ShopUI/Items/DMGincrease
+@onready var hpbuff = $HUD/ShopUI/Items/HPincrease
+@onready var heal = $HUD/ShopUI/Items/HPrestore
 
 @export var dart_spawn_ahead := 1400.0
 @export var dart_heights: Array[float] = [560.0, 580.0, 600.0]
@@ -10,6 +14,8 @@ extends Node2D
 var current_scene: Node = null
 var current_level: PackedScene = null
 var player_in_shop_range: bool = false
+var shop_functioning = false
+var coins := 20
 
 const Dart = preload("res://Scenes/Obstacles/dart.tscn")
 const ForestLevel = preload("res://Scenes/Levels/forest_level.tscn")
@@ -35,14 +41,20 @@ const PauseMenu = preload("res://Scenes/PauseMenu.tscn")
 const HelpMenu = preload("res://Scenes/helpmenu.tscn")
 
 signal level_changed(level_name: String)
+signal gun_buffed
+signal healed
+signal hp_buffed
 
 
 func _ready() -> void:
+	Events.coin_collected.connect(_on_coin_collected)
 	camera.level_timer_finished.connect(_on_level_timer_finished)
 	switch_to(ForestLevel)
 	Events.dart_requested.connect(_on_dart_requested)
 	if shop_window:
 		shop_window.visible = false
+		items.hide()
+		shop_functioning = false
 	$DeathScreen/GameOverText.visible = false
 	$DeathScreen/RestartButton.visible = false
 	$DeathScreen/QuitButton.visible = false
@@ -56,6 +68,13 @@ func _process(_delta):
 		print("E painettu | alueella: ", player_in_shop_range, " | window: ", shop_window)
 	if player_in_shop_range and Input.is_action_just_pressed("interact") and shop_window:
 		shop_window.visible = not shop_window.visible
+		shop_functioning = true
+		items.show()
+	if not shop_window.visible:
+		items.hide()
+		shop_functioning = false
+	if Input.is_action_just_pressed("pause"):
+		_on_quit_button_pressed()
 
 var current_level_name := ""
 
@@ -164,6 +183,8 @@ func _on_shop_range_changed(in_range: bool) -> void:
 	player_in_shop_range = in_range
 	if not in_range and shop_window:
 		shop_window.visible = false
+		items.hide()
+		shop_functioning = false
 
 func _on_shop_area_body_entered(body: Node2D) -> void:
 	print("ShopArea body_entered: ", body.name)
@@ -175,6 +196,8 @@ func _on_shop_area_body_exited(body: Node2D) -> void:
 		player_in_shop_range = false
 		if shop_window:
 			shop_window.visible = false
+			items.hide()
+			shop_functioning = false
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
@@ -191,3 +214,27 @@ func _on_quit_button_pressed() -> void:
 func _on_help_button_pressed() -> void:
 	get_tree().paused = true
 	add_child(HelpMenu.instantiate())
+
+func _on_gunbuff_button_down() -> void:
+	if shop_functioning and coins > 8:
+		print("gunbuff_pressed")
+		gun_buffed.emit()
+		gunbuff.disabled = true
+		coins - 8
+
+
+func _on_hpbuff_button_down() -> void:
+	if shop_functioning and coins > 5:
+		hp_buffed.emit()
+		hpbuff.disabled = true
+		coins - 5
+
+func _on_heal_button_down() -> void:
+	if shop_functioning and coins > 3:
+		healed.emit()
+		heal.disabled = true
+		coins - 3
+
+func _on_coin_collected(value: int) -> void:
+	coins += value
+	print(coins)
