@@ -46,3 +46,21 @@ texture = ExtResource("2_fccik")
 position = Vector2(269.99994, 130)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_fccik")
+
+[node name="Heart4" type="Sprite2D" parent="." unique_id=795433949]
+visible = false
+position = Vector2(370, 130)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_fccik")
+
+[node name="Heart5" type="Sprite2D" parent="." unique_id=1782476617]
+visible = false
+position = Vector2(470, 130)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_fccik")
+
+[node name="Heart6" type="Sprite2D" parent="." unique_id=698051457]
+visible = false
+position = Vector2(570, 130)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_fccik")

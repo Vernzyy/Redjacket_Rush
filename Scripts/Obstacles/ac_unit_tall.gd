@@ -1,5 +1,7 @@
 extends StaticBody2D
 
+@export var impact_fx: PackedScene
+
 func _ready() -> void:
 	$AnimatedSprite2D.play("default")
 	$AnimatedSprite2D2.play("default")

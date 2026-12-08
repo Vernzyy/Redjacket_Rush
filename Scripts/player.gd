@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var shoot_cooldown: float = 0.25
 @export var bullet_scene: PackedScene = preload("res://Scenes/bullet.tscn")
 @export var off_screen_death_y := 900.0
+@export var impact_fx: PackedScene
 
 @onready var muzzle: Marker2D = $Muzzle
 @onready var standing_hurtbox: Area2D = $HurtboxStanding
@@ -29,6 +30,8 @@ var can_fall := true
 var _prev_velocity_y := 0.0
 var _carry_speed := 0.0
 var _flash_tween: Tween
+var bullet_damage := 1
+
 var current_walk_sound: AudioStream = preload("res://Audio/SFX/WalkGrass.mp3")
 signal health_changed(new_health: int)
 signal died
@@ -177,6 +180,7 @@ func shoot() -> void:
 	$Muzzle/AnimatedSprite2D.show()
 	$Muzzle/AnimatedSprite2D.play()
 	var bullet_instance = bullet_scene.instantiate()
+	bullet_instance.damage = bullet_damage
 	bullet_instance.global_position = $Muzzle.global_position
 	bullet_instance.global_rotation = global_rotation
 	bullet_instance.direction = facing
@@ -187,9 +191,6 @@ func shoot() -> void:
 	can_shoot = true
 
 func _on_main_level_changed(level_name: String) -> void:
-	position.x = 69
-	health = max_health
-	update_health_ui()
 	position.x = 69
 	health = max_health
 	update_health_ui()
@@ -232,6 +233,17 @@ func restore_collision() -> void:
 func _on_main_restart() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	show()
+
+func increase_bullet_damage(amount: int = 1) -> void:
+	bullet_damage += amount
+
+func _on_main_hp_buffed() -> void:
+	max_health += 1
+	health_changed.emit(health)
+
+func _on_main_healed() -> void:
+	health += 2
+	Events.health_changed.emit(health)
 	
 func set_walk_sound(sound: AudioStream) -> void:
 	current_walk_sound = sound

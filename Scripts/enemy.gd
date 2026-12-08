@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var bullet_scene: PackedScene
 @export var max_health: int = 3
 @export var contact_damage: int = 2
+@export var impact_fx: PackedScene
 
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var hitbox: Area2D = $Hitbox

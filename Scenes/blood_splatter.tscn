@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dfpq4xfk3tlii"]
+
+[ext_resource type="Texture2D" uid="uid://b8tlfetj0hbsw" path="res://Art/blood_splatter_simple.png" id="1_0xy4i"]
+[ext_resource type="Script" uid="uid://rygo6rvbvtg0" path="res://Scripts/Obstacles/impact_effects.gd" id="2_w3qln"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3qln"]
+atlas = ExtResource("1_0xy4i")
+region = Rect2(0, 0, 418, 746)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgg7m"]
+atlas = ExtResource("1_0xy4i")
+region = Rect2(418, 0, 418, 746)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvuac"]
+atlas = ExtResource("1_0xy4i")
+region = Rect2(836, 0, 418, 746)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x7k7i"]
+animations = [{
+"frames": [{
+"duration": 0.3,
+"texture": SubResource("AtlasTexture_w3qln")
+}, {
+"duration": 0.3,
+"texture": SubResource("AtlasTexture_pgg7m")
+}, {
+"duration": 0.3,
+"texture": SubResource("AtlasTexture_hvuac")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="BloodSplatter" type="AnimatedSprite2D" unique_id=4029931]
+z_index = 11
+position = Vector2(-40, 0)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_x7k7i")
+script = ExtResource("2_w3qln")

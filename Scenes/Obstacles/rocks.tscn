@@ -4,8 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://du77uxwfjc6ls" path="res://Art/Obstacles/rock formation2.png" id="2_bnx0d"]
 [ext_resource type="Script" uid="uid://bfuih3pouqaq5" path="res://Scripts/Obstacles/rocks_damage.gd" id="3_o33tv"]
 
-
-[node name="Rocks" type="StaticBody2D" unique_id=13297725]
+[node name="Rocks" type="StaticBody2D" unique_id=13297725 groups=["bullet_sound"]]
 z_index = 5
 collision_layer = 69
 script = ExtResource("1_rupba")

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://oxw8qidi31x6"]
+
+[ext_resource type="Texture2D" uid="uid://bxbltb8fvjv42" path="res://Art/Obstacles/cactus_impact_sheet.png" id="1_n07q2"]
+[ext_resource type="Script" uid="uid://rygo6rvbvtg0" path="res://Scripts/Obstacles/impact_effects.gd" id="2_n07q2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2f3h"]
+atlas = ExtResource("1_n07q2")
+region = Rect2(0, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjjf2"]
+atlas = ExtResource("1_n07q2")
+region = Rect2(15, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2dfa"]
+atlas = ExtResource("1_n07q2")
+region = Rect2(30, 0, 15, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x7k7i"]
+animations = [{
+"frames": [{
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_k2f3h")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_mjjf2")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_m2dfa")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="CactusImpact" type="AnimatedSprite2D" unique_id=429201407]
+z_index = 4
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_x7k7i")
+script = ExtResource("2_n07q2")
