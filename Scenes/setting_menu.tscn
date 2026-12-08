@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dtjpgnm3u4jcn" path="res://Art/UI Buttons/quit_button.png" id="5_akdgb"]
 [ext_resource type="Texture2D" uid="uid://k60hc5vadqw0" path="res://Art/UI Buttons/quit_button_pressed.png" id="6_nom30"]
 
-[node name="SettingsMenu" type="Control" unique_id=1406642656]
+[node name="Control" type="Control" unique_id=1406642656]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
