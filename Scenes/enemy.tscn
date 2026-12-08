@@ -65,10 +65,12 @@ position = Vector2(-40, -13)
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=658447915]
 stream = ExtResource("6_ghaa6")
 volume_db = 2.325
+bus = &"Audio"
 
 [node name="Hurtsound" type="AudioStreamPlayer2D" parent="." unique_id=2007684652]
 stream = SubResource("AudioStreamMP3_auwsv")
 volume_db = 1.825
+bus = &"Audio"
 
 [node name="JumpCooldown" type="Timer" parent="." unique_id=1217383415]
 wait_time = 2.0
@@ -78,3 +80,4 @@ one_shot = true
 stream = ExtResource("7_1dp5w")
 volume_db = -10.0
 pitch_scale = 0.75
+bus = &"Audio"
