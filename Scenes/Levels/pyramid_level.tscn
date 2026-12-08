@@ -361,8 +361,9 @@ position = Vector2(1569, 454)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636571441]
 stream = ExtResource("10_h4s16")
-volume_db = 10.0
+volume_db = 8.0
 autoplay = true
+bus = &"Music"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=669949457]
 z_index = 3

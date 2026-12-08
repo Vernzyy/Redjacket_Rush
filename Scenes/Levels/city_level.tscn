@@ -219,8 +219,9 @@ centered = false
 
 [node name="CityLevelMusic" type="AudioStreamPlayer" parent="." unique_id=2113023793]
 stream = ExtResource("9_fprmd")
-volume_db = -15.086
+volume_db = -20.086
 autoplay = true
+bus = &"Music"
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1299341792]
 
