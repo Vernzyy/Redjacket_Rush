@@ -15,7 +15,7 @@ var current_scene: Node = null
 var current_level: PackedScene = null
 var player_in_shop_range: bool = false
 var shop_functioning = false
-var coins := 20
+var coins := 12
 
 const Dart = preload("res://Scenes/Obstacles/dart.tscn")
 const ForestLevel = preload("res://Scenes/Levels/forest_level.tscn")
@@ -43,7 +43,7 @@ const HelpMenu = preload("res://Scenes/helpmenu.tscn")
 signal level_changed(level_name: String)
 signal gun_buffed
 signal healed
-signal hp_buffed
+signal hp_buffed(increase: int)
 
 
 func _ready() -> void:
@@ -217,24 +217,30 @@ func _on_help_button_pressed() -> void:
 
 func _on_gunbuff_button_down() -> void:
 	if shop_functioning and coins > 8:
-		print("gunbuff_pressed")
-		gun_buffed.emit()
 		gunbuff.disabled = true
-		coins - 8
-
+		coins -= 8
+		gun_buffed.emit()
+		$Player.increase_bullet_damage()
 
 func _on_hpbuff_button_down() -> void:
 	if shop_functioning and coins > 5:
-		hp_buffed.emit()
 		hpbuff.disabled = true
-		coins - 5
+		coins -= 5
+		$Player.max_health += 1
+		Events.max_hp_changed.emit($Player.max_health)
 
 func _on_heal_button_down() -> void:
-	if shop_functioning and coins > 3:
-		healed.emit()
+	if shop_functioning and coins > 3 and $Player.health != $Player.max_health:
 		heal.disabled = true
-		coins - 3
+		coins -= 3
+		$Player.health += 2
+		Events.healed.emit($Player.health)
 
 func _on_coin_collected(value: int) -> void:
 	coins += value
 	print(coins)
+
+
+func _on_level_changed(level_name: String) -> void:
+	hpbuff.disabled = false
+	heal.disabled = false

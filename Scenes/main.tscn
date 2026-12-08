@@ -199,6 +199,12 @@ script = ExtResource("16_k12tt")
 position = Vector2(949, 570)
 shape = SubResource("RectangleShape2D_fk1p3")
 
+[connection signal="gun_buffed" from="." to="HUD" method="_on_main_gun_buffed"]
+[connection signal="healed" from="." to="HUD" method="_on_main_healed"]
+[connection signal="healed" from="." to="Player" method="_on_main_healed"]
+[connection signal="hp_buffed" from="." to="HUD" method="_on_main_hp_buffed"]
+[connection signal="hp_buffed" from="." to="Player" method="_on_main_hp_buffed"]
+[connection signal="level_changed" from="." to="." method="_on_level_changed"]
 [connection signal="level_changed" from="." to="Player" method="_on_main_level_changed"]
 [connection signal="level_changed" from="." to="Camera" method="_on_main_level_changed"]
 [connection signal="level_changed" from="." to="Camera/EnemySpawn" method="_on_main_level_changed"]
