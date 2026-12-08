@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://se05xmo81huf"]
+
+[ext_resource type="Texture2D" uid="uid://dtjpgnm3u4jcn" path="res://Art/UI Buttons/quit_button.png" id="5_akdgb"]
+[ext_resource type="Texture2D" uid="uid://k60hc5vadqw0" path="res://Art/UI Buttons/quit_button_pressed.png" id="6_nom30"]
+
+[node name="SettingsMenu" type="Control" unique_id=1406642656]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingWindow" type="Panel" parent="." unique_id=1579114413]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 8.0
+offset_right = 1280.0
+offset_bottom = 733.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingWindow" unique_id=1112771210]
+z_index = 10
+layout_mode = 0
+offset_left = 428.0
+offset_top = 137.0
+offset_right = 888.0
+offset_bottom = 564.0
+
+[node name="Color Blind -nappi" type="TextureButton" parent="SettingWindow/VBoxContainer" unique_id=1611346962]
+layout_mode = 2
+size_flags_vertical = 3
+toggle_mode = true
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Audio-taustakuva" type="TextureRect" parent="SettingWindow/VBoxContainer" unique_id=1096251041]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Audio-liukusäädin" type="HSlider" parent="SettingWindow/VBoxContainer/Audio-taustakuva" unique_id=1921626277]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 360.0
+offset_bottom = 70.0
+size_flags_vertical = 3
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Music-taustakuva" type="TextureRect" parent="SettingWindow/VBoxContainer" unique_id=1104971125]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Music-liukusäädin" type="HSlider" parent="SettingWindow/VBoxContainer/Music-taustakuva" unique_id=1688995982]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 360.0
+offset_bottom = 70.0
+size_flags_vertical = 3
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Quit" type="TextureButton" parent="SettingWindow/VBoxContainer" unique_id=2789154]
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = ExtResource("5_akdgb")
+texture_pressed = ExtResource("6_nom30")
+ignore_texture_size = true
+stretch_mode = 0
