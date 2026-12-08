@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b8mey5n5gihrf"]
+
+[ext_resource type="Texture2D" uid="uid://dlrojqg5o861e" path="res://Art/Obstacles/impact_sheet.png" id="1_8avks"]
+[ext_resource type="Script" uid="uid://rygo6rvbvtg0" path="res://Scripts/Obstacles/impact_effects.gd" id="2_yvgh8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcis2"]
+atlas = ExtResource("1_8avks")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_468w6"]
+atlas = ExtResource("1_8avks")
+region = Rect2(9, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfdbo"]
+atlas = ExtResource("1_8avks")
+region = Rect2(18, 0, 9, 9)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x7k7i"]
+animations = [{
+"frames": [{
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_qcis2")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_468w6")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_mfdbo")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="ImpactEffects" type="AnimatedSprite2D" unique_id=215376827]
+z_index = 4
+texture_filter = 1
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_x7k7i")
+script = ExtResource("2_yvgh8")
