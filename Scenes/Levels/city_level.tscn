@@ -41,7 +41,7 @@ script = ExtResource("1_o85i7")
 enemy_frames = ExtResource("2_ieg7i")
 
 [node name="Moon" type="Parallax2D" parent="." unique_id=1958646275]
-z_index = 1
+z_index = 5
 scroll_scale = Vector2(-0.05, -0.05)
 
 [node name="Sprite2D" type="Sprite2D" parent="Moon" unique_id=1277875895]
@@ -52,6 +52,7 @@ texture = ExtResource("2_ucha5")
 
 [node name="Cloud" type="Parallax2D" parent="." unique_id=440791300]
 visible = false
+z_index = 6
 repeat_size = Vector2(720, 0)
 repeat_times = 3
 
@@ -62,6 +63,7 @@ scale = Vector2(7.2, 7.2)
 texture = ExtResource("4_5gt1v")
 
 [node name="BackgroundBack" type="Parallax2D" parent="." unique_id=1539982394]
+z_index = 1
 scroll_scale = Vector2(0, 0)
 repeat_size = Vector2(720, 0)
 repeat_times = 3
@@ -75,7 +77,7 @@ texture = ExtResource("6_ucha5")
 centered = false
 
 [node name="BackgroundMid" type="Parallax2D" parent="." unique_id=622941506]
-z_index = 1
+z_index = 2
 texture_filter = 1
 scroll_scale = Vector2(0.5, 0.5)
 repeat_size = Vector2(720, 0)
@@ -87,7 +89,7 @@ texture = ExtResource("7_5gt1v")
 centered = false
 
 [node name="BackgroundFront" type="Parallax2D" parent="." unique_id=368677738]
-z_index = 1
+z_index = 3
 texture_filter = 1
 scroll_scale = Vector2(0.75, 0.75)
 repeat_size = Vector2(720, 0)
@@ -99,6 +101,7 @@ texture = ExtResource("8_xsias")
 centered = false
 
 [node name="RooftopEntrance" type="Node2D" parent="." unique_id=420583278]
+z_index = 4
 
 [node name="Entrance" type="Sprite2D" parent="RooftopEntrance" unique_id=1408574991]
 z_index = 5
@@ -123,9 +126,10 @@ wait_time = 2.0
 autostart = true
 
 [node name="Path" type="Node2D" parent="." unique_id=33387233]
+z_index = 5
 
 [node name="Path" type="StaticBody2D" parent="Path" unique_id=1546109788]
-z_index = 1
+z_index = 5
 texture_filter = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Path/Path" unique_id=241690811]
@@ -134,7 +138,7 @@ texture = ExtResource("8_qic1k")
 centered = false
 
 [node name="Path2" type="StaticBody2D" parent="Path" unique_id=1081618314]
-z_index = 1
+z_index = 5
 texture_filter = 1
 position = Vector2(720, 0)
 
@@ -144,7 +148,7 @@ texture = ExtResource("8_qic1k")
 centered = false
 
 [node name="Path3" type="StaticBody2D" parent="Path" unique_id=1695816496]
-z_index = 1
+z_index = 5
 texture_filter = 1
 position = Vector2(2160, 0)
 
@@ -154,7 +158,7 @@ texture = ExtResource("8_qic1k")
 centered = false
 
 [node name="Path4" type="StaticBody2D" parent="Path" unique_id=293022164]
-z_index = 1
+z_index = 5
 texture_filter = 1
 position = Vector2(3600, 0)
 
@@ -164,7 +168,7 @@ texture = ExtResource("8_qic1k")
 centered = false
 
 [node name="Path5" type="StaticBody2D" parent="Path" unique_id=1629476912]
-z_index = 1
+z_index = 5
 texture_filter = 1
 position = Vector2(5040, 0)
 
@@ -174,7 +178,7 @@ texture = ExtResource("8_qic1k")
 centered = false
 
 [node name="Path6" type="StaticBody2D" parent="Path" unique_id=1165279518]
-z_index = 1
+z_index = 5
 texture_filter = 1
 position = Vector2(6480, 0)
 
@@ -184,7 +188,7 @@ texture = ExtResource("8_qic1k")
 centered = false
 
 [node name="Path7" type="StaticBody2D" parent="Path" unique_id=1032810376]
-z_index = 1
+z_index = 5
 texture_filter = 1
 position = Vector2(7920, 0)
 
@@ -194,7 +198,7 @@ texture = ExtResource("8_qic1k")
 centered = false
 
 [node name="Path8" type="StaticBody2D" parent="Path" unique_id=802781826]
-z_index = 1
+z_index = 5
 texture_filter = 1
 position = Vector2(9360, 0)
 
@@ -204,7 +208,7 @@ texture = ExtResource("8_qic1k")
 centered = false
 
 [node name="Path11" type="StaticBody2D" parent="Path" unique_id=596585532]
-z_index = 1
+z_index = 5
 texture_filter = 1
 position = Vector2(8640, 0)
 
@@ -214,7 +218,7 @@ texture = ExtResource("8_qic1k")
 centered = false
 
 [node name="Path9" type="StaticBody2D" parent="Path" unique_id=2036279630]
-z_index = 1
+z_index = 5
 texture_filter = 1
 position = Vector2(10800, 0)
 
@@ -225,7 +229,7 @@ texture = ExtResource("8_qic1k")
 centered = false
 
 [node name="Path10" type="StaticBody2D" parent="Path" unique_id=1982558833]
-z_index = 1
+z_index = 5
 texture_filter = 1
 position = Vector2(-715, 0)
 
@@ -315,7 +319,7 @@ position = Vector2(1603, 394)
 position = Vector2(50, 590)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=258701688]
-z_index = 2
+z_index = 4
 position = Vector2(585.00006, 568)
 scale = Vector2(0.12, 0.12)
 texture = ExtResource("16_ek3yh")

@@ -204,6 +204,7 @@ texture = ExtResource("3_vprrx")
 centered = false
 
 [node name="Transition" type="Node2D" parent="Background" unique_id=2141702844]
+visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Transition" unique_id=816544310]
 z_index = 6

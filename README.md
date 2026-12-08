@@ -1,8 +1,7 @@
 # Redjacket Rush
-![logo](https://github.com/Vernzyy/gd-test/blob/joninbranch/Art/sro.png)
+![logo](https://github.com/Vernzyy/gd-test/blob/Art/logo_updated.png)
 
-This game is still WIP so expect bugs or unfinished features.
-To run the game, simply launch the executable file.
+The game is still in early access. More content to be added.
 Game works on Windows and Linux
 
 ### Controls:
@@ -13,8 +12,11 @@ Game works on Windows and Linux
 | jump       | W       |    up arrow |
 | crouch     | S       |  down arrow |
 | shoot      | Space   |             |
+| interact   | E       |             |
 
 ### Instructions:
+To run the game. Simply launch the executable.
 Use the controls to dodge obstacles and shoot enemies. Do not let your health run out and try to complete all 4 levels.
+Each level has different obstacles and hazards. It is up to the player to find out what each of them does.
 
 If you have any questions, you can email, dm, or personally ask us if you happen to run into us

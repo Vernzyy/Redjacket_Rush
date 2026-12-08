@@ -13,6 +13,7 @@ var facing := -1
 var health: int
 var can_jump := true
 var dead := false
+var _flash_tween: Tween
 
 const SPEED = 160
 const JUMP_VELOCITY = -600
@@ -26,6 +27,7 @@ func _ready() -> void:
 	_apply_skin()
 	process_mode = Node.PROCESS_MODE_DISABLED
 	$AnimatedSprite2D.play("walk")
+	$Stomping.play()
 	health = max_health
 	hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 	hitbox.body_entered.connect(_on_hitbox_body_entered)
@@ -59,11 +61,20 @@ func _process(_delta: float) -> void:
 func take_damage(amount: int) -> void:
 	health = max(health - amount, 0)
 	health_changed.emit(health)
+	flash_red()
 	if hurt_sound:
 		hurt_sound.play()
 	if health == 0:
 		enemy_die()
 		
+func flash_red() -> void:
+	if _flash_tween:
+		_flash_tween.kill()
+	var sprite := $AnimatedSprite2D
+	sprite.modulate = Color(1, 0.2, 0.2)
+	_flash_tween = create_tween()
+	_flash_tween.tween_interval(0.15)
+	_flash_tween.tween_property(sprite, "modulate", Color.WHITE, 0.0)
 
 func enemy_die() -> void:
 	if dead:
