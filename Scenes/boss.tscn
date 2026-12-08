@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://djk1laudutl30" path="res://Scripts/enemy_hitbox.gd" id="4_odcco"]
 [ext_resource type="AudioStream" uid="uid://dpfcs0ohfugq6" path="res://Audio/SFX/Ampumisääni.wav" id="5_q76ad"]
 [ext_resource type="AudioStream" uid="uid://fkrawbmejcbd" path="res://Audio/SFX/Osamu2.wav" id="6_nuv35"]
+[ext_resource type="AudioStream" uid="uid://csc6arj08njal" path="res://Audio/SFX/boss_stomp.mp3" id="7_qtle2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gtif3"]
 radius = 19.0
@@ -79,7 +80,13 @@ one_shot = true
 [node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=192181196]
 stream = ExtResource("6_nuv35")
 volume_db = -10.0
-pitch_scale = 0.75
+pitch_scale = 0.6
+
+[node name="Stomping" type="AudioStreamPlayer2D" parent="." unique_id=1189063067]
+position = Vector2(0, 60)
+stream = ExtResource("7_qtle2")
+volume_db = 21.084
+parameters/looping = true
 
 [node name="PlayerDetector" type="Area2D" parent="." unique_id=1846021742]
 process_mode = 3
