@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmjyfvvkqd0ce"]
 
 [ext_resource type="PackedScene" uid="uid://dni6178hpjabt" path="res://Scenes/player.tscn" id="1_bo1nx"]
-[ext_resource type="Script" uid="uid://cemdqx36vs1su" path="res://Scripts/main.gd" id="1_hptm8"]
+[ext_resource type="Script" uid="uid://byivhmdqsb60g" path="res://Scenes/setting_menu.gd" id="1_h1bgf"]
 [ext_resource type="PackedScene" uid="uid://cvavmd63w7nrk" path="res://Scenes/floor.tscn" id="2_8gbba"]
 [ext_resource type="Script" uid="uid://bnr5gyyec5u4o" path="res://Scripts/camera.gd" id="3_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://bwwtekmy4xpl4" path="res://Art/UI Buttons/help_button.png" id="3_jkdf5"]
@@ -17,12 +17,13 @@
 [ext_resource type="Texture2D" uid="uid://vmy6hjk72kdq" path="res://Art/UI Buttons/restart_button.png" id="15_k12tt"]
 [ext_resource type="Texture2D" uid="uid://de7e452fsggds" path="res://Art/UI Buttons/restart_button_pressed.png" id="16_h1bgf"]
 [ext_resource type="Script" uid="uid://dx6j4ruuncqik" path="res://Scripts/start_camera.gd" id="16_k12tt"]
+[ext_resource type="PackedScene" uid="uid://dcfeo68rp7ju" path="res://Scenes/setting_menu.tscn" id="18_b3802"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fk1p3"]
 size = Vector2(236, 291.5)
 
 [node name="main" type="Node2D" unique_id=1343443844]
-script = ExtResource("1_hptm8")
+script = ExtResource("1_h1bgf")
 
 [node name="HUD" parent="." unique_id=994270069 instance=ExtResource("8_344ge")]
 
@@ -147,10 +148,9 @@ script = ExtResource("16_k12tt")
 position = Vector2(949, 570)
 shape = SubResource("RectangleShape2D_fk1p3")
 
-[connection signal="level_changed" from="." to="Player" method="_on_main_level_changed"]
-[connection signal="level_changed" from="." to="Camera" method="_on_main_level_changed"]
-[connection signal="level_changed" from="." to="Camera/EnemySpawn" method="_on_main_level_changed"]
-[connection signal="level_changed" from="." to="StartCamera" method="_on_main_level_changed"]
+[node name="Control" parent="." unique_id=1406642656 instance=ExtResource("18_b3802")]
+visible = false
+
 [connection signal="pressed" from="HUD/HelpButton" to="." method="_on_help_button_pressed"]
 [connection signal="pressed" from="HUD/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="DeathScreen/RestartButton" to="." method="_on_restart_button_pressed"]
