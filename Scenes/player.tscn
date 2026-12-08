@@ -3,7 +3,31 @@
 [ext_resource type="Script" uid="uid://bwdqh4oltv4jl" path="res://Scripts/player.gd" id="1_fkybt"]
 [ext_resource type="Texture2D" uid="uid://dwpvda868d48w" path="res://Art/PlayerSpriteSheet.webp" id="2_cvnsp"]
 [ext_resource type="AudioStream" uid="uid://dpfcs0ohfugq6" path="res://Audio/SFX/Ampumisääni.wav" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://dbdb3lpy7uivf" path="res://Art/muzzle_flash_sheet.png" id="3_fkybt"]
 [ext_resource type="AudioStream" uid="uid://fkrawbmejcbd" path="res://Audio/SFX/Osamu2.wav" id="4_vgqql"]
+[ext_resource type="AudioStream" uid="uid://m8og228480gj" path="res://Audio/SFX/WalkGrass.mp3" id="6_x3wgy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqcod"]
+atlas = ExtResource("3_fkybt")
+region = Rect2(12, 0, 12, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs7ks"]
+atlas = ExtResource("3_fkybt")
+region = Rect2(30, 0, 5, 9)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x7k7i"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_qqcod")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_fs7ks")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
 atlas = ExtResource("2_cvnsp")
@@ -153,9 +177,19 @@ radius = 19.0
 height = 94.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1347578906 groups=["player"]]
+z_index = 1
 collision_layer = 3
 collision_mask = 17
 script = ExtResource("1_fkybt")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=89241970]
+position = Vector2(52, -11)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Muzzle" unique_id=546995968]
+visible = false
+position = Vector2(-2, 0)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_x7k7i")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1767237859]
 texture_filter = 1
@@ -175,7 +209,7 @@ shape = SubResource("CapsuleShape2D_cvnsp")
 disabled = true
 
 [node name="HurtboxStanding" type="Area2D" parent="." unique_id=170184606 groups=["player"]]
-collision_layer = 2
+collision_layer = 130
 collision_mask = 24
 
 [node name="HurtboxShape" type="CollisionShape2D" parent="HurtboxStanding" unique_id=1902874299]
@@ -184,7 +218,7 @@ shape = SubResource("CapsuleShape2D_sfgjk")
 debug_color = Color(0.97939974, 0, 0.39222088, 0.41960785)
 
 [node name="HurtboxCrouching" type="Area2D" parent="." unique_id=1013395072 groups=["player"]]
-collision_layer = 2
+collision_layer = 130
 collision_mask = 24
 
 [node name="HurtboxShape" type="CollisionShape2D" parent="HurtboxCrouching" unique_id=677976201]
@@ -192,15 +226,19 @@ position = Vector2(0, 17)
 shape = SubResource("CapsuleShape2D_ivv4a")
 debug_color = Color(0.96104735, 0, 0.5153212, 0.41960785)
 
-[node name="Muzzle" type="Marker2D" parent="." unique_id=89241970]
-position = Vector2(52, -11)
-
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2025606909]
 stream = ExtResource("3_6t5aa")
 volume_db = 1.825
+bus = &"Audio"
 
 [node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=394258454]
 stream = ExtResource("4_vgqql")
 volume_db = -5.0
+bus = &"Audio"
+
+[node name="WalkSound" type="AudioStreamPlayer2D" parent="." unique_id=1203643792]
+stream = ExtResource("6_x3wgy")
+volume_db = 5.0
+bus = &"Audio"
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

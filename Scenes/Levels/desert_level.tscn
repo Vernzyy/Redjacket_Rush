@@ -296,8 +296,9 @@ position = Vector2(1991, 445)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=636571441]
 stream = ExtResource("25_tudma")
-volume_db = 10.0
+volume_db = 8.0
 autoplay = true
+bus = &"Music"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1871518011]
 z_index = 3

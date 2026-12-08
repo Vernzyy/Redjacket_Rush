@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://7jtmqp521nq8" path="res://Art/UI Buttons/settings_button_pressed.png" id="4_gqxqw"]
 [ext_resource type="Texture2D" uid="uid://dtjpgnm3u4jcn" path="res://Art/UI Buttons/quit_button.png" id="4_yxrls"]
 [ext_resource type="Texture2D" uid="uid://k60hc5vadqw0" path="res://Art/UI Buttons/quit_button_pressed.png" id="5_siy43"]
+[ext_resource type="PackedScene" uid="uid://24xabbik170o" path="res://Scenes/settings_menu.tscn" id="8_lptsj"]
 
 [node name="Control" type="CanvasLayer" unique_id=1059074821]
 process_mode = 3
@@ -69,3 +70,8 @@ texture_normal = ExtResource("4_yxrls")
 texture_hover = ExtResource("5_siy43")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="SettingsMenu" parent="." unique_id=457488589 instance=ExtResource("8_lptsj")]
+visible = false
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/SettingButton" to="." method="_on_setting_button_pressed"]

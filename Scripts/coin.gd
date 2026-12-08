@@ -13,6 +13,10 @@ func _on_body_entered(body: Node2D) -> void:
 	if collected:
 		return
 	if body.is_in_group("player"):
+		$Sprite2D.hide()
+		$AnimatedSprite2D.show()
+		$AnimatedSprite2D.play()
 		collected = true
 		Events.coin_collected.emit(value)
+		await $AnimatedSprite2D.animation_finished
 		queue_free()

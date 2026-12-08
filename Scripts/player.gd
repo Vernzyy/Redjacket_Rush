@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var standing_hurtbox: Area2D = $HurtboxStanding
 @onready var crouching_hurtbox: Area2D = $HurtboxCrouching
 @onready var hurt_sound = $HurtSound
+@onready var walk_sound: AudioStreamPlayer2D = $WalkSound
 
 var can_shoot: bool = true
 var muzzle_standing_y: float
@@ -25,7 +26,10 @@ var falling := false
 var _saved_mask := 0
 var _debug_frames := 0
 var can_fall := true
-
+var _prev_velocity_y := 0.0
+var _carry_speed := 0.0
+var _flash_tween: Tween
+var current_walk_sound: AudioStream = preload("res://Audio/SFX/WalkGrass.mp3")
 signal health_changed(new_health: int)
 signal died
 signal health_1
@@ -44,7 +48,12 @@ func _physics_process(delta: float) -> void:
 	if _debug_frames < 120:
 		_debug_frames += 1
 		
+		
+	
+		
 	if falling:
+		velocity.y = max(velocity.y, _carry_speed)
+		_carry_speed = 0.0
 		velocity.y += 980.0 * delta
 		velocity.x = 0.5 * SPEED
 		$AnimatedSprite2D.play("fall")
@@ -61,9 +70,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED
 		facing = sign(direction)
 		$AnimatedSprite2D.flip_h = facing < 0
+		$Muzzle/AnimatedSprite2D.flip_h = facing < 0
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	if not is_on_floor():
+		_prev_velocity_y = velocity.y
 		$AnimatedSprite2D.play("jump")
 		$CollisionStanding.set_deferred("disabled", false)
 		$CollisionCrouching.set_deferred("disabled", true)
@@ -96,7 +107,16 @@ func _physics_process(delta: float) -> void:
 	muzzle.position.x = abs(muzzle.position.x) * facing
 	if Input.is_action_just_pressed("shoot"):
 		shoot()
+	_prev_velocity_y = velocity.y
 	move_and_slide()
+	if is_on_floor() and abs(velocity.x) > 10.0:
+		if walk_sound.stream != current_walk_sound:
+			walk_sound.stream = current_walk_sound
+		if not walk_sound.playing:
+			walk_sound.play()
+	else:
+		if walk_sound.playing:
+			walk_sound.stop()
 	
 	const MARGIN := 16.0
 	var cam := get_viewport().get_camera_2d()
@@ -123,13 +143,19 @@ func take_damage(amount: int) -> void:
 
 func start_invincibility() -> void:
 	invincible = true
-	var flashing:= create_tween().set_loops(int(invincibility_time * 5))
-	flashing.tween_property($AnimatedSprite2D, "modulate:a", 0.6, 0.1)
-	flashing.tween_property($AnimatedSprite2D, "modulate:a", 1.0, 0.1)
+	flash_red()
 	await get_tree().create_timer(invincibility_time).timeout
 	invincible = false
-	$AnimatedSprite2D.modulate.a = 1.0
 	
+func flash_red() -> void:
+	if _flash_tween:
+		_flash_tween.kill()
+	var sprite := $AnimatedSprite2D
+	sprite.modulate = Color(1, 0.2, 0.2)
+	_flash_tween = create_tween()
+	_flash_tween.tween_interval(0.15)
+	_flash_tween.tween_property(sprite, "modulate", Color.WHITE, 0.0)
+
 func update_health_ui() -> void:
 	Events.health_changed.emit(health)
 	
@@ -148,25 +174,45 @@ func shoot() -> void:
 		return
 	can_shoot = false
 	$AudioStreamPlayer2D.play()
+	$Muzzle/AnimatedSprite2D.show()
+	$Muzzle/AnimatedSprite2D.play()
 	var bullet_instance = bullet_scene.instantiate()
 	bullet_instance.global_position = $Muzzle.global_position
 	bullet_instance.global_rotation = global_rotation
 	bullet_instance.direction = facing
 	get_tree().root.add_child(bullet_instance)
 	await get_tree().create_timer(shoot_cooldown).timeout
+	$Muzzle/AnimatedSprite2D.hide()
+	$Muzzle/AnimatedSprite2D.stop()
 	can_shoot = true
 
 func _on_main_level_changed(level_name: String) -> void:
 	position.x = 69
 	health = max_health
 	update_health_ui()
+	position.x = 69
+	health = max_health
+	update_health_ui()
+
+	if "desert" in level_name.to_lower():
+		set_walk_sound(preload("res://Audio/SFX/SandWalk.mp3"))
+	elif "city" in level_name.to_lower():
+		set_walk_sound(preload("res://Audio/SFX/WalkConcrete.mp3"))
+	elif "pyramid" in level_name.to_lower():
+		set_walk_sound(preload("res://Audio/SFX/WalkPyramid.mp3"))
+	else:
+		set_walk_sound(preload("res://Audio/SFX/WalkGrass.mp3"))
+	
 
 func fall_through() -> void:
 	print_stack()
 	if falling or not can_fall:
 		return
 	falling = true
-	set_deferred("collision_mask", 0)
+	_carry_speed = velocity.y
+	floor_snap_length = 0.0
+	collision_mask = 0
+	print("saved: ", _prev_velocity_y, "  current: ", velocity.y, "  on_floor: ", is_on_floor())
 	
 func _check_off_screen() -> void:
 	if global_position.y > off_screen_death_y:
@@ -176,12 +222,17 @@ func _check_off_screen() -> void:
 func restore_collision() -> void:
 	_debug_frames = 0
 	falling = false
+	_carry_speed = 0.0
 	velocity = Vector2.ZERO
-	set_deferred("collision_mask", _saved_mask)
-	set_physics_process(true)
 	collision_mask = _saved_mask
+	floor_snap_length = 1.0
+	set_physics_process(true)
 
 
 func _on_main_restart() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	show()
+	
+func set_walk_sound(sound: AudioStream) -> void:
+	current_walk_sound = sound
+	walk_sound.stream = sound
