@@ -20,6 +20,7 @@ const JUMP_COOLDOWN := 2.0
 
 signal health_changed(new_health: int)
 signal enemy_died
+signal boss_died
 
 func _ready() -> void:
 	_apply_skin()
@@ -69,6 +70,7 @@ func enemy_die() -> void:
 		return
 	dead = true
 	enemy_died.emit()
+	boss_died.emit()
 	print("Enemy dead")
 	hide()
 	set_physics_process(false)

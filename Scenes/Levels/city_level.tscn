@@ -182,12 +182,23 @@ scale = Vector2(7.2, 7.2)
 texture = ExtResource("8_qic1k")
 centered = false
 
+[node name="Path11" type="StaticBody2D" parent="Path" unique_id=596585532]
+z_index = 1
+texture_filter = 1
+position = Vector2(8640, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Path/Path11" unique_id=874285606]
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("8_qic1k")
+centered = false
+
 [node name="Path9" type="StaticBody2D" parent="Path" unique_id=2036279630]
 z_index = 1
 texture_filter = 1
 position = Vector2(10800, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Path/Path9" unique_id=85773677]
+position = Vector2(-726, 0)
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("8_qic1k")
 centered = false
@@ -231,23 +242,11 @@ position = Vector2(5760, 0)
 [node name="CityGap5" parent="Obstacles" unique_id=247162707 instance=ExtResource("11_fprmd")]
 position = Vector2(7200, 0)
 
-[node name="CityGap6" parent="Obstacles" unique_id=1557447803 instance=ExtResource("11_fprmd")]
-position = Vector2(8640, 0)
-
-[node name="CityGap7" parent="Obstacles" unique_id=1624307453 instance=ExtResource("11_fprmd")]
-position = Vector2(10080, 0)
-
-[node name="CityGap8" parent="Obstacles" unique_id=1515435741 instance=ExtResource("11_fprmd")]
-position = Vector2(11520, 0)
-
 [node name="AcUnitShort2" parent="Obstacles" unique_id=1729278988 instance=ExtResource("10_0o2yr")]
 position = Vector2(1404, 160)
 
 [node name="AcUnitShort3" parent="Obstacles" unique_id=215056526 instance=ExtResource("10_0o2yr")]
 position = Vector2(4399, 160)
-
-[node name="AcUnitShort4" parent="Obstacles" unique_id=1135001953 instance=ExtResource("10_0o2yr")]
-position = Vector2(8229, 160)
 
 [node name="AcUnitTall" parent="Obstacles" unique_id=1450152774 instance=ExtResource("12_fprmd")]
 position = Vector2(1966, -7)
@@ -257,9 +256,6 @@ position = Vector2(2836, -7)
 
 [node name="AcUnitTall3" parent="Obstacles" unique_id=1683110869 instance=ExtResource("12_fprmd")]
 position = Vector2(5256, -7)
-
-[node name="AcUnitTall4" parent="Obstacles" unique_id=1138016319 instance=ExtResource("12_fprmd")]
-position = Vector2(9266, -7)
 
 [node name="Coins" type="Node2D" parent="." unique_id=334699629]
 
