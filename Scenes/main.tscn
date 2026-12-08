@@ -27,7 +27,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fk1p3"]
 size = Vector2(236, 291.5)
 
-[node name="main" type="Node2D" unique_id=1343443844]
+[node name="main" type="Node2D" unique_id=1343443844 groups=["main"]]
 script = ExtResource("1_hptm8")
 
 [node name="HUD" parent="." unique_id=994270069 instance=ExtResource("8_344ge")]

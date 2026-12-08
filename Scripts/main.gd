@@ -15,7 +15,7 @@ var current_scene: Node = null
 var current_level: PackedScene = null
 var player_in_shop_range: bool = false
 var shop_functioning = false
-var coins := 12
+var coins := 0
 
 const Dart = preload("res://Scenes/Obstacles/dart.tscn")
 const ForestLevel = preload("res://Scenes/Levels/forest_level.tscn")
@@ -43,10 +43,13 @@ const LEVEL_NAMES := {
 signal level_changed(level_name: String)
 signal gun_buffed
 signal healed
-signal hp_buffed(increase: int)
+signal hp_buffed
 
 
 func _ready() -> void:
+	gun_buffed.connect(GameState.gun_buff_bought)
+	hp_buffed.connect(GameState.hp_buff_bought)
+	healed.connect(GameState.heal_bought)
 	Events.coin_collected.connect(_on_coin_collected)
 	camera.level_timer_finished.connect(_on_level_timer_finished)
 	switch_to(GameState.checkpoint_level if GameState.checkpoint_level else ForestLevel)
@@ -229,6 +232,8 @@ func _on_hpbuff_button_down() -> void:
 		coins -= 5
 		$Player.max_health += 1
 		Events.max_hp_changed.emit($Player.max_health)
+		hp_buffed.emit()
+		
 
 func _on_heal_button_down() -> void:
 	if shop_functioning and coins > 3 and $Player.health != $Player.max_health:
@@ -236,6 +241,7 @@ func _on_heal_button_down() -> void:
 		coins -= 3
 		$Player.health += 2
 		Events.healed.emit($Player.health)
+		healed.emit()
 
 func _on_coin_collected(value: int) -> void:
 	coins += value

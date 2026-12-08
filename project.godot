@@ -46,6 +46,7 @@ folder_colors={
 player=""
 bullet=""
 bullet_sound=""
+main=""
 
 [input]
 

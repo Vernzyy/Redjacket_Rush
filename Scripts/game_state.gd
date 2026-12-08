@@ -13,6 +13,18 @@ func add_coins(value: int) -> void:
 	coins += value
 	coins_changed.emit(coins)
 
+func gun_buff_bought() -> void:
+	coins -= 8
+	coins_changed.emit(coins)
+
+func hp_buff_bought() -> void:
+	coins -= 5
+	coins_changed.emit(coins)
+
+func heal_bought() -> void:
+	coins -= 3
+	coins_changed.emit(coins)
+
 func set_checkpoint(level: PackedScene) -> void:
 	checkpoint_level = level
 	checkpoint_coins = coins
