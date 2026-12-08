@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cpisxnebyqs0g" path="res://Art/kauppa_sydän.png" id="8_b3802"]
 [ext_resource type="Texture2D" uid="uid://bxc7p10qhl704" path="res://Art/kauppa_sieni.png" id="9_fevyy"]
 [ext_resource type="Texture2D" uid="uid://cw4nui6i8kkde" path="res://Art/kauppa_sydän_myyty.png" id="9_gt3je"]
+[ext_resource type="Texture2D" uid="uid://cukdxg8ko6jca" path="res://Art/coin.png" id="10_3pmx8"]
 [ext_resource type="SpriteFrames" uid="uid://gk13dilebiom" path="res://Art/enemyforestframes.tres" id="10_6iyac"]
 [ext_resource type="Texture2D" uid="uid://rnmcr7ouh4hk" path="res://Art/kauppa_sieni_myyty.png" id="11_3pmx8"]
 [ext_resource type="SpriteFrames" uid="uid://d28wjopxp2nmb" path="res://Art/enemydesertframes.tres" id="11_fdnlq"]
@@ -23,6 +24,15 @@
 [ext_resource type="Texture2D" uid="uid://vmy6hjk72kdq" path="res://Art/UI Buttons/restart_button.png" id="15_k12tt"]
 [ext_resource type="Texture2D" uid="uid://de7e452fsggds" path="res://Art/UI Buttons/restart_button_pressed.png" id="16_h1bgf"]
 [ext_resource type="Script" uid="uid://dx6j4ruuncqik" path="res://Scripts/start_camera.gd" id="16_k12tt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gw272"]
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_x7k7i"]
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_gu03e"]
+font_size = 35
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fk1p3"]
 size = Vector2(236, 291.5)
@@ -90,6 +100,19 @@ texture_disabled = ExtResource("9_gt3je")
 ignore_texture_size = true
 stretch_mode = 0
 
+[node name="Sprite2D" type="Sprite2D" parent="HUD/ShopUI/Items/HPrestore" unique_id=132716277]
+position = Vector2(110, -23)
+texture = ExtResource("10_3pmx8")
+
+[node name="Label" type="Label" parent="HUD/ShopUI/Items/HPrestore" unique_id=304991438]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(35, -41)
+text = "3"
+label_settings = SubResource("LabelSettings_gw272")
+
 [node name="HPincrease" type="TextureButton" parent="HUD/ShopUI/Items" unique_id=1843166186]
 offset_left = 591.0
 offset_top = 494.0
@@ -100,6 +123,20 @@ texture_normal = ExtResource("9_fevyy")
 texture_disabled = ExtResource("11_3pmx8")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="HUD/ShopUI/Items/HPincrease" unique_id=2107772997]
+position = Vector2(100, -40)
+texture = ExtResource("10_3pmx8")
+
+[node name="Label" type="Label" parent="HUD/ShopUI/Items/HPincrease" unique_id=610755324]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, -58)
+text = "5"
+label_settings = SubResource("LabelSettings_x7k7i")
 
 [node name="DMGincrease" type="TextureButton" parent="HUD/ShopUI/Items" unique_id=841365911]
 anchors_preset = -1
@@ -116,6 +153,19 @@ texture_normal = ExtResource("12_u50mg")
 texture_disabled = ExtResource("13_cbgmd")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="HUD/ShopUI/Items/DMGincrease" unique_id=1458815527]
+position = Vector2(110, -38)
+texture = ExtResource("10_3pmx8")
+
+[node name="Label" type="Label" parent="HUD/ShopUI/Items/DMGincrease" unique_id=1508335282]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(35, -58)
+text = "8"
+label_settings = SubResource("LabelSettings_gu03e")
 
 [node name="DeathScreen" type="CanvasLayer" parent="." unique_id=1807103611]
 process_mode = 3

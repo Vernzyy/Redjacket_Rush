@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://dni6178hpjabt"]
 
 [ext_resource type="Script" uid="uid://bwdqh4oltv4jl" path="res://Scripts/player.gd" id="1_fkybt"]
-[ext_resource type="Texture2D" uid="uid://dwpvda868d48w" path="res://Art/PlayerSpriteSheet.webp" id="2_cvnsp"]
 [ext_resource type="PackedScene" uid="uid://dfpq4xfk3tlii" path="res://Scenes/blood_splatter.tscn" id="2_x3wgy"]
 [ext_resource type="AudioStream" uid="uid://dpfcs0ohfugq6" path="res://Audio/SFX/Ampumisääni.wav" id="3_6t5aa"]
+[ext_resource type="SpriteFrames" uid="uid://cajp7uubokgrl" path="res://Art/player_normal.tres" id="3_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://dbdb3lpy7uivf" path="res://Art/muzzle_flash_sheet.png" id="3_fkybt"]
+[ext_resource type="SpriteFrames" uid="uid://c8geeppqphdpj" path="res://Art/player_colorblind.tres" id="4_tx1dd"]
 [ext_resource type="AudioStream" uid="uid://fkrawbmejcbd" path="res://Audio/SFX/Osamu2.wav" id="4_vgqql"]
 [ext_resource type="AudioStream" uid="uid://m8og228480gj" path="res://Audio/SFX/WalkGrass.mp3" id="6_x3wgy"]
+[ext_resource type="AudioStream" uid="uid://1vvgy0o2rjko" path="res://Audio/SFX/jump_sound.mp3" id="9_f1ek2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qqcod"]
 atlas = ExtResource("3_fkybt")
@@ -27,137 +29,6 @@ animations = [{
 }],
 "loop": 0,
 "name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(0, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(32, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(64, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(96, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h4iuc"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(32, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3smsa"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(0, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8erm5"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(0, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f1ek2"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(32, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tx1dd"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(64, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gymyn"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(0, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pu2lt"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(32, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ukyrk"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(64, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7dp3o"]
-atlas = ExtResource("2_cvnsp")
-region = Rect2(96, 32, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_u4n4h"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6t5aa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vgqql")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fkybt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x3wgy")
-}],
-"loop": 1,
-"name": &"crouch",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h4iuc")
-}],
-"loop": 1,
-"name": &"fall",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3smsa")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cvnsp")
-}],
-"loop": 1,
-"name": &"idle crouch",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_8erm5")
-}, {
-"duration": 3.7,
-"texture": SubResource("AtlasTexture_f1ek2")
-}, {
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_tx1dd")
-}],
-"loop": 0,
-"name": &"jump",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gymyn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pu2lt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ukyrk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7dp3o")
-}],
-"loop": 1,
-"name": &"walk",
 "speed": 5.0
 }]
 
@@ -183,6 +54,8 @@ collision_layer = 3
 collision_mask = 17
 script = ExtResource("1_fkybt")
 impact_fx = ExtResource("2_x3wgy")
+normal_frames = ExtResource("3_f1ek2")
+colorblind_frames = ExtResource("4_tx1dd")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=89241970]
 position = Vector2(52, -11)
@@ -196,8 +69,8 @@ sprite_frames = SubResource("SpriteFrames_x7k7i")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1767237859]
 texture_filter = 1
 scale = Vector2(4, 4)
-sprite_frames = SubResource("SpriteFrames_u4n4h")
-animation = &"fall"
+sprite_frames = ExtResource("3_f1ek2")
+animation = &"walk"
 
 [node name="CollisionStanding" type="CollisionShape2D" parent="." unique_id=7957526]
 position = Vector2(0, 2)
@@ -242,5 +115,9 @@ bus = &"Audio"
 stream = ExtResource("6_x3wgy")
 volume_db = 5.0
 bus = &"Audio"
+
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=608529227]
+stream = ExtResource("9_f1ek2")
+volume_db = 4.86
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

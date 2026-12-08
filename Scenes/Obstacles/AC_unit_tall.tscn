@@ -60,7 +60,7 @@ script = ExtResource("6_q08tr")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hurtbox" unique_id=1872405370]
 position = Vector2(647, 228.99998)
 scale = Vector2(0.6153613, 0.6153612)
-polygon = PackedVector2Array(1482, 710, 1482, 648, 1496.6818, 630.5239, 1512.9323, 617.52344, 1590.9352, 615.89844, 1597.4354, 534.6454, 1750, 528, 1751, 708)
+polygon = PackedVector2Array(1506.432, 702.0266, 1504.807, 654.8999, 1509.6823, 633.77405, 1512.9323, 617.52344, 1590.9352, 615.89844, 1597.4354, 534.6454, 1750, 528, 1751, 708)
 
 [node name="EnemyJumpMarker" type="StaticBody2D" parent="." unique_id=217598733]
 collision_layer = 64

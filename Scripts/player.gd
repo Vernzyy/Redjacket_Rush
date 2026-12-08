@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
-@export var max_health: int = 3
+const JumpDust = preload("res://Scenes/jump_effect.tscn")
+
 @export var SPEED = 400
 @export var JUMP_VELOCITY = -425.0
 @export var invincibility_time: float = 0.5
@@ -8,12 +9,16 @@ extends CharacterBody2D
 @export var bullet_scene: PackedScene = preload("res://Scenes/bullet.tscn")
 @export var off_screen_death_y := 900.0
 @export var impact_fx: PackedScene
+@export var normal_frames: SpriteFrames
+@export var colorblind_frames: SpriteFrames
+@export var feet_offset := 50
 
 @onready var muzzle: Marker2D = $Muzzle
 @onready var standing_hurtbox: Area2D = $HurtboxStanding
 @onready var crouching_hurtbox: Area2D = $HurtboxCrouching
 @onready var hurt_sound = $HurtSound
 @onready var walk_sound: AudioStreamPlayer2D = $WalkSound
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var can_shoot: bool = true
 var muzzle_standing_y: float
@@ -31,29 +36,46 @@ var _prev_velocity_y := 0.0
 var _carry_speed := 0.0
 var _flash_tween: Tween
 var bullet_damage := 1
-
+var max_health := 3:
+		set(value):
+			max_health = value
+			health = mini(health, max_health)
 var current_walk_sound: AudioStream = preload("res://Audio/SFX/WalkGrass.mp3")
+var speed_multiplier := 1.0
+var _sink_tween: Tween
+var _sprite_base_y := 0.0
+
 signal health_changed(new_health: int)
 signal died
-signal health_1
-signal health_2
-signal health_3
 
 
 func _ready() -> void:
-	_saved_mask = collision_mask
+	_sprite_base_y = $AnimatedSprite2D.offset.y
 	health = max_health
+	health_changed.emit(health)
+	Settings.colorblind_changed.connect(_on_colorblind_toggle)
+	_on_colorblind_toggle(Settings.colorblind)
+	_saved_mask = collision_mask
 	standing_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 	crouching_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 	muzzle_standing_y = muzzle.position.y
 
+func _on_colorblind_toggle(enabled: bool) -> void:
+	var animation := sprite.animation
+	var frame := sprite.frame
+	var progress := sprite.frame_progress
+	var was_playing := sprite.is_playing()
+	
+	sprite.sprite_frames = colorblind_frames if enabled else normal_frames
+	
+	sprite.animation = animation
+	sprite.set_frame_and_progress(frame, progress)
+	if was_playing:
+		sprite.play()
+
 func _physics_process(delta: float) -> void:
 	if _debug_frames < 120:
 		_debug_frames += 1
-		
-		
-	
-		
 	if falling:
 		velocity.y = max(velocity.y, _carry_speed)
 		_carry_speed = 0.0
@@ -66,11 +88,13 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+		velocity.y = JUMP_VELOCITY * speed_multiplier
 		jumping = true
+		_spawn_jump_dust()
+		$JumpSound.play()
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * SPEED * speed_multiplier
 		facing = sign(direction)
 		$AnimatedSprite2D.flip_h = facing < 0
 		$Muzzle/AnimatedSprite2D.flip_h = facing < 0
@@ -143,6 +167,11 @@ func take_damage(amount: int) -> void:
 		die()
 	else:
 		start_invincibility()
+	
+func _spawn_jump_dust() -> void:
+	var fx := JumpDust.instantiate()
+	fx.global_position = global_position + Vector2(0, feet_offset)
+	get_parent().add_child(fx)
 
 func start_invincibility() -> void:
 	invincible = true
@@ -192,7 +221,6 @@ func shoot() -> void:
 
 func _on_main_level_changed(level_name: String) -> void:
 	position.x = 69
-	health = max_health
 	update_health_ui()
 
 	if "desert" in level_name.to_lower():
@@ -228,6 +256,8 @@ func restore_collision() -> void:
 	collision_mask = _saved_mask
 	floor_snap_length = 1.0
 	set_physics_process(true)
+	speed_multiplier = 1.0
+	reset_sink()
 
 
 func _on_main_restart() -> void:
@@ -248,3 +278,14 @@ func _on_main_healed() -> void:
 func set_walk_sound(sound: AudioStream) -> void:
 	current_walk_sound = sound
 	walk_sound.stream = sound
+
+func set_sink(depth: float, time: float) -> void:
+	if _sink_tween:
+		_sink_tween.kill()
+	_sink_tween = create_tween()
+	_sink_tween.tween_property($AnimatedSprite2D, "offset:y", _sprite_base_y + depth, time)
+
+func reset_sink() -> void:
+	if _sink_tween:
+		_sink_tween.kill()
+	$AnimatedSprite2D.offset.y = _sprite_base_y

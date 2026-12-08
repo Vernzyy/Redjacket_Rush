@@ -172,10 +172,10 @@ centered = false
 [node name="Path8" type="StaticBody2D" parent="Background/Path" unique_id=1284258801]
 z_index = 2
 texture_filter = 1
-position = Vector2(7440, 0)
+position = Vector2(7638, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path8" unique_id=934251790]
-position = Vector2(500, 0)
+position = Vector2(493, 0)
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("7_twjw2")
 centered = false
@@ -186,7 +186,7 @@ texture_filter = 1
 position = Vector2(8880, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Path/Path9" unique_id=313582813]
-position = Vector2(500, 0)
+position = Vector2(691, 0)
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("7_twjw2")
 centered = false
@@ -315,6 +315,17 @@ scale = Vector2(6, 4)
 [node name="DartButton12" parent="Obstacles" unique_id=414719683 instance=ExtResource("9_h4s16")]
 position = Vector2(1298, 510)
 
+[node name="DartButton13" parent="Obstacles" unique_id=1586557158 instance=ExtResource("9_h4s16")]
+position = Vector2(6000, 510)
+
+[node name="DartButton14" parent="Obstacles" unique_id=1958551033 instance=ExtResource("9_h4s16")]
+position = Vector2(7000, 510)
+scale = Vector2(12, 4)
+
+[node name="DartButton15" parent="Obstacles" unique_id=2316076 instance=ExtResource("9_h4s16")]
+position = Vector2(7000, 510)
+scale = Vector2(12, 4)
+
 [node name="PyramidHole" parent="Obstacles" unique_id=1164214366 instance=ExtResource("9_dp3hq")]
 position = Vector2(731, -5)
 
@@ -327,6 +338,9 @@ position = Vector2(3979, -5)
 [node name="PyramidHole4" parent="Obstacles" unique_id=710268365 instance=ExtResource("9_dp3hq")]
 position = Vector2(5602, -5)
 
+[node name="PyramidHole5" parent="Obstacles" unique_id=752834602 instance=ExtResource("9_dp3hq")]
+position = Vector2(7232, -5)
+
 [node name="Coins" type="Node2D" parent="." unique_id=900941052]
 
 [node name="Coin" parent="Coins" unique_id=859298587 instance=ExtResource("10_dp3hq")]
@@ -336,7 +350,7 @@ position = Vector2(4163, 625)
 position = Vector2(4163, 497)
 
 [node name="Coin3" parent="Coins" unique_id=1932053382 instance=ExtResource("10_dp3hq")]
-position = Vector2(4808, 503)
+position = Vector2(6248, 614)
 
 [node name="Coin4" parent="Coins" unique_id=1405300900 instance=ExtResource("10_dp3hq")]
 position = Vector2(3095, 628)
@@ -345,13 +359,13 @@ position = Vector2(3095, 628)
 position = Vector2(5149, 618)
 
 [node name="Coin6" parent="Coins" unique_id=1561113025 instance=ExtResource("10_dp3hq")]
-position = Vector2(3660, 620)
+position = Vector2(7269, 620)
 
 [node name="Coin7" parent="Coins" unique_id=1433956678 instance=ExtResource("10_dp3hq")]
-position = Vector2(3611, 620)
+position = Vector2(7655, 615)
 
 [node name="Coin8" parent="Coins" unique_id=312062353 instance=ExtResource("10_dp3hq")]
-position = Vector2(3298, 634)
+position = Vector2(6558, 604)
 
 [node name="Coin9" parent="Coins" unique_id=723626530 instance=ExtResource("10_dp3hq")]
 position = Vector2(2410, 612)

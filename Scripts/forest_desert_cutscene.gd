@@ -8,3 +8,8 @@ func _ready() -> void:
 
 func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
 	cutscene_finished.emit()
+
+
+func _on_timer_timeout() -> void:
+	$AudioStreamPlayer2D.stop()
+	$AudioStreamPlayer2D2.play()
