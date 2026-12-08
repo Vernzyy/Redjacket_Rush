@@ -12,10 +12,10 @@ func _ready() -> void:
 	# Haetaan ääniväylät
 	master_bus_idx = AudioServer.get_bus_index("Master")
 	music_bus_idx = AudioServer.get_bus_index("Music")
-	#color_blind_btn.toggled.connect(_on_color_blind_toggled)
-	#audio_slider.value_changed.connect(_on_audio_changed)
-	#music_slider.value_changed.connect(_on_music_changed)
-	#quit_btn.pressed.connect(_on_quit_pressed)
+	color_blind_btn.toggled.connect(_on_color_blind_toggled)
+	audio_slider.value_changed.connect(_on_audio_changed)
+	music_slider.value_changed.connect(_on_music_changed)
+	quit_btn.pressed.connect(_on_quit_pressed)
 
 func _on_color_blind_toggled(toggled_on: bool) -> void:
 	# Tähän lisätään myöhemmin värisokeustilan logiikka
@@ -32,7 +32,6 @@ func _on_music_changed(value: float) -> void:
 
 func _on_quit_pressed() -> void:
 	hide() # Piilottaa asetusvalikon, kun Quit-nappia painetaan
-
 
 func _on_setting_button_pressed() -> void:
 	show()

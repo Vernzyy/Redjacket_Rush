@@ -16,28 +16,28 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3etfd")
 
-[node name="Panel" type="Panel" parent="." unique_id=2046794401]
+[node name="SettingWindow" type="Panel" parent="." unique_id=2046794401]
 layout_mode = 0
 offset_right = 1369.0
 offset_bottom = 872.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=921649811]
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingWindow" unique_id=921649811]
 layout_mode = 0
 offset_left = 319.0
 offset_top = 114.0
 offset_right = 819.0
 offset_bottom = 564.0
 
-[node name="Color Blind -nappi" type="TextureButton" parent="Panel/VBoxContainer" unique_id=633883317]
+[node name="Color Blind -nappi" type="TextureButton" parent="SettingWindow/VBoxContainer" unique_id=633883317]
 layout_mode = 2
 ignore_texture_size = true
 
-[node name="Audio-taustakuva" type="TextureRect" parent="Panel/VBoxContainer" unique_id=365774132]
+[node name="Audio-taustakuva" type="TextureRect" parent="SettingWindow/VBoxContainer" unique_id=365774132]
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("2_rahb6")
 
-[node name="Audio-liukusäädin" type="HSlider" parent="Panel/VBoxContainer/Audio-taustakuva" unique_id=66246686]
+[node name="Audio-liukusäädin" type="HSlider" parent="SettingWindow/VBoxContainer/Audio-taustakuva" unique_id=66246686]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 45.0
@@ -47,12 +47,12 @@ max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="Music-taustakuva" type="TextureRect" parent="Panel/VBoxContainer" unique_id=243179981]
+[node name="Music-taustakuva" type="TextureRect" parent="SettingWindow/VBoxContainer" unique_id=243179981]
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("3_fe37x")
 
-[node name="Music-liukusäädin" type="HSlider" parent="Panel/VBoxContainer/Music-taustakuva" unique_id=703164997]
+[node name="Music-liukusäädin" type="HSlider" parent="SettingWindow/VBoxContainer/Music-taustakuva" unique_id=703164997]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 45.0
@@ -62,7 +62,7 @@ max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="Quit" type="TextureButton" parent="Panel/VBoxContainer" unique_id=1374016560]
+[node name="Quit" type="TextureButton" parent="SettingWindow/VBoxContainer" unique_id=1374016560]
 layout_mode = 2
 size_flags_vertical = 3
 texture_normal = ExtResource("4_jjs6x")
