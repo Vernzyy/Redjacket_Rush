@@ -17,7 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://dypw4l326mr1a" path="res://Art/UI Buttons/help-button_pressed.png" id="13_8apyq"]
 [ext_resource type="Texture2D" uid="uid://dtjpgnm3u4jcn" path="res://Art/UI Buttons/quit_button.png" id="14_jnwcx"]
 [ext_resource type="Texture2D" uid="uid://k60hc5vadqw0" path="res://Art/UI Buttons/quit_button_pressed.png" id="15_1lg2m"]
-[ext_resource type="PackedScene" uid="uid://dcfeo68rp7ju" path="res://Scenes/setting_menu.tscn" id="18_5kvh0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s5sn0"]
 shader = ExtResource("6_l1qm6")
@@ -164,9 +163,3 @@ texture_normal = ExtResource("14_jnwcx")
 texture_hover = ExtResource("15_1lg2m")
 ignore_texture_size = true
 stretch_mode = 5
-
-[node name="Control" parent="." unique_id=1406642656 instance=ExtResource("18_5kvh0")]
-visible = false
-layout_mode = 1
-
-[connection signal="pressed" from="CenterContainer/VBoxContainer/SettingButton" to="Control" method="_on_setting_button_pressed"]
