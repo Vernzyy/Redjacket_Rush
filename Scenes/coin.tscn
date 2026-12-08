@@ -1,8 +1,73 @@
 [gd_scene format=3 uid="uid://bh1lpixhd7krv"]
 
-[ext_resource type="Texture2D" uid="uid://cukdxg8ko6jca" path="res://Art/coin.png" id="1_2qo34"]
 [ext_resource type="Script" uid="uid://dybo5x068gqdo" path="res://Scripts/coin.gd" id="1_jgi06"]
+[ext_resource type="Texture2D" uid="uid://cgor1oi5awqo0" path="res://Art/coin_spin_thick_sheet.png" id="2_h2p6v"]
 [ext_resource type="Texture2D" uid="uid://bkrs0hqgjo1qf" path="res://Art/coin_sparkle_sheet.png" id="3_g537i"]
+[ext_resource type="AudioStream" uid="uid://cqeom7dnvh8lw" path="res://Audio/SFX/kolikkoding.mp3" id="4_h2p6v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffmqm"]
+atlas = ExtResource("2_h2p6v")
+region = Rect2(0, 0, 37, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7w2r2"]
+atlas = ExtResource("2_h2p6v")
+region = Rect2(37, 0, 37, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tthw5"]
+atlas = ExtResource("2_h2p6v")
+region = Rect2(74, 0, 37, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pu15"]
+atlas = ExtResource("2_h2p6v")
+region = Rect2(111, 0, 37, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgc30"]
+atlas = ExtResource("2_h2p6v")
+region = Rect2(148, 0, 37, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtgto"]
+atlas = ExtResource("2_h2p6v")
+region = Rect2(185, 0, 37, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m55n1"]
+atlas = ExtResource("2_h2p6v")
+region = Rect2(222, 0, 37, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wm60r"]
+atlas = ExtResource("2_h2p6v")
+region = Rect2(259, 0, 37, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gw272"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ffmqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7w2r2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tthw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pu15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgc30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtgto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m55n1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wm60r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_x7k7i"]
 radius = 18.181818
@@ -49,8 +114,11 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_jgi06")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2066862802]
-texture = ExtResource("1_2qo34")
+[node name="Spin" type="AnimatedSprite2D" parent="." unique_id=99125109]
+texture_filter = 1
+position = Vector2(-34, 6)
+sprite_frames = SubResource("SpriteFrames_gw272")
+autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1265277038]
 position = Vector2(-34, 7)
@@ -62,3 +130,9 @@ visible = false
 position = Vector2(-34, 7)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_x7k7i")
+
+[node name="Ding" type="AudioStreamPlayer2D" parent="." unique_id=494792750]
+position = Vector2(-34, 7)
+stream = ExtResource("4_h2p6v")
+volume_db = 9.42
+pitch_scale = 1.63

@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cjd65aav3ia1y" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open1.png" id="12_4kisa"]
 [ext_resource type="PackedScene" uid="uid://y6mugqkqu4j8" path="res://Scenes/Obstacles/quicksand.tscn" id="12_daq8t"]
 [ext_resource type="Texture2D" uid="uid://de1xot1dfoagf" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open2.png" id="13_00ghw"]
+[ext_resource type="Texture2D" uid="uid://dtuun7l4728wc" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid(2).png" id="13_w6cfo"]
 [ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="14_3udfy"]
 [ext_resource type="Texture2D" uid="uid://c4ecm1u0w8d2g" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open3.png" id="14_w6cfo"]
 [ext_resource type="Texture2D" uid="uid://bemmswqjdamsa" path="res://Art/[2] Desert Level/Pyramid Transition/pyramid open4.png" id="15_6i6yh"]
@@ -162,7 +163,7 @@ texture = ExtResource("4_m8kry")
 centered = false
 
 [node name="Foreground" type="Parallax2D" parent="Background" unique_id=588203199]
-z_index = 1
+z_index = 99
 texture_filter = 1
 scroll_scale = Vector2(2, 2)
 repeat_size = Vector2(960, 0)
@@ -192,7 +193,7 @@ wait_time = 2.0
 autostart = true
 
 [node name="Path" type="Parallax2D" parent="Background" unique_id=1968308634]
-z_index = 1
+z_index = 11
 texture_filter = 1
 repeat_size = Vector2(720, 0)
 repeat_times = 3
@@ -203,16 +204,21 @@ texture = ExtResource("3_vprrx")
 centered = false
 
 [node name="Transition" type="Node2D" parent="Background" unique_id=2141702844]
-visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Transition" unique_id=816544310]
-z_index = 9
+z_index = 6
 position = Vector2(1270.0001, 360)
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("11_tudma")
 
+[node name="Sprite2D2" type="Sprite2D" parent="Background/Transition" unique_id=1285205207]
+z_index = 7
+position = Vector2(1272, 360)
+scale = Vector2(7.2, 7.2)
+texture = ExtResource("13_w6cfo")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Background/Transition" unique_id=315852483]
-z_index = 11
+z_index = 8
 position = Vector2(1270, 360)
 scale = Vector2(7.2, 7.2)
 sprite_frames = SubResource("SpriteFrames_u4n4h")
@@ -250,6 +256,15 @@ position = Vector2(4757, 639)
 [node name="Cactus5" parent="Obstacles" unique_id=267926777 instance=ExtResource("11_q74ha")]
 position = Vector2(5494, 639)
 
+[node name="Cactus6" parent="Obstacles" unique_id=962614702 instance=ExtResource("11_q74ha")]
+position = Vector2(6500, 639)
+
+[node name="Cactus7" parent="Obstacles" unique_id=1975256883 instance=ExtResource("11_q74ha")]
+position = Vector2(7500, 639)
+
+[node name="Cactus8" parent="Obstacles" unique_id=457947647 instance=ExtResource("11_q74ha")]
+position = Vector2(8500, 639)
+
 [node name="Quicksand" parent="Obstacles" unique_id=1782793681 instance=ExtResource("12_daq8t")]
 position = Vector2(1556, 658)
 
@@ -261,6 +276,15 @@ position = Vector2(2910, 658)
 
 [node name="Quicksand4" parent="Obstacles" unique_id=839826115 instance=ExtResource("12_daq8t")]
 position = Vector2(3666, 658)
+
+[node name="Quicksand5" parent="Obstacles" unique_id=834617198 instance=ExtResource("12_daq8t")]
+position = Vector2(5800, 658)
+
+[node name="Quicksand6" parent="Obstacles" unique_id=492354476 instance=ExtResource("12_daq8t")]
+position = Vector2(7500, 658)
+
+[node name="Quicksand7" parent="Obstacles" unique_id=2077242307 instance=ExtResource("12_daq8t")]
+position = Vector2(8000, 658)
 
 [node name="Coins" type="Node2D" parent="." unique_id=1860945184]
 

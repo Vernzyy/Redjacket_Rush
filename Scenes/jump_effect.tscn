@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://c5454o8sujvak"]
+
+[ext_resource type="Texture2D" uid="uid://cyn0naivprug2" path="res://Art/jump_dust_sheet.png" id="1_jra30"]
+[ext_resource type="Script" uid="uid://rygo6rvbvtg0" path="res://Scripts/Obstacles/impact_effects.gd" id="2_h57q8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45w2d"]
+atlas = ExtResource("1_jra30")
+region = Rect2(0, 0, 13, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7kid"]
+atlas = ExtResource("1_jra30")
+region = Rect2(13, 0, 13, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd35t"]
+atlas = ExtResource("1_jra30")
+region = Rect2(26, 0, 13, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1pw2c"]
+atlas = ExtResource("1_jra30")
+region = Rect2(39, 0, 13, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x7k7i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45w2d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7kid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd35t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pw2c")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 16.0
+}]
+
+[node name="JumpEffect" type="AnimatedSprite2D" unique_id=1353144332]
+z_index = 8
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_x7k7i")
+script = ExtResource("2_h57q8")

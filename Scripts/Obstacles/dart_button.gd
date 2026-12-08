@@ -19,4 +19,5 @@ func _on_body_entered(_body: Node2D) -> void:
 	triggered = true
 	Events.dart_requested.emit()
 	$AnimatedSprite2D.play("default")
+	$AudioStreamPlayer2D.play()
 	

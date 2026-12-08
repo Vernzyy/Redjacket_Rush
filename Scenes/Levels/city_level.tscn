@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://deq3wevmngrqm" path="res://Art/[4] City Level/CityPlayerPath1.png" id="8_qic1k"]
 [ext_resource type="Texture2D" uid="uid://bljrlm8kqfe2" path="res://Art/[4] City Level/CityFront.png" id="8_xsias"]
 [ext_resource type="AudioStream" uid="uid://dlbsflcll04sx" path="res://Audio/Music/Kaupunkimusiikki.mp3" id="9_fprmd"]
+[ext_resource type="Texture2D" uid="uid://der2oto3bwh2" path="res://Art/[4] City Level/RooftopEntrance.png" id="9_ucddn"]
 [ext_resource type="PackedScene" uid="uid://c0bo2a12t5fcs" path="res://Scenes/Obstacles/AC_unit.tscn" id="10_0o2yr"]
 [ext_resource type="PackedScene" uid="uid://e86255ncuqg6" path="res://Scenes/Obstacles/city_gap.tscn" id="11_fprmd"]
 [ext_resource type="PackedScene" uid="uid://by4h1uares3v8" path="res://Scenes/Obstacles/AC_unit_tall.tscn" id="12_fprmd"]
@@ -96,6 +97,26 @@ repeat_times = 3
 scale = Vector2(7.2, 7.2)
 texture = ExtResource("8_xsias")
 centered = false
+
+[node name="RooftopEntrance" type="Node2D" parent="." unique_id=420583278]
+
+[node name="Entrance" type="Sprite2D" parent="RooftopEntrance" unique_id=1408574991]
+z_index = 5
+position = Vector2(85, 543)
+scale = Vector2(-6, 6)
+texture = ExtResource("9_ucddn")
+
+[node name="Entrance2" type="Sprite2D" parent="RooftopEntrance" unique_id=1001902274]
+z_index = 4
+position = Vector2(4300, 543)
+scale = Vector2(6, 6)
+texture = ExtResource("9_ucddn")
+
+[node name="Entrance3" type="Sprite2D" parent="RooftopEntrance" unique_id=744673648]
+z_index = 4
+position = Vector2(6400, 543)
+scale = Vector2(-6, 6)
+texture = ExtResource("9_ucddn")
 
 [node name="Timer" type="Timer" parent="." unique_id=913024807]
 wait_time = 2.0

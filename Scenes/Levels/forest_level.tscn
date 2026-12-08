@@ -167,7 +167,10 @@ position = Vector2(2612, 492)
 position = Vector2(2002, 612)
 
 [node name="Coin9" parent="Coins" unique_id=1207176392 instance=ExtResource("11_3lava")]
-position = Vector2(6376, 600)
+position = Vector2(6009, 622)
+
+[node name="Coin10" parent="Coins" unique_id=376602955 instance=ExtResource("11_3lava")]
+position = Vector2(2811, 492)
 
 [node name="ForestLevelMusic" type="AudioStreamPlayer" parent="." unique_id=799501944]
 stream = ExtResource("11_yqfqw")
