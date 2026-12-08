@@ -58,3 +58,9 @@ visible = false
 position = Vector2(470, 130)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_fccik")
+
+[node name="Heart6" type="Sprite2D" parent="." unique_id=698051457]
+visible = false
+position = Vector2(570, 130)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_fccik")
