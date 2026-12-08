@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://24xabbik170o"]
+
+[ext_resource type="Script" uid="uid://b8bhwnb6ji7s3" path="res://settings_menu.gd" id="1_3etfd"]
+[ext_resource type="Texture2D" uid="uid://c4syhgiqomnw8" path="res://Art/UI Buttons/audio_slider_base.png" id="2_rahb6"]
+[ext_resource type="Texture2D" uid="uid://btv11ykyymqld" path="res://Art/UI Buttons/music_slider_base.png" id="3_fe37x"]
+[ext_resource type="Texture2D" uid="uid://dtjpgnm3u4jcn" path="res://Art/UI Buttons/quit_button.png" id="4_jjs6x"]
+[ext_resource type="Texture2D" uid="uid://k60hc5vadqw0" path="res://Art/UI Buttons/quit_button_pressed.png" id="5_fsgis"]
+
+[node name="SettingsMenu" type="Control" unique_id=457488589]
+z_index = 2000
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3etfd")
+
+[node name="Panel" type="Panel" parent="." unique_id=2046794401]
+layout_mode = 0
+offset_right = 1369.0
+offset_bottom = 872.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=921649811]
+layout_mode = 0
+offset_left = 319.0
+offset_top = 114.0
+offset_right = 819.0
+offset_bottom = 564.0
+
+[node name="Color Blind -nappi" type="TextureButton" parent="Panel/VBoxContainer" unique_id=633883317]
+layout_mode = 2
+ignore_texture_size = true
+
+[node name="Audio-taustakuva" type="TextureRect" parent="Panel/VBoxContainer" unique_id=365774132]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_rahb6")
+
+[node name="Audio-liukusäädin" type="HSlider" parent="Panel/VBoxContainer/Audio-taustakuva" unique_id=66246686]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 360.0
+offset_bottom = 70.0
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Music-taustakuva" type="TextureRect" parent="Panel/VBoxContainer" unique_id=243179981]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_fe37x")
+
+[node name="Music-liukusäädin" type="HSlider" parent="Panel/VBoxContainer/Music-taustakuva" unique_id=703164997]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 360.0
+offset_bottom = 70.0
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Quit" type="TextureButton" parent="Panel/VBoxContainer" unique_id=1374016560]
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = ExtResource("4_jjs6x")
+texture_hover = ExtResource("5_fsgis")
+ignore_texture_size = true
+stretch_mode = 0
