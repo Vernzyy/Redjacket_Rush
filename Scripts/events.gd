@@ -5,6 +5,7 @@ signal dart_requested
 signal health_changed(health: int)
 signal healed(new_hp: int)
 signal max_hp_changed(new_max: int)
+signal restart_pressed
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
