@@ -136,3 +136,4 @@ position = Vector2(-34, 7)
 stream = ExtResource("4_h2p6v")
 volume_db = 9.42
 pitch_scale = 1.63
+bus = &"Audio"
