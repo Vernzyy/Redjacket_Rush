@@ -1,5 +1,6 @@
 # Redjacket Rush
-<img width="128" height="128" alt="srologo" src="https://github.com/user-attachments/assets/7a2fe477-0797-4c62-a8f1-da81c5e8b968" />
+<img width="500" height="250" alt="logo_updated" src="https://github.com/user-attachments/assets/d2916a09-b743-481c-9040-0f4a91a7dfc9" />
+
 
 
 
