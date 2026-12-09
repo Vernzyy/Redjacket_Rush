@@ -15,7 +15,6 @@
 [ext_resource type="PackedScene" uid="uid://31jqybcq6sou" path="res://Scenes/Obstacles/rocks.tscn" id="11_ee54y"]
 [ext_resource type="Texture2D" uid="uid://boft0tmbmu0js" path="res://Art/direction_sign_up.png" id="11_l7tqg"]
 [ext_resource type="AudioStream" uid="uid://dl6vgdkr2yf7d" path="res://Audio/Music/metsäsound (2) (mp3cut.net).mp3" id="11_yqfqw"]
-[ext_resource type="Texture2D" uid="uid://xech7h04gvs8" path="res://Art/direction_sign_down.png" id="12_v5yam"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h1bgf"]
 shader = ExtResource("6_lx4yj")
@@ -115,11 +114,6 @@ z_index = 4
 texture_filter = 1
 position = Vector2(1087, 618)
 texture = ExtResource("11_l7tqg")
-
-[node name="SignDown" type="Sprite2D" parent="Backgroud" unique_id=1023030993]
-z_index = 4
-position = Vector2(2550, 618)
-texture = ExtResource("12_v5yam")
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=2101487768]
 
