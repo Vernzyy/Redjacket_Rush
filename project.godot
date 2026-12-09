@@ -10,11 +10,11 @@ config_version=5
 
 [application]
 
-config/name="Project SRO"
+config/name="Redjacket Rush"
 run/main_scene="uid://bbmslxk4dha57"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=60
-config/icon="uid://ciqb02i4ltc1d"
+config/icon="uid://c31bmc6i0b6m6"
 
 [autoload]
 
