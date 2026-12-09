@@ -4,10 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://hbi2mu35sq7v" path="res://Art/Obstacles/tree trunk.png" id="2_avsd1"]
 [ext_resource type="Script" uid="uid://yvk3536rjjq1" path="res://Scripts/Obstacles/Treetrunk_damage.gd" id="3_ot6tt"]
 
-
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_x7k7i"]
 a = Vector2(-2.333332, -1.666666)
 b = Vector2(18.666668, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4n4h"]
+size = Vector2(9.666667, 6.333333)
 
 [node name="Treetrunk" type="StaticBody2D" unique_id=2053745594]
 z_index = 5
@@ -41,3 +43,9 @@ collision_mask = 128
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=933964305]
 position = Vector2(22, -13.666667)
 shape = SubResource("SegmentShape2D_x7k7i")
+
+[node name="EnemyJumpMarker" type="Area2D" parent="." unique_id=1329123901]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyJumpMarker" unique_id=67439815]
+position = Vector2(26.666666, -3.3333335)
+shape = SubResource("RectangleShape2D_u4n4h")
