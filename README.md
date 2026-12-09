@@ -5,7 +5,7 @@
 
 
 
-The game is still in early access. More content to be added.
+The prototype is finished.
 Game works on Windows and Linux
 
 ### Controls:
