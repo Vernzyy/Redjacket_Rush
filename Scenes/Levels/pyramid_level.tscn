@@ -279,18 +279,18 @@ position = Vector2(2750, 501)
 scale = Vector2(8, 4)
 
 [node name="DartButton3" parent="Obstacles" unique_id=99529557 instance=ExtResource("9_h4s16")]
-position = Vector2(4000, 510)
+position = Vector2(4000, 500)
 
 [node name="DartButton4" parent="Obstacles" unique_id=1765184535 instance=ExtResource("9_h4s16")]
-position = Vector2(3400, 510)
+position = Vector2(3400, 500)
 scale = Vector2(10, 4)
 
 [node name="DartButton5" parent="Obstacles" unique_id=176249845 instance=ExtResource("9_h4s16")]
-position = Vector2(5000, 510)
+position = Vector2(5000, 501)
 scale = Vector2(6, 4)
 
 [node name="DartButton8" parent="Obstacles" unique_id=683444628 instance=ExtResource("9_h4s16")]
-position = Vector2(3400, 510)
+position = Vector2(3400, 500)
 scale = Vector2(10, 4)
 
 [node name="DartButton6" parent="Obstacles" unique_id=1635652555 instance=ExtResource("9_h4s16")]
@@ -298,32 +298,32 @@ position = Vector2(2750, 510)
 scale = Vector2(8, 4)
 
 [node name="DartButton7" parent="Obstacles" unique_id=1697897812 instance=ExtResource("9_h4s16")]
-position = Vector2(4100, 510)
+position = Vector2(4100, 500)
 
 [node name="DartButton9" parent="Obstacles" unique_id=1438783281 instance=ExtResource("9_h4s16")]
-position = Vector2(3400, 510)
+position = Vector2(3400, 500)
 scale = Vector2(10, 4)
 
 [node name="DartButton10" parent="Obstacles" unique_id=1514848147 instance=ExtResource("9_h4s16")]
-position = Vector2(5000, 510)
+position = Vector2(5000, 501)
 scale = Vector2(6, 4)
 
 [node name="DartButton11" parent="Obstacles" unique_id=1406665177 instance=ExtResource("9_h4s16")]
-position = Vector2(5000, 510)
+position = Vector2(5000, 501)
 scale = Vector2(6, 4)
 
 [node name="DartButton12" parent="Obstacles" unique_id=414719683 instance=ExtResource("9_h4s16")]
-position = Vector2(1298, 510)
+position = Vector2(1298, 500)
 
 [node name="DartButton13" parent="Obstacles" unique_id=1586557158 instance=ExtResource("9_h4s16")]
-position = Vector2(6000, 510)
+position = Vector2(6000, 504)
 
 [node name="DartButton14" parent="Obstacles" unique_id=1958551033 instance=ExtResource("9_h4s16")]
-position = Vector2(7000, 510)
+position = Vector2(7000, 505)
 scale = Vector2(12, 4)
 
 [node name="DartButton15" parent="Obstacles" unique_id=2316076 instance=ExtResource("9_h4s16")]
-position = Vector2(7000, 510)
+position = Vector2(7000, 505)
 scale = Vector2(12, 4)
 
 [node name="PyramidHole" parent="Obstacles" unique_id=1164214366 instance=ExtResource("9_dp3hq")]
