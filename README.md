@@ -1,5 +1,6 @@
 # Redjacket Rush
-![logo](https://github.com/Vernzyy/Redjacket_Rush/Art/logo_updated.png)
+<img width="100" height="50" alt="logo_updated" src="https://github.com/user-attachments/assets/bd4f107d-23f7-41ee-853a-fc301d103005" />
+
 
 The game is still in early access. More content to be added.
 Game works on Windows and Linux
