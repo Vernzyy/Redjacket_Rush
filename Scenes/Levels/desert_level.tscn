@@ -205,7 +205,7 @@ centered = false
 
 [node name="Transition" type="Node2D" parent="Background" unique_id=2141702844]
 visible = false
-z_index = 6
+z_index = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Transition" unique_id=816544310]
 z_index = 6
