@@ -268,20 +268,11 @@ position = Vector2(5760, 0)
 [node name="CityGap5" parent="Obstacles" unique_id=247162707 instance=ExtResource("11_fprmd")]
 position = Vector2(7200, 0)
 
-[node name="AcUnitShort2" parent="Obstacles" unique_id=1729278988 instance=ExtResource("10_0o2yr")]
-position = Vector2(1404, 160)
-
 [node name="AcUnitShort3" parent="Obstacles" unique_id=215056526 instance=ExtResource("10_0o2yr")]
 position = Vector2(4399, 160)
 
 [node name="AcUnitTall" parent="Obstacles" unique_id=1450152774 instance=ExtResource("12_fprmd")]
 position = Vector2(1966, -7)
-
-[node name="AcUnitTall2" parent="Obstacles" unique_id=157763856 instance=ExtResource("12_fprmd")]
-position = Vector2(2836, -7)
-
-[node name="AcUnitTall3" parent="Obstacles" unique_id=1683110869 instance=ExtResource("12_fprmd")]
-position = Vector2(5256, -7)
 
 [node name="Coins" type="Node2D" parent="." unique_id=334699629]
 
@@ -298,7 +289,7 @@ position = Vector2(3204, 621)
 position = Vector2(5907, 409)
 
 [node name="Coin5" parent="Coins" unique_id=1998615790 instance=ExtResource("13_nelw1")]
-position = Vector2(2907, 340)
+position = Vector2(2989, 576)
 
 [node name="Coin6" parent="Coins" unique_id=1535532437 instance=ExtResource("13_nelw1")]
 position = Vector2(4625, 615)

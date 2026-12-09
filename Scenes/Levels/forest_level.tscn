@@ -117,7 +117,7 @@ position = Vector2(1153, 658)
 position = Vector2(1680, 658)
 
 [node name="Treetrunk3" parent="Obstacles" unique_id=1156808139 instance=ExtResource("10_jus2x")]
-position = Vector2(2680, 489)
+position = Vector2(2680, 663)
 
 [node name="Treetrunk4" parent="Obstacles" unique_id=1593901643 instance=ExtResource("10_jus2x")]
 position = Vector2(3649, 658)
