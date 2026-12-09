@@ -269,7 +269,9 @@ func increase_bullet_damage(amount: int = 1) -> void:
 
 func _on_main_hp_buffed() -> void:
 	max_health += 1
-	health_changed.emit(health)
+	health += 1
+	Events.max_hp_changed.emit(max_health)
+	Events.health_changed.emit(health)
 
 func _on_main_healed() -> void:
 	health += 2
