@@ -10,6 +10,7 @@ var damage := 1
 var hit := false
 
 func _ready() -> void:
+	Events.restart_pressed.connect(_on_restart_pressed)
 	area_entered.connect(_on_area_entered)
 	obstacle_detector.body_entered.connect(_on_obstacle_hit)
 	obstacle_detector.area_entered.connect(_on_obstacle_hit)
@@ -22,6 +23,9 @@ func _get_fx_scene(other: Node) -> PackedScene:
 		if n and "impact_fx" in n and n.impact_fx:
 			return n.impact_fx
 	return DEFAULT_FX
+
+func _on_restart_pressed() -> void:
+	queue_free()
 
 func _spawn_impact(other: Node) -> void:
 	var fx := _get_fx_scene(other).instantiate()
