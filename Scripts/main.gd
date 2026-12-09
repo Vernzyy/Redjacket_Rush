@@ -220,31 +220,27 @@ func _on_help_button_pressed() -> void:
 	add_child(HelpMenu.instantiate())
 
 func _on_gunbuff_button_down() -> void:
-	if shop_functioning and coins >= 8:
+	if shop_functioning and GameState.coins >= 8:
 		gunbuff.disabled = true
-		coins -= 8
 		gun_buffed.emit()
 		$Player.increase_bullet_damage()
 
 func _on_hpbuff_button_down() -> void:
-	if shop_functioning and coins >= 5:
+	if shop_functioning and GameState.coins >= 5:
 		hpbuff.disabled = true
-		coins -= 5
 		$Player.max_health += 1
 		Events.max_hp_changed.emit($Player.max_health)
 		hp_buffed.emit()
 		
 
 func _on_heal_button_down() -> void:
-	if shop_functioning and coins >= 3 and $Player.health != $Player.max_health:
+	if shop_functioning and GameState.coins >= 3 and $Player.health != $Player.max_health:
 		heal.disabled = true
-		coins -= 3
 		$Player.health = mini($Player.health + 2, $Player.max_health)
 		Events.healed.emit($Player.health)
 		healed.emit()
 
 func _on_coin_collected(value: int) -> void:
-	coins += value
 	print(coins)
 
 
