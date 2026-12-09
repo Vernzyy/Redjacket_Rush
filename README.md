@@ -1,5 +1,6 @@
 # Redjacket Rush
-<img width="100" height="50" alt="logo_updated" src="https://github.com/user-attachments/assets/bd4f107d-23f7-41ee-853a-fc301d103005" />
+<img width="128" height="128" alt="srologo" src="https://github.com/user-attachments/assets/7a2fe477-0797-4c62-a8f1-da81c5e8b968" />
+
 
 
 The game is still in early access. More content to be added.
