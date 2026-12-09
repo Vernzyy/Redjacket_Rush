@@ -56,6 +56,7 @@ script = ExtResource("1_fkybt")
 impact_fx = ExtResource("2_x3wgy")
 normal_frames = ExtResource("3_f1ek2")
 colorblind_frames = ExtResource("4_tx1dd")
+max_health = 99
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=89241970]
 position = Vector2(52, -11)

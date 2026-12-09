@@ -126,7 +126,7 @@ wait_time = 2.0
 autostart = true
 
 [node name="Path" type="Node2D" parent="." unique_id=33387233]
-z_index = 5
+z_index = 4
 
 [node name="Path" type="StaticBody2D" parent="Path" unique_id=1546109788]
 z_index = 5

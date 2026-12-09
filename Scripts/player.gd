@@ -36,7 +36,7 @@ var _prev_velocity_y := 0.0
 var _carry_speed := 0.0
 var _flash_tween: Tween
 var bullet_damage := 1
-var max_health := 3:
+@export var max_health := 3:
 		set(value):
 			max_health = value
 			health = mini(health, max_health)

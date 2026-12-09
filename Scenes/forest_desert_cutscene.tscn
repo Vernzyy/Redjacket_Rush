@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://eniw152742xt" path="res://Art/[2] Desert Level/DesertPath.png" id="8_u7nj6"]
 [ext_resource type="AudioStream" uid="uid://m8og228480gj" path="res://Audio/SFX/WalkGrass.mp3" id="9_t4h7x"]
 [ext_resource type="AudioStream" uid="uid://efqj0v06aojp" path="res://Audio/SFX/SandWalk.mp3" id="10_fvgl8"]
+[ext_resource type="Texture2D" uid="uid://ccawgj7k4ie1d" path="res://Art/kauppa.png" id="11_122e8"]
 
 [sub_resource type="Animation" id="Animation_7i66t"]
 length = 0.001
@@ -157,6 +158,11 @@ bus = &"Audio"
 wait_time = 3.1999999999999997
 one_shot = true
 autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1956306476]
+position = Vector2(1949, 583)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("11_122e8")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

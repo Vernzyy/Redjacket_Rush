@@ -96,10 +96,17 @@ parameters/looping = true
 process_mode = 3
 collision_layer = 0
 collision_mask = 3
+monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=1076869789]
 position = Vector2(-235.76875, -12.927832)
 shape = SubResource("RectangleShape2D_gtif3")
 
+[node name="SpawnTimer" type="Timer" parent="." unique_id=811757622]
+process_mode = 3
+wait_time = 3.0
+one_shot = true
+
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

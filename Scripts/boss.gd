@@ -24,6 +24,7 @@ signal enemy_died
 signal boss_died
 
 func _ready() -> void:
+	$SpawnTimer.start()
 	_apply_skin()
 	process_mode = Node.PROCESS_MODE_DISABLED
 	$AnimatedSprite2D.play("walk")
@@ -134,3 +135,7 @@ func _on_main_level_changed(level_name: String) -> void:
 func _on_player_detector_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func _on_spawn_timer_timeout() -> void:
+	$PlayerDetector.set_deferred("monitoring", true)
